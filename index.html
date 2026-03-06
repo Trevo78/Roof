@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Estimate — Sexton Roofing &amp; Siding</title>
+  <style>
+    :root {
+      --dk:   #1B3A22;
+      --gr:   #2D6934;
+      --grh:  #245A2C;
+      --pur:  #6B4A8A;
+      --sage: #5A7A5A;
+      --lt:   #EDF5EE;
+      --bd:   #C5DAC6;
+      --wh:   #FFFFFF;
+      --bg:   #F4F6F4;
+      --tx:   #1A2B1A;
+      --mu:   #566057;
+      --r:    12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--tx); min-height: 100vh; }
+
+    /* ── Header ── */
+    header {
+      background: var(--dk); color: white;
+      padding: 0 28px; height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 3px solid var(--gr);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: white; }
+    .logo-icon { width: 38px; height: 38px; }
+    .logo-text .l1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 2px; line-height: 1; }
+    .logo-text .l2 { font-size: 0.62rem; opacity: .65; letter-spacing: .5px; margin-top: 1px; }
+    .hdr-phone { font-size: 0.9rem; font-weight: 600; opacity: .9; white-space: nowrap; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(155deg, var(--dk) 0%, #2B5535 100%);
+      color: white; text-align: center; padding: 42px 24px 36px;
+    }
+    .hero h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .hero p  { font-size: 0.95rem; opacity: .85; max-width: 460px; margin: 0 auto; line-height: 1.5; }
+
+    /* ── Progress ── */
+    .prog { background: white; border-bottom: 1px solid var(--bd); padding: 16px 20px 0; }
+    .prog-inner { max-width: 680px; margin: 0 auto; display: flex; }
+    .ps {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      position: relative;
+    }
+    .ps:not(:last-child)::after {
+      content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px;
+      background: var(--bd); z-index: 0; transition: background .3s;
+    }
+    .ps.done:not(:last-child)::after { background: var(--gr); }
+    .ps-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--bd); background: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; color: var(--mu);
+      position: relative; z-index: 1; transition: all .3s;
+    }
+    .ps.active .ps-dot { border-color: var(--gr); color: var(--gr); background: #E8F4EA; }
+    .ps.done   .ps-dot { background: var(--gr); border-color: var(--gr); color: white; }
+    .ps-lbl { font-size: 0.6rem; font-weight: 600; color: var(--mu); margin: 5px 0 10px; text-align: center; line-height: 1.2; }
+    .ps.active .ps-lbl { color: var(--gr); font-weight: 700; }
+    .ps.done   .ps-lbl { color: var(--tx); }
+
+    /* ── Main card ── */
+    main { max-width: 760px; margin: 30px auto 60px; padding: 0 16px; }
+    .card { background: white; border-radius: var(--r); box-shadow: 0 2px 22px rgba(0,0,0,0.07); padding: 38px 44px; }
+    @media (max-width: 600px) { .card { padding: 24px 18px; } }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
+    .panel .sub { color: var(--mu); font-size: 0.86rem; margin-bottom: 22px; line-height: 1.5; }
+
+    /* ── Tile grids ── */
+    .tiles { display: grid; gap: 11px; margin-bottom: 22px; }
+    .g2 { grid-template-columns: repeat(2,1fr); }
+    .g3 { grid-template-columns: repeat(3,1fr); }
+    .g4 { grid-template-columns: repeat(4,1fr); }
+    @media (max-width:560px) { .g4, .g3 { grid-template-columns: repeat(2,1fr); } }
+
+    .tile {
+      border: 2px solid var(--bd); border-radius: 10px;
+      padding: 13px 10px 11px; cursor: pointer; text-align: center;
+      transition: all .2s; user-select: none; position: relative;
+      background: white;
+    }
+    .tile:hover { border-color: var(--gr); background: var(--lt); }
+    .tile.sel {
+      border-color: var(--gr); background: var(--lt);
+      box-shadow: 0 0 0 3px rgba(45,105,52,.13);
+    }
+    .tile.sel::after {
+      content: '✓'; position: absolute; top: 6px; right: 8px;
+      font-size: 0.7rem; color: var(--gr); font-weight: 700;
+    }
+    .tile svg { display: block; margin: 0 auto 8px; }
+    .tile .tl { font-weight: 700; font-size: 0.82rem; color: var(--tx); line-height: 1.2; }
+    .tile .ts { font-size: 0.69rem; color: var(--mu); margin-top: 3px; line-height: 1.3; }
+
+    /* custom sqft */
+    .sqft-wrap { margin-bottom: 22px; }
+    .sqft-wrap label { font-size: 0.8rem; font-weight: 600; color: var(--mu); display: block; margin-bottom: 6px; }
+    .sqft-row { display: flex; align-items: center; gap: 10px; }
+    .sqft-row input {
+      width: 130px; padding: 9px 12px; border: 1.5px solid var(--bd); border-radius: 8px;
+      font-size: 0.97rem; text-align: center; font-weight: 600;
+    }
+    .sqft-row input:focus { outline: none; border-color: var(--gr); box-shadow: 0 0 0 3px rgba(45,105,52,.1); }
+    .sqft-row span { color: var(--mu); font-size: 0.84rem; }
+
+    .multi-hint { font-size: 0.77rem; color: var(--mu); font-style: italic; margin-bottom: 8px; }
+
+    /* ── Buttons ── */
+    .btn-row { display: flex; gap: 12px; margin-top: 6px; }
+    .btn {
+      padding: 12px 22px; border-radius: 8px; font-size: 0.92rem;
+      font-weight: 700; cursor: pointer; border: none; transition: all .2s;
+    }
+    .btn-p { background: var(--gr); color: white; flex: 1; }
+    .btn-p:hover { background: var(--grh); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(45,105,52,.28); }
+    .btn-p:disabled { background: #adbdae; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-g { background: transparent; color: var(--mu); border: 1.5px solid var(--bd); }
+    .btn-g:hover { border-color: #9aaa9a; color: var(--tx); }
+
+    .skip { text-align: center; margin-top: 11px; }
+    .skip button { background: none; border: none; color: var(--mu); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+
+    /* ── Results ── */
+    .result { display: none; }
+    .result.active { display: block; }
+
+    .est-band {
+      background: linear-gradient(140deg, var(--dk) 0%, #2A5530 100%);
+      color: white; border-radius: var(--r); padding: 30px 28px 26px;
+      text-align: center; margin-bottom: 18px;
+    }
+    .est-tag  { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.3px; opacity: .7; margin-bottom: 7px; }
+    .est-num  { font-size: 2.65rem; font-weight: 800; letter-spacing: -1px; }
+    .est-note { font-size: 0.73rem; opacity: .6; margin-top: 8px; }
+
+    /* purple trust band matching their site */
+    .trust-band {
+      background: var(--pur); color: white;
+      display: flex; flex-wrap: wrap; gap: 6px 16px;
+      justify-content: center; padding: 12px 20px;
+      border-radius: var(--r); margin-bottom: 18px;
+    }
+    .tb { font-size: 0.73rem; font-weight: 600; }
+    .tb::before { content: '✓  '; }
+
+    .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    @media (max-width:480px) { .sum-grid { grid-template-columns: 1fr; } }
+    .si { background: var(--bg); border-radius: 8px; padding: 11px 14px; }
+    .si .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: .5px; color: var(--mu); font-weight: 600; }
+    .si .v { font-size: 0.93rem; font-weight: 700; margin-top: 3px; }
+
+    .cta-box { border-top: 1px solid var(--bd); padding-top: 22px; text-align: center; }
+    .cta-box p { color: var(--mu); font-size: 0.85rem; margin-bottom: 16px; line-height: 1.55; }
+    .btn-cta {
+      display: inline-block; background: var(--gr); color: white;
+      padding: 14px 36px; border-radius: 8px; font-size: 0.97rem; font-weight: 700;
+      border: none; cursor: pointer; transition: all .2s; width: 100%; max-width: 360px;
+    }
+    .btn-cta:hover { background: var(--grh); transform: translateY(-1px); box-shadow: 0 5px 16px rgba(45,105,52,.3); }
+    .or-div  { color: var(--mu); font-size: 0.78rem; margin: 12px 0; }
+    .ph-link { font-size: 1.3rem; font-weight: 800; color: var(--dk); text-decoration: none; display: block; }
+    .ph-link:hover { color: var(--gr); }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+    .anim { animation: fadeUp .38s ease; }
+
+    footer { text-align: center; color: #9aaa9a; font-size: 0.71rem; padding: 22px 16px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <svg class="logo-icon" viewBox="0 0 38 38" fill="none">
+      <rect width="38" height="38" rx="6" fill="#2D6934"/>
+      <polygon points="4,24 19,8 34,24" fill="white" opacity=".95"/>
+      <rect x="10" y="24" width="18" height="11" fill="white" opacity=".85"/>
+      <rect x="15" y="28" width="8" height="7" fill="#2D6934"/>
+    </svg>
+    <div class="logo-text">
+      <div class="l1">SEXTON</div>
+      <div class="l2">Roofing &amp; Siding</div>
+    </div>
+  </a>
+  <div class="hdr-phone">413-534-1234</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>Get Your Free Roofing Estimate</h2>
+  <p>Answer 5 quick questions and get an instant ballpark — no obligation, no sales pressure.</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog">
+  <div class="prog-inner" id="progRow">
+    <div class="ps active" data-n="1"><div class="ps-dot">1</div><div class="ps-lbl">Home<br>Size</div></div>
+    <div class="ps"        data-n="2"><div class="ps-dot">2</div><div class="ps-lbl">Roof<br>Pitch</div></div>
+    <div class="ps"        data-n="3"><div class="ps-dot">3</div><div class="ps-lbl">Material</div></div>
+    <div class="ps"        data-n="4"><div class="ps-dot">4</div><div class="ps-lbl">Scope</div></div>
+    <div class="ps"        data-n="5"><div class="ps-dot">5</div><div class="ps-lbl">Extras</div></div>
+    <div class="ps"        data-n="6"><div class="ps-dot">✓</div><div class="ps-lbl">Estimate</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+<div class="card" id="formCard">
+
+  <!-- ══════════════ STEP 1: HOME SIZE ══════════════ -->
+  <div class="panel active" id="p1">
+    <h3>What's your home's approximate size?</h3>
+    <p class="sub">Select the closest match — or enter a custom square footage below.</p>
+
+    <div class="tiles g4" id="t-size">
+
+      <!-- SMALL -->
+      <div class="tile" data-val="1000">
+        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
+          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
+          <rect x="27" y="62" width="46" height="6" fill="#C0B48A"/>
+          <rect x="29" y="46" width="42" height="16" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <polygon points="22,46 50,24 78,46" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="42" y="56" width="16" height="6" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="1"/>
+          <rect x="32" y="49" width="10" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.8"/>
+          <rect x="58" y="49" width="10" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.8"/>
+        </svg>
+        <div class="tl">Small</div>
+        <div class="ts">Under 1,200 sq ft</div>
+      </div>
+
+      <!-- MEDIUM -->
+      <div class="tile" data-val="1700">
+        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
+          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
+          <rect x="16" y="62" width="68" height="6" fill="#C0B48A"/>
+          <rect x="18" y="44" width="64" height="18" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <line x1="18" y1="54" x2="82" y2="54" stroke="#D0C8B8" stroke-width="0.5"/>
+          <polygon points="11,44 50,18 89,44" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="22" y="47" width="11" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="67" y="47" width="11" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="22" y="56" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="65" y="56" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="41" y="55" width="18" height="8" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="1"/>
+        </svg>
+        <div class="tl">Medium</div>
+        <div class="ts">1,200–2,200 sq ft</div>
+      </div>
+
+      <!-- LARGE -->
+      <div class="tile" data-val="2800">
+        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
+          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
+          <rect x="8" y="62" width="84" height="6" fill="#C0B48A"/>
+          <rect x="10" y="42" width="80" height="20" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <line x1="10" y1="54" x2="90" y2="54" stroke="#D0C8B8" stroke-width="0.5"/>
+          <polygon points="4,42 50,14 96,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="14" y="46" width="11" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="44" y="46" width="11" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="74" y="46" width="11" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="14" y="57" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="73" y="57" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+          <rect x="40" y="56" width="20" height="9" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="1"/>
+        </svg>
+        <div class="tl">Large</div>
+        <div class="ts">2,200–3,500 sq ft</div>
+      </div>
+
+      <!-- XL with garage -->
+      <div class="tile" data-val="4200">
+        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
+          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
+          <!-- main house -->
+          <rect x="4" y="42" width="64" height="20" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <line x1="4" y1="54" x2="68" y2="54" stroke="#D0C8B8" stroke-width="0.5"/>
+          <polygon points="2,42 36,16 68,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <!-- garage -->
+          <rect x="68" y="50" width="28" height="12" fill="#E0DAD0" stroke="#B8AF98" stroke-width="1"/>
+          <polygon points="66,50 82,42 96,50" fill="#266030" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="70" y="54" width="24" height="8" rx="1" fill="#C0B8A8" stroke="#A0988A" stroke-width="0.8"/>
+          <line x1="70" y1="57.5" x2="94" y2="57.5" stroke="#A0988A" stroke-width="0.5"/>
+          <!-- foundation -->
+          <rect x="4" y="62" width="92" height="6" fill="#C0B48A"/>
+          <!-- house windows -->
+          <rect x="8"  y="46" width="9" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+          <rect x="28" y="46" width="9" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+          <rect x="8"  y="56" width="12" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+          <rect x="44" y="56" width="14" height="7" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="0.8"/>
+        </svg>
+        <div class="tl">Extra Large</div>
+        <div class="ts">3,500+ sq ft</div>
+      </div>
+    </div>
+
+    <div class="sqft-wrap">
+      <label>Or enter exact square footage:</label>
+      <div class="sqft-row">
+        <input type="number" id="customSqft" placeholder="e.g. 2,100" min="200" max="12000" oninput="onCustomSqft()"/>
+        <span>sq ft</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-p" id="next1" disabled onclick="go(2)">Next: Roof Pitch →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ STEP 2: PITCH ══════════════ -->
+  <div class="panel" id="p2">
+    <h3>What's your roof pitch?</h3>
+    <p class="sub">Pitch is the steepness of your roof — it affects material quantity and labor cost. Not sure? <strong>Moderate</strong> is the most common in Western MA.</p>
+
+    <div class="tiles g4" id="t-pitch">
+
+      <!-- Flat -->
+      <div class="tile" data-val="flat" data-mult="1.00">
+        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
+          <rect x="16" y="50" width="68" height="16" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <polygon points="10,50 50,44 90,50" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <!-- pitch angle arc indicator -->
+          <path d="M 76 50 A 14 14 0 0 0 90 50" stroke="#E8A030" stroke-width="1.5" fill="none"/>
+          <text x="50" y="30" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">&lt; 2:12</text>
+          <text x="50" y="42" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Nearly flat</text>
+        </svg>
+        <div class="tl">Flat / Very Low</div>
+        <div class="ts">&lt; 2:12 — gentle slope</div>
+      </div>
+
+      <!-- Low -->
+      <div class="tile" data-val="low" data-mult="1.08">
+        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
+          <rect x="16" y="56" width="68" height="12" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <polygon points="10,56 50,38 90,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <path d="M 72 56 A 16 16 0 0 0 90 56" stroke="#E8A030" stroke-width="1.5" fill="none"/>
+          <text x="50" y="26" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">3:12</text>
+          <text x="50" y="36" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Gentle slope</text>
+        </svg>
+        <div class="tl">Low</div>
+        <div class="ts">3:12 — subtle incline</div>
+      </div>
+
+      <!-- Moderate (most common) -->
+      <div class="tile" data-val="moderate" data-mult="1.20">
+        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
+          <rect x="20" y="60" width="60" height="10" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <polygon points="14,60 50,36 86,60" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <path d="M 70 60 A 16 16 0 0 0 86 60" stroke="#E8A030" stroke-width="1.5" fill="none"/>
+          <text x="50" y="22" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">6:12</text>
+          <text x="50" y="33" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Most common</text>
+        </svg>
+        <div class="tl">Moderate ★</div>
+        <div class="ts">6:12 — typical home</div>
+      </div>
+
+      <!-- Steep -->
+      <div class="tile" data-val="steep" data-mult="1.35">
+        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
+          <rect x="28" y="64" width="44" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <polygon points="24,64 50,24 76,64" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <path d="M 62 64 A 14 14 0 0 0 76 64" stroke="#E8A030" stroke-width="1.5" fill="none"/>
+          <text x="50" y="13" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">9:12+</text>
+          <text x="50" y="23" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Steep</text>
+        </svg>
+        <div class="tl">Steep</div>
+        <div class="ts">9:12+ — dramatic pitch</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="go(1)">← Back</button>
+      <button class="btn btn-p" id="next2" disabled onclick="go(3)">Next: Material →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ STEP 3: MATERIAL ══════════════ -->
+  <div class="panel" id="p3">
+    <h3>What roofing material are you considering?</h3>
+    <p class="sub">Sexton has specialized in asphalt shingles since 1985 — but we work with all major roofing materials.</p>
+
+    <div class="tiles g4" id="t-material">
+
+      <!-- Asphalt Shingles -->
+      <div class="tile" data-val="Asphalt Shingles" data-low="3.5" data-high="6.5">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <clipPath id="c1"><rect width="90" height="64" rx="5"/></clipPath>
+          <rect width="90" height="64" rx="5" fill="#4E4E4E"/>
+          <g clip-path="url(#c1)">
+            <rect x="0"  y="0"  width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="30" y="0"  width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="60" y="0"  width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="-15" y="12" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="15"  y="12" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="45"  y="12" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="75"  y="12" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="0"  y="24" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="30" y="24" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="60" y="24" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="-15" y="36" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="15"  y="36" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="45"  y="36" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="75"  y="36" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="0"  y="48" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="30" y="48" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+            <rect x="60" y="48" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+          </g>
+        </svg>
+        <div class="tl">Asphalt Shingles ★</div>
+        <div class="ts">Our specialty since 1985</div>
+      </div>
+
+      <!-- Metal -->
+      <div class="tile" data-val="Metal Roofing" data-low="8" data-high="16">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <clipPath id="c2"><rect width="90" height="64" rx="5"/></clipPath>
+          <rect width="90" height="64" rx="5" fill="#C2C8CC"/>
+          <g clip-path="url(#c2)">
+            <rect x="0"  y="0" width="19" height="64" fill="#BCC4CA"/>
+            <rect x="19" y="0" width="17" height="64" fill="#C8D0D4"/>
+            <rect x="36" y="0" width="18" height="64" fill="#B8C0C8"/>
+            <rect x="54" y="0" width="18" height="64" fill="#CAD2D6"/>
+            <rect x="72" y="0" width="18" height="64" fill="#B8C0C8"/>
+            <!-- standing seams -->
+            <rect x="17" y="0" width="4" height="64" fill="#8E9498"/>
+            <rect x="34" y="0" width="4" height="64" fill="#909898"/>
+            <rect x="52" y="0" width="4" height="64" fill="#8E9498"/>
+            <rect x="70" y="0" width="4" height="64" fill="#909898"/>
+          </g>
+        </svg>
+        <div class="tl">Metal Roofing</div>
+        <div class="ts">Standing seam — durable</div>
+      </div>
+
+      <!-- Flat / TPO -->
+      <div class="tile" data-val="Flat / TPO" data-low="5" data-high="10">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <rect width="90" height="64" rx="5" fill="#D6D6CE"/>
+          <line x1="0" y1="21" x2="90" y2="21" stroke="#C0C0B8" stroke-width="2.5"/>
+          <line x1="0" y1="43" x2="90" y2="43" stroke="#C0C0B8" stroke-width="2.5"/>
+          <circle cx="45" cy="32" r="7" fill="none" stroke="#AAAA9E" stroke-width="1.8"/>
+          <circle cx="45" cy="32" r="2.5" fill="#AAAA9E"/>
+          <circle cx="10" cy="21" r="2.5" fill="#AAAA9E"/>
+          <circle cx="80" cy="21" r="2.5" fill="#AAAA9E"/>
+          <circle cx="10" cy="43" r="2.5" fill="#AAAA9E"/>
+          <circle cx="80" cy="43" r="2.5" fill="#AAAA9E"/>
+          <text x="45" y="13" text-anchor="middle" fill="#888882" font-size="9.5" font-weight="600">TPO / EPDM</text>
+          <text x="45" y="57" text-anchor="middle" fill="#888882" font-size="8">Low-slope membrane</text>
+        </svg>
+        <div class="tl">Flat / TPO</div>
+        <div class="ts">Low-slope &amp; commercial</div>
+      </div>
+
+      <!-- Tile / Slate -->
+      <div class="tile" data-val="Tile / Slate" data-low="12" data-high="22">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <clipPath id="c3"><rect width="90" height="64" rx="5"/></clipPath>
+          <rect width="90" height="64" rx="5" fill="#C8A87A"/>
+          <g clip-path="url(#c3)">
+            <rect x="0"  y="0"  width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="30" y="0"  width="30" height="16" rx="3" fill="#C8A878" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="60" y="0"  width="30" height="16" rx="3" fill="#B89668" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="-15" y="14" width="30" height="16" rx="3" fill="#C4A274" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="15"  y="14" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="45"  y="14" width="30" height="16" rx="3" fill="#C8A878" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="75"  y="14" width="30" height="16" rx="3" fill="#B89668" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="0"  y="28" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="30" y="28" width="30" height="16" rx="3" fill="#C4A274" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="60" y="28" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="-15" y="42" width="30" height="16" rx="3" fill="#C8A878" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="15"  y="42" width="30" height="16" rx="3" fill="#B89668" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="45"  y="42" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
+            <rect x="75"  y="42" width="30" height="16" rx="3" fill="#C4A274" stroke="#9A7A48" stroke-width="1"/>
+          </g>
+        </svg>
+        <div class="tl">Tile / Slate</div>
+        <div class="ts">Premium classic look</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="go(2)">← Back</button>
+      <button class="btn btn-p" id="next3" disabled onclick="go(4)">Next: Scope →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ STEP 4: SCOPE ══════════════ -->
+  <div class="panel" id="p4">
+    <h3>What's the scope of work?</h3>
+    <p class="sub">Are we patching a leak or starting fresh? This has the biggest impact on your estimate.</p>
+
+    <div class="tiles g2" id="t-scope">
+
+      <!-- Minor Repair -->
+      <div class="tile" data-val="Minor Repair" data-slow="0.07" data-shigh="0.14">
+        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
+          <polygon points="6,58 50,18 94,58" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="20" y="58" width="60" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- patch highlight -->
+          <rect x="34" y="30" width="22" height="14" rx="2" fill="#E8A030" stroke="#C07820" stroke-width="1.2" opacity="0.92"/>
+          <text x="45" y="40" text-anchor="middle" fill="white" font-size="9" font-weight="700">PATCH</text>
+        </svg>
+        <div class="tl">Minor Repair</div>
+        <div class="ts">Small leak or a few shingles replaced</div>
+      </div>
+
+      <!-- Partial Replacement -->
+      <div class="tile" data-val="Partial Replacement" data-slow="0.35" data-shigh="0.55">
+        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
+          <clipPath id="leftHalf"><polygon points="6,58 50,18 50,58"/></clipPath>
+          <clipPath id="rightHalf"><polygon points="50,18 94,58 50,58"/></clipPath>
+          <polygon points="6,58 50,18 94,58" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <!-- right side = new/lighter -->
+          <polygon points="50,18 94,58 50,58" fill="#46A050" opacity="0.85"/>
+          <line x1="50" y1="18" x2="50" y2="58" stroke="white" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <rect x="20" y="58" width="60" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <text x="72" y="48" text-anchor="middle" fill="white" font-size="7.5" font-weight="700">NEW</text>
+        </svg>
+        <div class="tl">Partial Replacement</div>
+        <div class="ts">One section or slope needs replacement</div>
+      </div>
+
+      <!-- Full Replacement -->
+      <div class="tile" data-val="Full Replacement" data-slow="1.0" data-shigh="1.0">
+        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
+          <polygon points="6,56 50,14 94,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="18" y="56" width="64" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- shingle row lines -->
+          <line x1="22" y1="50" x2="78" y2="50" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
+          <line x1="28" y1="42" x2="72" y2="42" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
+          <line x1="34" y1="34" x2="66" y2="34" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
+          <line x1="40" y1="26" x2="60" y2="26" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
+          <text x="50" y="62" text-anchor="middle" fill="#2D6934" font-size="7" font-weight="700">FULL TEAR-OFF</text>
+        </svg>
+        <div class="tl">Full Replacement</div>
+        <div class="ts">Complete tear-off and brand-new install</div>
+      </div>
+
+      <!-- Storm Damage -->
+      <div class="tile" data-val="Storm Damage" data-slow="0.40" data-shigh="0.85">
+        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
+          <polygon points="6,58 50,18 94,58" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="20" y="58" width="60" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- hail damage circles -->
+          <circle cx="32" cy="42" r="5" fill="none" stroke="#E83030" stroke-width="1.5"/>
+          <circle cx="50" cy="30" r="4" fill="none" stroke="#E83030" stroke-width="1.5"/>
+          <circle cx="64" cy="44" r="5" fill="none" stroke="#E83030" stroke-width="1.5"/>
+          <!-- lightning bolt -->
+          <polyline points="54,6 50,16 54,16 46,28" stroke="#E8D030" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <div class="tl">Storm Damage</div>
+        <div class="ts">Hail, wind, fallen tree, or ice dam</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="go(3)">← Back</button>
+      <button class="btn btn-p" id="next4" disabled onclick="go(5)">Next: Extras →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ STEP 5: COMPLICATIONS ══════════════ -->
+  <div class="panel" id="p5">
+    <h3>Any of these on your roof?</h3>
+    <p class="sub">Select everything that applies — these add complexity and cost. All are optional.</p>
+    <div class="multi-hint">Tip: you can select multiple options.</div>
+
+    <div class="tiles g3" id="t-comps">
+
+      <!-- Dormers -->
+      <div class="tile" data-val="Dormers" data-add-low="500" data-add-high="900">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <polygon points="4,56 45,20 86,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="8" y="56" width="74" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- dormer box -->
+          <rect x="30" y="30" width="30" height="20" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- dormer roof -->
+          <polygon points="26,30 45,18 64,30" fill="#266030" stroke="#1B3A22" stroke-width="1.2"/>
+          <!-- dormer window -->
+          <rect x="34" y="33" width="22" height="14" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.8"/>
+          <line x1="45" y1="33" x2="45" y2="47" stroke="#8FBDD8" stroke-width="0.5"/>
+          <line x1="34" y1="40" x2="56" y2="40" stroke="#8FBDD8" stroke-width="0.5"/>
+        </svg>
+        <div class="tl">Dormers</div>
+        <div class="ts">Windows that pop out of the roofline</div>
+      </div>
+
+      <!-- Skylights -->
+      <div class="tile" data-val="Skylights" data-add-low="300" data-add-high="650">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <polygon points="4,56 45,20 86,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="8" y="56" width="74" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- skylight -->
+          <rect x="32" y="35" width="26" height="16" rx="1" fill="#90D8F8" stroke="#50A8C8" stroke-width="1.5"/>
+          <rect x="35" y="38" width="9" height="10" fill="#B0E8F8" opacity="0.7"/>
+          <rect x="46" y="38" width="9" height="10" fill="#B0E8F8" opacity="0.7"/>
+          <!-- light ray -->
+          <line x1="45" y1="51" x2="38" y2="62" stroke="#E8E030" stroke-width="1" opacity="0.6"/>
+          <line x1="45" y1="51" x2="52" y2="62" stroke="#E8E030" stroke-width="1" opacity="0.6"/>
+        </svg>
+        <div class="tl">Skylights</div>
+        <div class="ts">Glass panels cut into the roof</div>
+      </div>
+
+      <!-- Chimney -->
+      <div class="tile" data-val="Chimney Flashing" data-add-low="250" data-add-high="500">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <polygon points="4,56 45,20 86,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="8" y="56" width="74" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- chimney -->
+          <rect x="37" y="6" width="16" height="32" fill="#C08860" stroke="#8A5830" stroke-width="1"/>
+          <line x1="37" y1="13" x2="53" y2="13" stroke="#8A5830" stroke-width="0.6"/>
+          <line x1="37" y1="20" x2="53" y2="20" stroke="#8A5830" stroke-width="0.6"/>
+          <line x1="37" y1="27" x2="53" y2="27" stroke="#8A5830" stroke-width="0.6"/>
+          <line x1="45" y1="6"  x2="45" y2="13" stroke="#8A5830" stroke-width="0.6"/>
+          <line x1="45" y1="20" x2="45" y2="27" stroke="#8A5830" stroke-width="0.6"/>
+          <!-- flashing -->
+          <rect x="35" y="35" width="20" height="3" fill="#B0B0A0" stroke="#909080" stroke-width="0.5"/>
+          <!-- chimney cap -->
+          <rect x="35" y="3" width="20" height="4" fill="#7A5028"/>
+        </svg>
+        <div class="tl">Chimney</div>
+        <div class="ts">Requires flashing / re-sealing</div>
+      </div>
+
+      <!-- Complex valleys -->
+      <div class="tile" data-val="Complex Valleys / Hips" data-add-pct="0.14">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <!-- Two intersecting gables -->
+          <polygon points="4,56 32,26 60,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <polygon points="30,56 58,22 86,56" fill="#266030" stroke="#1B3A22" stroke-width="1.5"/>
+          <!-- valley line -->
+          <line x1="45" y1="38" x2="45" y2="56" stroke="#E8D030" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <!-- ridge line connecting peaks -->
+          <line x1="32" y1="26" x2="58" y2="22" stroke="#1B3A22" stroke-width="1" opacity="0.5"/>
+          <rect x="4" y="56" width="82" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+        </svg>
+        <div class="tl">Complex Roofline</div>
+        <div class="ts">Multiple valleys, hips, or gables</div>
+      </div>
+
+      <!-- Gutters -->
+      <div class="tile" data-val="Gutters / Fascia" data-add-low="1000" data-add-high="2200">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <polygon points="4,42 45,16 86,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="14" y="42" width="62" height="10" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <!-- gutter channel -->
+          <rect x="4" y="40" width="82" height="6" rx="3" fill="#8098B0" stroke="#6080A0" stroke-width="1"/>
+          <!-- downspout -->
+          <rect x="72" y="46" width="7" height="16" fill="#8098B0" stroke="#6080A0" stroke-width="0.8"/>
+          <rect x="70" y="61" width="12" height="3" rx="1" fill="#6080A0"/>
+          <rect x="14" y="52" width="62" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+        </svg>
+        <div class="tl">Gutters / Fascia</div>
+        <div class="ts">New or replacement gutters</div>
+      </div>
+
+      <!-- None -->
+      <div class="tile" data-val="None" data-add-low="0" data-add-high="0" id="noneComp">
+        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+          <polygon points="4,55 45,20 86,55" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+          <rect x="14" y="55" width="62" height="7" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+          <circle cx="45" cy="40" r="11" fill="white" stroke="#2D6934" stroke-width="1.8"/>
+          <text x="45" y="45" text-anchor="middle" fill="#2D6934" font-size="16" font-weight="800">✓</text>
+        </svg>
+        <div class="tl">None of these</div>
+        <div class="ts">Standard roof, no extras</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="go(4)">← Back</button>
+      <button class="btn btn-p" onclick="showEstimate()">See My Estimate →</button>
+    </div>
+    <div class="skip"><button onclick="showEstimate()">Skip — show estimate without extras</button></div>
+  </div>
+
+</div><!-- /card -->
+
+<!-- ══════════════ RESULTS ══════════════ -->
+<div class="result" id="resultPanel">
+
+  <div class="est-band anim">
+    <div class="est-tag">Your Ballpark Estimate</div>
+    <div class="est-num" id="estNum">—</div>
+    <div class="est-note">Preliminary range based on your inputs · Final price confirmed after free on-site inspection</div>
+  </div>
+
+  <!-- Purple trust band matching their site -->
+  <div class="trust-band">
+    <span class="tb">Fully Licensed &amp; Insured</span>
+    <span class="tb">Shingle Specialist Since 1985</span>
+    <span class="tb">40+ Years Experience</span>
+    <span class="tb">Women-Owned</span>
+    <span class="tb">Family &amp; Locally Owned</span>
+    <span class="tb">Outstanding Warranties</span>
+  </div>
+
+  <div class="card anim">
+    <h3 style="margin-bottom:16px">Your Project Summary</h3>
+    <div class="sum-grid" id="sumGrid"></div>
+
+    <div class="cta-box">
+      <p>Ready for an exact number? Our team serves <strong>Hampshire County &amp; Western Massachusetts</strong>. We'll come to you for a free, no-pressure on-site inspection.</p>
+      <button class="btn-cta" onclick="ctaClick()">📋 Request My Free Inspection</button>
+      <div class="or-div">— or call us now —</div>
+      <a class="ph-link" href="tel:4135341234">413-534-1234</a>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <button class="btn btn-g" onclick="restart()" style="font-size:0.82rem; padding:10px 22px;">↩ Start Over</button>
+  </div>
+</div>
+
+</main>
+
+<footer>© 2026 Sexton Roofing &amp; Siding · Hampshire County, Western Massachusetts · 413-534-1234<br>Estimates are preliminary and subject to on-site inspection. Prices may vary based on site conditions.</footer>
+
+<script>
+// ──────────────────────────────────
+// STATE
+// ──────────────────────────────────
+const S = {
+  sqft: null,
+  pitchMult: null, pitchLabel: '',
+  matLow: null, matHigh: null, matLabel: '',
+  scopeLow: null, scopeHigh: null, scopeLabel: '',
+  comps: [], compAddLow: 0, compAddHigh: 0, compPct: 0,
+};
+
+// ──────────────────────────────────
+// NAV
+// ──────────────────────────────────
+let cur = 1;
+function go(n) {
+  document.getElementById('p' + cur)?.classList.remove('active');
+  cur = n;
+  document.getElementById('p' + n)?.classList.add('active');
+  document.querySelectorAll('#progRow .ps').forEach(el => {
+    const i = +el.dataset.n;
+    el.classList.remove('active','done');
+    if (i < n) el.classList.add('done');
+    if (i === n) el.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ──────────────────────────────────
+// SINGLE-SELECT TILES
+// ──────────────────────────────────
+function initSingle(cId, nextId, cb) {
+  document.querySelectorAll('#' + cId + ' .tile').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('#' + cId + ' .tile').forEach(x => x.classList.remove('sel'));
+      t.classList.add('sel');
+      cb(t);
+      if (nextId) document.getElementById(nextId).disabled = false;
+    });
+  });
+}
+
+initSingle('t-size', 'next1', t => {
+  S.sqft = +t.dataset.val;
+  document.getElementById('customSqft').value = '';
+});
+
+initSingle('t-pitch', 'next2', t => {
+  S.pitchMult  = +t.dataset.mult;
+  S.pitchLabel = t.querySelector('.tl').textContent.replace('★','').trim();
+});
+
+initSingle('t-material', 'next3', t => {
+  S.matLow   = +t.dataset.low;
+  S.matHigh  = +t.dataset.high;
+  S.matLabel = t.dataset.val;
+});
+
+initSingle('t-scope', 'next4', t => {
+  S.scopeLow   = +t.dataset.slow;
+  S.scopeHigh  = +t.dataset.shigh;
+  S.scopeLabel = t.dataset.val;
+});
+
+// Custom sqft
+function onCustomSqft() {
+  const v = parseInt(document.getElementById('customSqft').value);
+  if (v > 0) {
+    S.sqft = v;
+    document.querySelectorAll('#t-size .tile').forEach(t => t.classList.remove('sel'));
+    document.getElementById('next1').disabled = false;
+  }
+}
+
+// ──────────────────────────────────
+// MULTI-SELECT (complications)
+// ──────────────────────────────────
+const noneEl = document.getElementById('noneComp');
+document.querySelectorAll('#t-comps .tile').forEach(t => {
+  t.addEventListener('click', () => {
+    if (t.id === 'noneComp') {
+      document.querySelectorAll('#t-comps .tile').forEach(x => x.classList.remove('sel'));
+      t.classList.add('sel');
+    } else {
+      noneEl.classList.remove('sel');
+      t.classList.toggle('sel');
+    }
+    // Rebuild state
+    S.comps = [];
+    S.compAddLow = 0; S.compAddHigh = 0; S.compPct = 0;
+    document.querySelectorAll('#t-comps .tile.sel').forEach(x => {
+      S.comps.push(x.dataset.val);
+      S.compAddLow  += +(x.dataset.addLow  || 0);
+      S.compAddHigh += +(x.dataset.addHigh || 0);
+      S.compPct     += +(x.dataset.addPct  || 0);
+    });
+  });
+});
+
+// ──────────────────────────────────
+// PRICING
+// ──────────────────────────────────
+function calc() {
+  const sqft  = S.sqft      || 1500;
+  const pm    = S.pitchMult || 1.12;
+  const ml    = S.matLow    || 3.5;
+  const mh    = S.matHigh   || 6.5;
+  const sl    = S.scopeLow  || 1.0;
+  const sh    = S.scopeHigh || 1.0;
+  const pp    = S.compPct   || 0;
+  const al    = S.compAddLow  || 0;
+  const ah    = S.compAddHigh || 0;
+
+  // Roof area = home sqft × pitch factor (roofs are bigger than floor area)
+  const roofArea = sqft * pm;
+
+  let low  = roofArea * ml * sl * (1 + pp) + al;
+  let high = roofArea * mh * sh * (1 + pp) + ah;
+
+  // Round to nearest $50, enforce minimums
+  low  = Math.max(Math.round(low  / 50) * 50, 300);
+  high = Math.max(Math.round(high / 50) * 50, 500);
+  return [low, high];
+}
+
+// ──────────────────────────────────
+// SHOW RESULTS
+// ──────────────────────────────────
+function showEstimate() {
+  const [low, high] = calc();
+  document.getElementById('estNum').textContent =
+    '$' + low.toLocaleString() + ' – $' + high.toLocaleString();
+
+  const compStr = S.comps.length && S.comps[0] !== 'None'
+    ? S.comps.join(', ')
+    : 'None / standard';
+
+  const rows = [
+    ['Home Size',  (S.sqft || '—').toLocaleString() + ' sq ft'],
+    ['Roof Pitch', S.pitchLabel || 'Not specified'],
+    ['Material',   S.matLabel   || 'Not specified'],
+    ['Scope',      S.scopeLabel || 'Not specified'],
+    ['Extras',     compStr],
+  ];
+
+  document.getElementById('sumGrid').innerHTML = rows.map(([k,v]) =>
+    `<div class="si"><div class="k">${k}</div><div class="v">${v}</div></div>`
+  ).join('');
+
+  document.getElementById('formCard').style.display = 'none';
+  document.getElementById('resultPanel').style.display = 'block';
+  document.getElementById('resultPanel').classList.add('active');
+
+  // All steps done
+  document.querySelectorAll('#progRow .ps').forEach(el => {
+    el.classList.remove('active');
+    el.classList.add('done');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function ctaClick() {
+  alert('In your live site, this would open a booking form or calendar.\n\nFor now, call us at 413-534-1234 and mention your online estimate!');
+}
+
+function restart() {
+  document.querySelectorAll('.tile').forEach(t => t.classList.remove('sel'));
+  Object.assign(S, { sqft:null, pitchMult:null, pitchLabel:'', matLow:null, matHigh:null, matLabel:'', scopeLow:null, scopeHigh:null, scopeLabel:'', comps:[], compAddLow:0, compAddHigh:0, compPct:0 });
+  ['next1','next2','next3','next4'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
+  document.getElementById('customSqft').value = '';
+  document.getElementById('formCard').style.display = 'block';
+  document.getElementById('resultPanel').style.display = 'none';
+  document.getElementById('resultPanel').classList.remove('active');
+  go(1);
+}
+</script>
+</body>
+</html>
