@@ -1,910 +1,1203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Free Estimate — Sexton Roofing &amp; Siding</title>
-  <style>
-    :root {
-      --dk:   #1B3A22;
-      --gr:   #2D6934;
-      --grh:  #245A2C;
-      --pur:  #6B4A8A;
-      --sage: #5A7A5A;
-      --lt:   #EDF5EE;
-      --bd:   #C5DAC6;
-      --wh:   #FFFFFF;
-      --bg:   #F4F6F4;
-      --tx:   #1A2B1A;
-      --mu:   #566057;
-      --r:    12px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--tx); min-height: 100vh; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roofing Estimate — Sexton Roofing & Siding</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ── Header ── */
-    header {
-      background: var(--dk); color: white;
-      padding: 0 28px; height: 58px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 3px solid var(--gr);
-      position: sticky; top: 0; z-index: 100;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: white; }
-    .logo-icon { width: 38px; height: 38px; }
-    .logo-text .l1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 2px; line-height: 1; }
-    .logo-text .l2 { font-size: 0.62rem; opacity: .65; letter-spacing: .5px; margin-top: 1px; }
-    .hdr-phone { font-size: 0.9rem; font-weight: 600; opacity: .9; white-space: nowrap; }
+  :root {
+    --green:       #2c4a35;
+    --green-mid:   #3a5c44;
+    --green-light: #4d7a59;
+    --purple:      #5c3a7e;
+    --purple-mid:  #6e4a96;
+    --sage:        #6b8f6e;
+    --sage-bg:     #e8f0e9;
+    --white:       #ffffff;
+    --offwhite:    #f6f8f5;
+    --text:        #1e2b1f;
+    --text-mid:    #475c48;
+    --text-light:  #8a9e8b;
+    --border:      #ccd8cd;
+    --radius:      2px;
+    --shadow:      0 2px 12px rgba(30,43,31,0.09);
+    --shadow-lg:   0 6px 32px rgba(30,43,31,0.14);
+  }
 
-    /* ── Hero ── */
-    .hero {
-      background: linear-gradient(155deg, var(--dk) 0%, #2B5535 100%);
-      color: white; text-align: center; padding: 42px 24px 36px;
-    }
-    .hero h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
-    .hero p  { font-size: 0.95rem; opacity: .85; max-width: 460px; margin: 0 auto; line-height: 1.5; }
+  html { scroll-behavior: smooth; }
 
-    /* ── Progress ── */
-    .prog { background: white; border-bottom: 1px solid var(--bd); padding: 16px 20px 0; }
-    .prog-inner { max-width: 680px; margin: 0 auto; display: flex; }
-    .ps {
-      flex: 1; display: flex; flex-direction: column; align-items: center;
-      position: relative;
-    }
-    .ps:not(:last-child)::after {
-      content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px;
-      background: var(--bd); z-index: 0; transition: background .3s;
-    }
-    .ps.done:not(:last-child)::after { background: var(--gr); }
-    .ps-dot {
-      width: 28px; height: 28px; border-radius: 50%;
-      border: 2px solid var(--bd); background: white;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.72rem; font-weight: 700; color: var(--mu);
-      position: relative; z-index: 1; transition: all .3s;
-    }
-    .ps.active .ps-dot { border-color: var(--gr); color: var(--gr); background: #E8F4EA; }
-    .ps.done   .ps-dot { background: var(--gr); border-color: var(--gr); color: white; }
-    .ps-lbl { font-size: 0.6rem; font-weight: 600; color: var(--mu); margin: 5px 0 10px; text-align: center; line-height: 1.2; }
-    .ps.active .ps-lbl { color: var(--gr); font-weight: 700; }
-    .ps.done   .ps-lbl { color: var(--tx); }
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
 
-    /* ── Main card ── */
-    main { max-width: 760px; margin: 30px auto 60px; padding: 0 16px; }
-    .card { background: white; border-radius: var(--r); box-shadow: 0 2px 22px rgba(0,0,0,0.07); padding: 38px 44px; }
-    @media (max-width: 600px) { .card { padding: 24px 18px; } }
+  /* ── Header ── */
+  .site-header {
+    background: var(--green);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    border-bottom: 3px solid var(--sage);
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 300;
+    color: #a8c4ad;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .header-phone {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .header-phone:hover { color: #a8c4ad; }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .panel h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
-    .panel .sub { color: var(--mu); font-size: 0.86rem; margin-bottom: 22px; line-height: 1.5; }
+  /* ── Layout ── */
+  .page-wrap {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 36px 16px 60px;
+  }
+  .estimator-shell { width: 100%; max-width: 600px; }
 
-    /* ── Tile grids ── */
-    .tiles { display: grid; gap: 11px; margin-bottom: 22px; }
-    .g2 { grid-template-columns: repeat(2,1fr); }
-    .g3 { grid-template-columns: repeat(3,1fr); }
-    .g4 { grid-template-columns: repeat(4,1fr); }
-    @media (max-width:560px) { .g4, .g3 { grid-template-columns: repeat(2,1fr); } }
+  /* ── Intro ── */
+  .estimator-intro {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .estimator-intro h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .estimator-intro p {
+    color: var(--text-mid);
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.6;
+  }
 
-    .tile {
-      border: 2px solid var(--bd); border-radius: 10px;
-      padding: 13px 10px 11px; cursor: pointer; text-align: center;
-      transition: all .2s; user-select: none; position: relative;
-      background: white;
-    }
-    .tile:hover { border-color: var(--gr); background: var(--lt); }
-    .tile.sel {
-      border-color: var(--gr); background: var(--lt);
-      box-shadow: 0 0 0 3px rgba(45,105,52,.13);
-    }
-    .tile.sel::after {
-      content: '✓'; position: absolute; top: 6px; right: 8px;
-      font-size: 0.7rem; color: var(--gr); font-weight: 700;
-    }
-    .tile svg { display: block; margin: 0 auto 8px; }
-    .tile .tl { font-weight: 700; font-size: 0.82rem; color: var(--tx); line-height: 1.2; }
-    .tile .ts { font-size: 0.69rem; color: var(--mu); margin-top: 3px; line-height: 1.3; }
+  /* ── Progress ── */
+  .progress-wrap { margin-bottom: 24px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 7px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
 
-    /* custom sqft */
-    .sqft-wrap { margin-bottom: 22px; }
-    .sqft-wrap label { font-size: 0.8rem; font-weight: 600; color: var(--mu); display: block; margin-bottom: 6px; }
-    .sqft-row { display: flex; align-items: center; gap: 10px; }
-    .sqft-row input {
-      width: 130px; padding: 9px 12px; border: 1.5px solid var(--bd); border-radius: 8px;
-      font-size: 0.97rem; text-align: center; font-weight: 600;
-    }
-    .sqft-row input:focus { outline: none; border-color: var(--gr); box-shadow: 0 0 0 3px rgba(45,105,52,.1); }
-    .sqft-row span { color: var(--mu); font-size: 0.84rem; }
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 4px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border-top: 4px solid var(--green);
+  }
+  .card-body { padding: 32px 36px 28px; }
 
-    .multi-hint { font-size: 0.77rem; color: var(--mu); font-style: italic; margin-bottom: 8px; }
+  /* ── Step ── */
+  .step { display: none; }
+  .step.active { display: block; animation: fadeUp 0.28s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 
-    /* ── Buttons ── */
-    .btn-row { display: flex; gap: 12px; margin-top: 6px; }
-    .btn {
-      padding: 12px 22px; border-radius: 8px; font-size: 0.92rem;
-      font-weight: 700; cursor: pointer; border: none; transition: all .2s;
-    }
-    .btn-p { background: var(--gr); color: white; flex: 1; }
-    .btn-p:hover { background: var(--grh); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(45,105,52,.28); }
-    .btn-p:disabled { background: #adbdae; cursor: not-allowed; transform: none; box-shadow: none; }
-    .btn-g { background: transparent; color: var(--mu); border: 1.5px solid var(--bd); }
-    .btn-g:hover { border-color: #9aaa9a; color: var(--tx); }
+  .step-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+  .step-question {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+  .step-hint {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 22px;
+    line-height: 1.55;
+    font-weight: 300;
+    font-style: italic;
+  }
 
-    .skip { text-align: center; margin-top: 11px; }
-    .skip button { background: none; border: none; color: var(--mu); font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+  /* ── Option buttons ── */
+  .options-grid { display: grid; gap: 9px; }
+  .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .options-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
 
-    /* ── Results ── */
-    .result { display: none; }
-    .result.active { display: block; }
+  .option-btn {
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    font-family: 'Open Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .option-btn:hover { border-color: var(--green-light); background: var(--sage-bg); }
+  .option-btn.selected { border-color: var(--green); background: var(--sage-bg); }
+  .opt-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .opt-sub {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    display: block;
+    margin-top: 1px;
+    font-weight: 300;
+  }
+  .opt-icon { font-size: 1.2rem; flex-shrink: 0; }
 
-    .est-band {
-      background: linear-gradient(140deg, var(--dk) 0%, #2A5530 100%);
-      color: white; border-radius: var(--r); padding: 30px 28px 26px;
-      text-align: center; margin-bottom: 18px;
-    }
-    .est-tag  { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.3px; opacity: .7; margin-bottom: 7px; }
-    .est-num  { font-size: 2.65rem; font-weight: 800; letter-spacing: -1px; }
-    .est-note { font-size: 0.73rem; opacity: .6; margin-top: 8px; }
+  /* ── Yes/No ── */
+  .yesno-wrap { display: flex; gap: 9px; }
+  .yesno-btn {
+    flex: 1;
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 13px;
+    cursor: pointer;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: all 0.16s ease;
+    text-align: center;
+  }
+  .yesno-btn:hover { border-color: var(--green-light); background: var(--sage-bg); }
+  .yesno-btn.selected { border-color: var(--green); background: var(--sage-bg); color: var(--green); }
 
-    /* purple trust band matching their site */
-    .trust-band {
-      background: var(--pur); color: white;
-      display: flex; flex-wrap: wrap; gap: 6px 16px;
-      justify-content: center; padding: 12px 20px;
-      border-radius: var(--r); margin-bottom: 18px;
-    }
-    .tb { font-size: 0.73rem; font-weight: 600; }
-    .tb::before { content: '✓  '; }
+  /* ── Follow-up ── */
+  .followup {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: none;
+    animation: fadeUp 0.22s ease;
+  }
+  .followup.visible { display: block; }
+  .followup-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
 
-    .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
-    @media (max-width:480px) { .sum-grid { grid-template-columns: 1fr; } }
-    .si { background: var(--bg); border-radius: 8px; padding: 11px 14px; }
-    .si .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: .5px; color: var(--mu); font-weight: 600; }
-    .si .v { font-size: 0.93rem; font-weight: 700; margin-top: 3px; }
+  /* ── Inputs ── */
+  .text-input {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.16s;
+    outline: none;
+  }
+  .text-input:focus { border-color: var(--green); }
+  .text-input.error { border-color: #c0392b; }
+  .input-error {
+    font-size: 0.76rem;
+    color: #c0392b;
+    margin-top: 5px;
+    display: none;
+  }
+  .input-error.visible { display: block; }
 
-    .cta-box { border-top: 1px solid var(--bd); padding-top: 22px; text-align: center; }
-    .cta-box p { color: var(--mu); font-size: 0.85rem; margin-bottom: 16px; line-height: 1.55; }
-    .btn-cta {
-      display: inline-block; background: var(--gr); color: white;
-      padding: 14px 36px; border-radius: 8px; font-size: 0.97rem; font-weight: 700;
-      border: none; cursor: pointer; transition: all .2s; width: 100%; max-width: 360px;
-    }
-    .btn-cta:hover { background: var(--grh); transform: translateY(-1px); box-shadow: 0 5px 16px rgba(45,105,52,.3); }
-    .or-div  { color: var(--mu); font-size: 0.78rem; margin: 12px 0; }
-    .ph-link { font-size: 1.3rem; font-weight: 800; color: var(--dk); text-decoration: none; display: block; }
-    .ph-link:hover { color: var(--gr); }
+  /* ── Zip typeahead ── */
+  .zip-wrap { position: relative; }
+  .zip-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0; right: 0;
+    background: var(--white);
+    border: 2px solid var(--green);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+  }
+  .zip-dropdown.open { display: block; }
+  .zip-option {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--offwhite);
+    transition: background 0.1s;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .zip-option:last-child { border-bottom: none; }
+  .zip-option:hover, .zip-option.highlighted { background: var(--sage-bg); }
+  .zip-option strong { color: var(--green); font-weight: 700; }
+  .zip-status {
+    font-size: 0.8rem;
+    margin-top: 8px;
+    padding: 7px 11px;
+    border-radius: var(--radius);
+    display: none;
+    font-weight: 500;
+  }
+  .zip-status.ok  { display: block; background: #e6f4e8; color: #2a6b35; }
+  .zip-status.err { display: block; background: #fdf0ef; color: #c0392b; }
 
-    @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-    .anim { animation: fadeUp .38s ease; }
+  /* ── Qty stepper ── */
+  .qty-wrap {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    width: fit-content;
+  }
+  .qty-btn {
+    width: 42px; height: 42px;
+    background: var(--offwhite);
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--green);
+    font-weight: 700;
+    transition: background 0.14s;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .qty-btn:hover { background: var(--sage-bg); }
+  .qty-display {
+    width: 50px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--white);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
 
-    footer { text-align: center; color: #9aaa9a; font-size: 0.71rem; padding: 22px 16px; }
-  </style>
+  /* ── Navigation ── */
+  .card-nav {
+    padding: 18px 36px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--offwhite);
+    background: var(--white);
+  }
+  .btn-back {
+    background: none;
+    border: none;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 8px 0;
+    transition: color 0.14s;
+  }
+  .btn-back:hover { color: var(--green); }
+  .btn-back:disabled { opacity: 0; pointer-events: none; }
+
+  .btn-restart-nav {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 7px 14px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn-restart-nav:hover { border-color: var(--green); color: var(--green); }
+
+  .btn-next {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 28px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.16s, transform 0.1s;
+  }
+  .btn-next:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-next:active { transform: translateY(0); }
+  .btn-next:disabled { background: var(--border); cursor: not-allowed; transform: none; }
+
+  /* ── Results ── */
+  .results-header {
+    background: var(--green);
+    padding: 28px 36px 24px;
+    color: var(--white);
+  }
+  .results-header .step-label { color: #a8c4ad; }
+  .results-header .step-question { color: var(--white); font-size: 1.2rem; }
+  .estimate-range {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .estimate-low, .estimate-high {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .estimate-sep { font-size: 1.1rem; color: #a8c4ad; font-weight: 300; }
+  .estimate-label {
+    font-size: 0.68rem;
+    color: #a8c4ad;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .results-body { padding: 24px 36px 28px; }
+
+  .results-summary {
+    background: var(--sage-bg);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--green);
+  }
+  .results-summary h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 10px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+  .summary-item {
+    font-size: 0.82rem;
+    display: flex;
+    gap: 6px;
+  }
+  .summary-item span:first-child { color: var(--text-light); font-weight: 300; }
+  .summary-item span:last-child  { font-weight: 600; color: var(--text); }
+
+  .email-prompt {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .email-prompt p {
+    font-size: 0.86rem;
+    color: var(--text-mid);
+    margin-bottom: 11px;
+    line-height: 1.5;
+  }
+  .email-row { display: flex; gap: 8px; }
+  .email-row .text-input { flex: 1; }
+  .btn-email {
+    background: var(--purple);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s;
+  }
+  .btn-email:hover { background: var(--purple-mid); }
+  .email-thanks { font-size: 0.84rem; color: #2a6b35; display: none; padding: 6px 0; font-weight: 500; }
+  .email-thanks.visible { display: block; }
+
+  /* ── CTA block ── */
+  .cta-block {
+    background: var(--sage);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .cta-text { color: var(--white); }
+  .cta-text strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .cta-text span {
+    font-size: 0.78rem;
+    font-weight: 300;
+    opacity: 0.9;
+    line-height: 1.4;
+  }
+  .btn-cta {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 22px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.14s;
+    white-space: nowrap;
+  }
+  .btn-cta:hover { background: var(--green-mid); }
+
+  .disclaimer {
+    margin-top: 18px;
+    font-size: 0.71rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-style: italic;
+  }
+  .btn-restart {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn-restart:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── Footer ── */
+  .site-footer {
+    background: var(--green);
+    text-align: center;
+    padding: 14px;
+    font-size: 0.7rem;
+    color: #7a9e80;
+    letter-spacing: 0.06em;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    .card-body, .card-nav, .results-header, .results-body { padding-left: 18px; padding-right: 18px; }
+    .options-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+    .estimate-low, .estimate-high { font-size: 2rem; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .email-row { flex-direction: column; }
+    .header-phone { display: none; }
+    .trust-bar { gap: 12px; }
+  }
+</style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-  <a class="logo" href="#">
-    <svg class="logo-icon" viewBox="0 0 38 38" fill="none">
-      <rect width="38" height="38" rx="6" fill="#2D6934"/>
-      <polygon points="4,24 19,8 34,24" fill="white" opacity=".95"/>
-      <rect x="10" y="24" width="18" height="11" fill="white" opacity=".85"/>
-      <rect x="15" y="28" width="8" height="7" fill="#2D6934"/>
+<header class="site-header">
+  <div class="header-logo">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 3L33 14V33H23V23H13V33H3V14L18 3Z" fill="white" opacity="0.15"/>
+      <path d="M18 3L33 14V33H23V23H13V33H3V14L18 3Z" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M11 14 L18 8 L25 14" stroke="white" stroke-width="1.5" fill="none"/>
+      <rect x="14" y="17" width="4" height="4" rx="0.5" fill="white" opacity="0.8"/>
+      <rect x="20" y="17" width="3" height="3" rx="0.5" fill="white" opacity="0.5"/>
     </svg>
-    <div class="logo-text">
-      <div class="l1">SEXTON</div>
-      <div class="l2">Roofing &amp; Siding</div>
+    <div>
+      <div class="brand-name">Sexton Roofing & Siding</div>
+      <div class="brand-sub">Instant Estimate</div>
     </div>
-  </a>
-  <div class="hdr-phone">413-534-1234</div>
+  </div>
+  <a href="tel:+14135341234" class="header-phone">413-534-1234</a>
 </header>
 
-<!-- HERO -->
-<div class="hero">
-  <h2>Get Your Free Roofing Estimate</h2>
-  <p>Answer 5 quick questions and get an instant ballpark — no obligation, no sales pressure.</p>
-</div>
+<div class="page-wrap">
+  <div class="estimator-shell">
 
-<!-- PROGRESS -->
-<div class="prog">
-  <div class="prog-inner" id="progRow">
-    <div class="ps active" data-n="1"><div class="ps-dot">1</div><div class="ps-lbl">Home<br>Size</div></div>
-    <div class="ps"        data-n="2"><div class="ps-dot">2</div><div class="ps-lbl">Roof<br>Pitch</div></div>
-    <div class="ps"        data-n="3"><div class="ps-dot">3</div><div class="ps-lbl">Material</div></div>
-    <div class="ps"        data-n="4"><div class="ps-dot">4</div><div class="ps-lbl">Scope</div></div>
-    <div class="ps"        data-n="5"><div class="ps-dot">5</div><div class="ps-lbl">Extras</div></div>
-    <div class="ps"        data-n="6"><div class="ps-dot">✓</div><div class="ps-lbl">Estimate</div></div>
-  </div>
-</div>
+    <div class="estimator-intro">
+      <h1>Get Your Free Roof Estimate</h1>
+      <p>Answer a few questions and we'll give you a ballpark replacement cost — no sales call required.</p>
+    </div>
 
-<!-- MAIN -->
-<main>
-<div class="card" id="formCard">
-
-  <!-- ══════════════ STEP 1: HOME SIZE ══════════════ -->
-  <div class="panel active" id="p1">
-    <h3>What's your home's approximate size?</h3>
-    <p class="sub">Select the closest match — or enter a custom square footage below.</p>
-
-    <div class="tiles g4" id="t-size">
-
-      <!-- SMALL -->
-      <div class="tile" data-val="1000">
-        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
-          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
-          <rect x="27" y="62" width="46" height="6" fill="#C0B48A"/>
-          <rect x="29" y="46" width="42" height="16" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <polygon points="22,46 50,24 78,46" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="42" y="56" width="16" height="6" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="1"/>
-          <rect x="32" y="49" width="10" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.8"/>
-          <rect x="58" y="49" width="10" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.8"/>
-        </svg>
-        <div class="tl">Small</div>
-        <div class="ts">Under 1,200 sq ft</div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="step-label-text">Step 1 of 9</span>
+        <span id="step-pct-text">11%</span>
       </div>
-
-      <!-- MEDIUM -->
-      <div class="tile" data-val="1700">
-        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
-          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
-          <rect x="16" y="62" width="68" height="6" fill="#C0B48A"/>
-          <rect x="18" y="44" width="64" height="18" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <line x1="18" y1="54" x2="82" y2="54" stroke="#D0C8B8" stroke-width="0.5"/>
-          <polygon points="11,44 50,18 89,44" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="22" y="47" width="11" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="67" y="47" width="11" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="22" y="56" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="65" y="56" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="41" y="55" width="18" height="8" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="1"/>
-        </svg>
-        <div class="tl">Medium</div>
-        <div class="ts">1,200–2,200 sq ft</div>
-      </div>
-
-      <!-- LARGE -->
-      <div class="tile" data-val="2800">
-        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
-          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
-          <rect x="8" y="62" width="84" height="6" fill="#C0B48A"/>
-          <rect x="10" y="42" width="80" height="20" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <line x1="10" y1="54" x2="90" y2="54" stroke="#D0C8B8" stroke-width="0.5"/>
-          <polygon points="4,42 50,14 96,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="14" y="46" width="11" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="44" y="46" width="11" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="74" y="46" width="11" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="14" y="57" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="73" y="57" width="13" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
-          <rect x="40" y="56" width="20" height="9" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="1"/>
-        </svg>
-        <div class="tl">Large</div>
-        <div class="ts">2,200–3,500 sq ft</div>
-      </div>
-
-      <!-- XL with garage -->
-      <div class="tile" data-val="4200">
-        <svg width="100" height="72" viewBox="0 0 100 72" fill="none">
-          <line x1="4" y1="68" x2="96" y2="68" stroke="#ddd" stroke-width="1"/>
-          <!-- main house -->
-          <rect x="4" y="42" width="64" height="20" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <line x1="4" y1="54" x2="68" y2="54" stroke="#D0C8B8" stroke-width="0.5"/>
-          <polygon points="2,42 36,16 68,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <!-- garage -->
-          <rect x="68" y="50" width="28" height="12" fill="#E0DAD0" stroke="#B8AF98" stroke-width="1"/>
-          <polygon points="66,50 82,42 96,50" fill="#266030" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="70" y="54" width="24" height="8" rx="1" fill="#C0B8A8" stroke="#A0988A" stroke-width="0.8"/>
-          <line x1="70" y1="57.5" x2="94" y2="57.5" stroke="#A0988A" stroke-width="0.5"/>
-          <!-- foundation -->
-          <rect x="4" y="62" width="92" height="6" fill="#C0B48A"/>
-          <!-- house windows -->
-          <rect x="8"  y="46" width="9" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
-          <rect x="28" y="46" width="9" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
-          <rect x="8"  y="56" width="12" height="7" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
-          <rect x="44" y="56" width="14" height="7" rx="1" fill="#7A5030" stroke="#5A3820" stroke-width="0.8"/>
-        </svg>
-        <div class="tl">Extra Large</div>
-        <div class="ts">3,500+ sq ft</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:11%"></div>
       </div>
     </div>
 
-    <div class="sqft-wrap">
-      <label>Or enter exact square footage:</label>
-      <div class="sqft-row">
-        <input type="number" id="customSqft" placeholder="e.g. 2,100" min="200" max="12000" oninput="onCustomSqft()"/>
-        <span>sq ft</span>
+    <div class="card" id="main-card">
+
+      <!-- STEP 1: Zip -->
+      <div class="card-body step active" id="step-1">
+        <div class="step-label">Step 1 of 9</div>
+        <div class="step-question">What's Your Zip Code?</div>
+        <div class="step-hint">We'll confirm we service your area before we get started.</div>
+        <div class="zip-wrap">
+          <input type="text" class="text-input" id="zip-input" placeholder="e.g. 01060" maxlength="5" autocomplete="off">
+          <div class="zip-dropdown" id="zip-dropdown"></div>
+          <div class="zip-status" id="zip-status"></div>
+        </div>
       </div>
+
+      <!-- STEP 2: Roof Type -->
+      <div class="card-body step" id="step-2">
+        <div class="step-label">Step 2 of 9</div>
+        <div class="step-question">What Type of Roof?</div>
+        <div class="step-hint">Not sure? Asphalt shingle is the most common in New England.</div>
+        <div class="options-grid">
+          <button class="option-btn" data-step="2" data-val="asphalt">
+            <span class="opt-icon">🏠</span>
+            <span><span class="opt-label">Asphalt Shingle</span><span class="opt-sub">Most common, cost-effective</span></span>
+          </button>
+          <button class="option-btn" data-step="2" data-val="metal">
+            <span class="opt-icon">⚙️</span>
+            <span><span class="opt-label">Metal Roof</span><span class="opt-sub">Durable, long-lasting</span></span>
+          </button>
+          <button class="option-btn" data-step="2" data-val="flat">
+            <span class="opt-icon">▬</span>
+            <span><span class="opt-label">Flat Roof</span><span class="opt-sub">Low-slope / membrane</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Sq Ft -->
+      <div class="card-body step" id="step-3">
+        <div class="step-label">Step 3 of 9</div>
+        <div class="step-question">Home Square Footage?</div>
+        <div class="step-hint">Total living area — check your tax record or mortgage docs if unsure.</div>
+        <input type="number" class="text-input" id="sqft-input" placeholder="e.g. 1800" min="200" max="15000">
+        <div class="input-error" id="sqft-error">Please enter a valid square footage (200–15,000 sq ft).</div>
+      </div>
+
+      <!-- STEP 4: Stories -->
+      <div class="card-body step" id="step-4">
+        <div class="step-label">Step 4 of 9</div>
+        <div class="step-question">How Many Stories?</div>
+        <div class="step-hint">More stories means a smaller roof footprint relative to living area.</div>
+        <div class="options-grid cols-3">
+          <button class="option-btn" data-step="4" data-val="1" style="justify-content:center;text-align:center;">
+            <span><span class="opt-label" style="font-size:1.6rem;">1</span><span class="opt-sub">Story</span></span>
+          </button>
+          <button class="option-btn" data-step="4" data-val="2" style="justify-content:center;text-align:center;">
+            <span><span class="opt-label" style="font-size:1.6rem;">2</span><span class="opt-sub">Stories</span></span>
+          </button>
+          <button class="option-btn" data-step="4" data-val="3" style="justify-content:center;text-align:center;">
+            <span><span class="opt-label" style="font-size:1.6rem;">3+</span><span class="opt-sub">Stories</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Pitch -->
+      <div class="card-body step" id="step-5">
+        <div class="step-label">Step 5 of 9</div>
+        <div class="step-question">How Steep Is Your Roof?</div>
+        <div class="options-grid">
+          <button class="option-btn" data-step="5" data-val="low">
+            <span class="opt-icon">📐</span>
+            <span><span class="opt-label">Low Pitch</span><span class="opt-sub">Up to ~18°</span></span>
+          </button>
+          <button class="option-btn" data-step="5" data-val="medium">
+            <span class="opt-icon">📐</span>
+            <span><span class="opt-label">Medium Pitch</span><span class="opt-sub">~23° to ~34° — Most Common</span></span>
+          </button>
+          <button class="option-btn" data-step="5" data-val="high">
+            <span class="opt-icon">📐</span>
+            <span><span class="opt-label">High Pitch</span><span class="opt-sub">~37° and above</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 6: Garage -->
+      <div class="card-body step" id="step-6">
+        <div class="step-label">Step 6 of 9</div>
+        <div class="step-question">Include a Garage in Your Estimate?</div>
+        <div class="step-hint">If you have a garage and want its roof included, select yes.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="6" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="6" data-val="no">No Garage</button>
+        </div>
+        <div class="followup" id="garage-followup">
+          <div class="followup-label">Attached or Detached?</div>
+          <div class="options-grid cols-2" style="margin-bottom:14px;">
+            <button class="option-btn" data-group="garage-attach" data-val="attached">
+              <span><span class="opt-label">Attached</span><span class="opt-sub">Connected to the house</span></span>
+            </button>
+            <button class="option-btn" data-group="garage-attach" data-val="detached">
+              <span><span class="opt-label">Detached</span><span class="opt-sub">Separate structure</span></span>
+            </button>
+          </div>
+          <div class="followup-label">How Many Cars?</div>
+          <div class="options-grid cols-3">
+            <button class="option-btn" data-group="garage-size" data-val="1" style="justify-content:center;text-align:center;">
+              <span><span class="opt-label" style="font-size:1.5rem;">1</span><span class="opt-sub">Car</span></span>
+            </button>
+            <button class="option-btn" data-group="garage-size" data-val="2" style="justify-content:center;text-align:center;">
+              <span><span class="opt-label" style="font-size:1.5rem;">2</span><span class="opt-sub">Cars</span></span>
+            </button>
+            <button class="option-btn" data-group="garage-size" data-val="3" style="justify-content:center;text-align:center;">
+              <span><span class="opt-label" style="font-size:1.5rem;">3+</span><span class="opt-sub">Cars</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7: Chimney -->
+      <div class="card-body step" id="step-7">
+        <div class="step-label">Step 7 of 9</div>
+        <div class="step-question">Do You Have a Chimney?</div>
+        <div class="step-hint">Chimney flashing requires additional work during a roof replacement.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="7" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="7" data-val="no">No Chimney</button>
+        </div>
+        <div class="followup" id="chimney-followup">
+          <div class="followup-label">How Many Chimneys?</div>
+          <div class="qty-wrap">
+            <button class="qty-btn" id="chimney-minus">−</button>
+            <div class="qty-display" id="chimney-qty">1</div>
+            <button class="qty-btn" id="chimney-plus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8: Skylights -->
+      <div class="card-body step" id="step-8">
+        <div class="step-label">Step 8 of 9</div>
+        <div class="step-question">Do You Have Skylights?</div>
+        <div class="step-hint">Skylights need to be resealed or replaced as part of a roof job.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="8" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="8" data-val="no">No Skylights</button>
+        </div>
+        <div class="followup" id="skylight-followup">
+          <div class="followup-label">How Many Skylights?</div>
+          <div class="qty-wrap">
+            <button class="qty-btn" id="skylight-minus">−</button>
+            <div class="qty-display" id="skylight-qty">1</div>
+            <button class="qty-btn" id="skylight-plus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 9: Shed -->
+      <div class="card-body step" id="step-9">
+        <div class="step-label">Step 9 of 9</div>
+        <div class="step-question">Any Sheds or Outbuildings?</div>
+        <div class="step-hint">Include them here if you'd like those roofs done at the same time.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="9" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="9" data-val="no">None</button>
+        </div>
+        <div class="followup" id="shed-followup">
+          <div class="followup-label">What Size?</div>
+          <div class="options-grid cols-3">
+            <button class="option-btn" data-group="shed-size" data-val="small">
+              <span><span class="opt-label">Small</span><span class="opt-sub">Up to 100 sq ft</span></span>
+            </button>
+            <button class="option-btn" data-group="shed-size" data-val="medium">
+              <span><span class="opt-label">Medium</span><span class="opt-sub">100–200 sq ft</span></span>
+            </button>
+            <button class="option-btn" data-group="shed-size" data-val="large">
+              <span><span class="opt-label">Large</span><span class="opt-sub">200+ sq ft</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="step" id="step-results">
+
+        <!-- Email gate (shown first) -->
+        <div id="email-gate">
+          <div class="results-header">
+            <div class="step-label">Almost There</div>
+            <div class="step-question">Enter Your Email to See Your Estimate</div>
+            <div class="estimate-label" style="margin-top:8px;opacity:0.8;">We'll send you a copy too — no spam, ever.</div>
+          </div>
+          <div class="results-body">
+            <div class="email-gate-form">
+              <input type="email" class="text-input" id="email-input" placeholder="your@email.com" style="margin-bottom:10px;">
+              <button class="btn-next" id="btn-send-email" style="width:100%;padding:13px;">See My Estimate →</button>
+              <div class="input-error" id="email-error" style="display:none;margin-top:6px;">Please enter a valid email address.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estimate (revealed after email) -->
+        <div id="estimate-reveal" style="display:none;">
+          <div class="results-header">
+            <div class="step-label">Your Estimate</div>
+            <div class="step-question">Here's Your Ballpark Replacement Cost</div>
+            <div class="estimate-range">
+              <span class="estimate-low" id="result-low">—</span>
+              <span class="estimate-sep">to</span>
+              <span class="estimate-high" id="result-high">—</span>
+            </div>
+            <div class="estimate-label">Estimated Total Range</div>
+          </div>
+          <div class="results-body">
+            <div class="results-summary">
+              <h4>Your Inputs</h4>
+              <div class="summary-grid" id="summary-grid"></div>
+            </div>
+            <div class="cta-block">
+              <div class="cta-text">
+                <strong>Ready for a Real Quote?</strong>
+                <span>We'll come out, assess your roof, and give you an accurate number — no obligation.</span>
+              </div>
+              <a href="tel:+14135341234" class="btn-cta">Call 413-534-1234</a>
+            </div>
+            <div class="disclaimer" id="disclaimer-text">
+              DISCLAIMER: This estimate is provided for general informational purposes only and does not constitute a formal quote or contract. Actual costs may vary based on site conditions, material availability, and other factors determined during a professional on-site inspection. Sexton Roofing & Siding is not responsible for any decisions made based on this estimate. Contact us directly for a full assessment and binding quote.
+            </div>
+            <button class="btn-restart" id="btn-restart">← Start Over</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card-nav" id="card-nav">
+        <button class="btn-back" id="btn-back" disabled>← Back</button>
+        <button class="btn-restart-nav" id="btn-restart-nav">Start Over</button>
+        <button class="btn-next" id="btn-next">Continue →</button>
+      </div>
+
     </div>
-
-    <div class="btn-row">
-      <button class="btn btn-p" id="next1" disabled onclick="go(2)">Next: Roof Pitch →</button>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 2: PITCH ══════════════ -->
-  <div class="panel" id="p2">
-    <h3>What's your roof pitch?</h3>
-    <p class="sub">Pitch is the steepness of your roof — it affects material quantity and labor cost. Not sure? <strong>Moderate</strong> is the most common in Western MA.</p>
-
-    <div class="tiles g4" id="t-pitch">
-
-      <!-- Flat -->
-      <div class="tile" data-val="flat" data-mult="1.00">
-        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
-          <rect x="16" y="50" width="68" height="16" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <polygon points="10,50 50,44 90,50" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <!-- pitch angle arc indicator -->
-          <path d="M 76 50 A 14 14 0 0 0 90 50" stroke="#E8A030" stroke-width="1.5" fill="none"/>
-          <text x="50" y="30" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">&lt; 2:12</text>
-          <text x="50" y="42" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Nearly flat</text>
-        </svg>
-        <div class="tl">Flat / Very Low</div>
-        <div class="ts">&lt; 2:12 — gentle slope</div>
-      </div>
-
-      <!-- Low -->
-      <div class="tile" data-val="low" data-mult="1.08">
-        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
-          <rect x="16" y="56" width="68" height="12" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <polygon points="10,56 50,38 90,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <path d="M 72 56 A 16 16 0 0 0 90 56" stroke="#E8A030" stroke-width="1.5" fill="none"/>
-          <text x="50" y="26" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">3:12</text>
-          <text x="50" y="36" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Gentle slope</text>
-        </svg>
-        <div class="tl">Low</div>
-        <div class="ts">3:12 — subtle incline</div>
-      </div>
-
-      <!-- Moderate (most common) -->
-      <div class="tile" data-val="moderate" data-mult="1.20">
-        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
-          <rect x="20" y="60" width="60" height="10" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <polygon points="14,60 50,36 86,60" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <path d="M 70 60 A 16 16 0 0 0 86 60" stroke="#E8A030" stroke-width="1.5" fill="none"/>
-          <text x="50" y="22" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">6:12</text>
-          <text x="50" y="33" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Most common</text>
-        </svg>
-        <div class="tl">Moderate ★</div>
-        <div class="ts">6:12 — typical home</div>
-      </div>
-
-      <!-- Steep -->
-      <div class="tile" data-val="steep" data-mult="1.35">
-        <svg width="100" height="76" viewBox="0 0 100 76" fill="none">
-          <rect x="28" y="64" width="44" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <polygon points="24,64 50,24 76,64" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <path d="M 62 64 A 14 14 0 0 0 76 64" stroke="#E8A030" stroke-width="1.5" fill="none"/>
-          <text x="50" y="13" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">9:12+</text>
-          <text x="50" y="23" text-anchor="middle" fill="#7A9A7A" font-size="8.5">Steep</text>
-        </svg>
-        <div class="tl">Steep</div>
-        <div class="ts">9:12+ — dramatic pitch</div>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-g" onclick="go(1)">← Back</button>
-      <button class="btn btn-p" id="next2" disabled onclick="go(3)">Next: Material →</button>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 3: MATERIAL ══════════════ -->
-  <div class="panel" id="p3">
-    <h3>What roofing material are you considering?</h3>
-    <p class="sub">Sexton has specialized in asphalt shingles since 1985 — but we work with all major roofing materials.</p>
-
-    <div class="tiles g4" id="t-material">
-
-      <!-- Asphalt Shingles -->
-      <div class="tile" data-val="Asphalt Shingles" data-low="3.5" data-high="6.5">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <clipPath id="c1"><rect width="90" height="64" rx="5"/></clipPath>
-          <rect width="90" height="64" rx="5" fill="#4E4E4E"/>
-          <g clip-path="url(#c1)">
-            <rect x="0"  y="0"  width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="30" y="0"  width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="60" y="0"  width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="-15" y="12" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="15"  y="12" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="45"  y="12" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="75"  y="12" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="0"  y="24" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="30" y="24" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="60" y="24" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="-15" y="36" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="15"  y="36" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="45"  y="36" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="75"  y="36" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="0"  y="48" width="30" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="30" y="48" width="30" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
-            <rect x="60" y="48" width="30" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
-          </g>
-        </svg>
-        <div class="tl">Asphalt Shingles ★</div>
-        <div class="ts">Our specialty since 1985</div>
-      </div>
-
-      <!-- Metal -->
-      <div class="tile" data-val="Metal Roofing" data-low="8" data-high="16">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <clipPath id="c2"><rect width="90" height="64" rx="5"/></clipPath>
-          <rect width="90" height="64" rx="5" fill="#C2C8CC"/>
-          <g clip-path="url(#c2)">
-            <rect x="0"  y="0" width="19" height="64" fill="#BCC4CA"/>
-            <rect x="19" y="0" width="17" height="64" fill="#C8D0D4"/>
-            <rect x="36" y="0" width="18" height="64" fill="#B8C0C8"/>
-            <rect x="54" y="0" width="18" height="64" fill="#CAD2D6"/>
-            <rect x="72" y="0" width="18" height="64" fill="#B8C0C8"/>
-            <!-- standing seams -->
-            <rect x="17" y="0" width="4" height="64" fill="#8E9498"/>
-            <rect x="34" y="0" width="4" height="64" fill="#909898"/>
-            <rect x="52" y="0" width="4" height="64" fill="#8E9498"/>
-            <rect x="70" y="0" width="4" height="64" fill="#909898"/>
-          </g>
-        </svg>
-        <div class="tl">Metal Roofing</div>
-        <div class="ts">Standing seam — durable</div>
-      </div>
-
-      <!-- Flat / TPO -->
-      <div class="tile" data-val="Flat / TPO" data-low="5" data-high="10">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <rect width="90" height="64" rx="5" fill="#D6D6CE"/>
-          <line x1="0" y1="21" x2="90" y2="21" stroke="#C0C0B8" stroke-width="2.5"/>
-          <line x1="0" y1="43" x2="90" y2="43" stroke="#C0C0B8" stroke-width="2.5"/>
-          <circle cx="45" cy="32" r="7" fill="none" stroke="#AAAA9E" stroke-width="1.8"/>
-          <circle cx="45" cy="32" r="2.5" fill="#AAAA9E"/>
-          <circle cx="10" cy="21" r="2.5" fill="#AAAA9E"/>
-          <circle cx="80" cy="21" r="2.5" fill="#AAAA9E"/>
-          <circle cx="10" cy="43" r="2.5" fill="#AAAA9E"/>
-          <circle cx="80" cy="43" r="2.5" fill="#AAAA9E"/>
-          <text x="45" y="13" text-anchor="middle" fill="#888882" font-size="9.5" font-weight="600">TPO / EPDM</text>
-          <text x="45" y="57" text-anchor="middle" fill="#888882" font-size="8">Low-slope membrane</text>
-        </svg>
-        <div class="tl">Flat / TPO</div>
-        <div class="ts">Low-slope &amp; commercial</div>
-      </div>
-
-      <!-- Tile / Slate -->
-      <div class="tile" data-val="Tile / Slate" data-low="12" data-high="22">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <clipPath id="c3"><rect width="90" height="64" rx="5"/></clipPath>
-          <rect width="90" height="64" rx="5" fill="#C8A87A"/>
-          <g clip-path="url(#c3)">
-            <rect x="0"  y="0"  width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="30" y="0"  width="30" height="16" rx="3" fill="#C8A878" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="60" y="0"  width="30" height="16" rx="3" fill="#B89668" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="-15" y="14" width="30" height="16" rx="3" fill="#C4A274" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="15"  y="14" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="45"  y="14" width="30" height="16" rx="3" fill="#C8A878" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="75"  y="14" width="30" height="16" rx="3" fill="#B89668" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="0"  y="28" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="30" y="28" width="30" height="16" rx="3" fill="#C4A274" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="60" y="28" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="-15" y="42" width="30" height="16" rx="3" fill="#C8A878" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="15"  y="42" width="30" height="16" rx="3" fill="#B89668" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="45"  y="42" width="30" height="16" rx="3" fill="#BA9A6A" stroke="#9A7A48" stroke-width="1"/>
-            <rect x="75"  y="42" width="30" height="16" rx="3" fill="#C4A274" stroke="#9A7A48" stroke-width="1"/>
-          </g>
-        </svg>
-        <div class="tl">Tile / Slate</div>
-        <div class="ts">Premium classic look</div>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-g" onclick="go(2)">← Back</button>
-      <button class="btn btn-p" id="next3" disabled onclick="go(4)">Next: Scope →</button>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 4: SCOPE ══════════════ -->
-  <div class="panel" id="p4">
-    <h3>What's the scope of work?</h3>
-    <p class="sub">Are we patching a leak or starting fresh? This has the biggest impact on your estimate.</p>
-
-    <div class="tiles g2" id="t-scope">
-
-      <!-- Minor Repair -->
-      <div class="tile" data-val="Minor Repair" data-slow="0.07" data-shigh="0.14">
-        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
-          <polygon points="6,58 50,18 94,58" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="20" y="58" width="60" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- patch highlight -->
-          <rect x="34" y="30" width="22" height="14" rx="2" fill="#E8A030" stroke="#C07820" stroke-width="1.2" opacity="0.92"/>
-          <text x="45" y="40" text-anchor="middle" fill="white" font-size="9" font-weight="700">PATCH</text>
-        </svg>
-        <div class="tl">Minor Repair</div>
-        <div class="ts">Small leak or a few shingles replaced</div>
-      </div>
-
-      <!-- Partial Replacement -->
-      <div class="tile" data-val="Partial Replacement" data-slow="0.35" data-shigh="0.55">
-        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
-          <clipPath id="leftHalf"><polygon points="6,58 50,18 50,58"/></clipPath>
-          <clipPath id="rightHalf"><polygon points="50,18 94,58 50,58"/></clipPath>
-          <polygon points="6,58 50,18 94,58" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <!-- right side = new/lighter -->
-          <polygon points="50,18 94,58 50,58" fill="#46A050" opacity="0.85"/>
-          <line x1="50" y1="18" x2="50" y2="58" stroke="white" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <rect x="20" y="58" width="60" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <text x="72" y="48" text-anchor="middle" fill="white" font-size="7.5" font-weight="700">NEW</text>
-        </svg>
-        <div class="tl">Partial Replacement</div>
-        <div class="ts">One section or slope needs replacement</div>
-      </div>
-
-      <!-- Full Replacement -->
-      <div class="tile" data-val="Full Replacement" data-slow="1.0" data-shigh="1.0">
-        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
-          <polygon points="6,56 50,14 94,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="18" y="56" width="64" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- shingle row lines -->
-          <line x1="22" y1="50" x2="78" y2="50" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
-          <line x1="28" y1="42" x2="72" y2="42" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
-          <line x1="34" y1="34" x2="66" y2="34" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
-          <line x1="40" y1="26" x2="60" y2="26" stroke="#266030" stroke-width="0.9" opacity="0.5"/>
-          <text x="50" y="62" text-anchor="middle" fill="#2D6934" font-size="7" font-weight="700">FULL TEAR-OFF</text>
-        </svg>
-        <div class="tl">Full Replacement</div>
-        <div class="ts">Complete tear-off and brand-new install</div>
-      </div>
-
-      <!-- Storm Damage -->
-      <div class="tile" data-val="Storm Damage" data-slow="0.40" data-shigh="0.85">
-        <svg width="100" height="68" viewBox="0 0 100 68" fill="none">
-          <polygon points="6,58 50,18 94,58" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="20" y="58" width="60" height="8" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- hail damage circles -->
-          <circle cx="32" cy="42" r="5" fill="none" stroke="#E83030" stroke-width="1.5"/>
-          <circle cx="50" cy="30" r="4" fill="none" stroke="#E83030" stroke-width="1.5"/>
-          <circle cx="64" cy="44" r="5" fill="none" stroke="#E83030" stroke-width="1.5"/>
-          <!-- lightning bolt -->
-          <polyline points="54,6 50,16 54,16 46,28" stroke="#E8D030" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
-        <div class="tl">Storm Damage</div>
-        <div class="ts">Hail, wind, fallen tree, or ice dam</div>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-g" onclick="go(3)">← Back</button>
-      <button class="btn btn-p" id="next4" disabled onclick="go(5)">Next: Extras →</button>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 5: COMPLICATIONS ══════════════ -->
-  <div class="panel" id="p5">
-    <h3>Any of these on your roof?</h3>
-    <p class="sub">Select everything that applies — these add complexity and cost. All are optional.</p>
-    <div class="multi-hint">Tip: you can select multiple options.</div>
-
-    <div class="tiles g3" id="t-comps">
-
-      <!-- Dormers -->
-      <div class="tile" data-val="Dormers" data-add-low="500" data-add-high="900">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <polygon points="4,56 45,20 86,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="8" y="56" width="74" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- dormer box -->
-          <rect x="30" y="30" width="30" height="20" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- dormer roof -->
-          <polygon points="26,30 45,18 64,30" fill="#266030" stroke="#1B3A22" stroke-width="1.2"/>
-          <!-- dormer window -->
-          <rect x="34" y="33" width="22" height="14" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.8"/>
-          <line x1="45" y1="33" x2="45" y2="47" stroke="#8FBDD8" stroke-width="0.5"/>
-          <line x1="34" y1="40" x2="56" y2="40" stroke="#8FBDD8" stroke-width="0.5"/>
-        </svg>
-        <div class="tl">Dormers</div>
-        <div class="ts">Windows that pop out of the roofline</div>
-      </div>
-
-      <!-- Skylights -->
-      <div class="tile" data-val="Skylights" data-add-low="300" data-add-high="650">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <polygon points="4,56 45,20 86,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="8" y="56" width="74" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- skylight -->
-          <rect x="32" y="35" width="26" height="16" rx="1" fill="#90D8F8" stroke="#50A8C8" stroke-width="1.5"/>
-          <rect x="35" y="38" width="9" height="10" fill="#B0E8F8" opacity="0.7"/>
-          <rect x="46" y="38" width="9" height="10" fill="#B0E8F8" opacity="0.7"/>
-          <!-- light ray -->
-          <line x1="45" y1="51" x2="38" y2="62" stroke="#E8E030" stroke-width="1" opacity="0.6"/>
-          <line x1="45" y1="51" x2="52" y2="62" stroke="#E8E030" stroke-width="1" opacity="0.6"/>
-        </svg>
-        <div class="tl">Skylights</div>
-        <div class="ts">Glass panels cut into the roof</div>
-      </div>
-
-      <!-- Chimney -->
-      <div class="tile" data-val="Chimney Flashing" data-add-low="250" data-add-high="500">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <polygon points="4,56 45,20 86,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="8" y="56" width="74" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- chimney -->
-          <rect x="37" y="6" width="16" height="32" fill="#C08860" stroke="#8A5830" stroke-width="1"/>
-          <line x1="37" y1="13" x2="53" y2="13" stroke="#8A5830" stroke-width="0.6"/>
-          <line x1="37" y1="20" x2="53" y2="20" stroke="#8A5830" stroke-width="0.6"/>
-          <line x1="37" y1="27" x2="53" y2="27" stroke="#8A5830" stroke-width="0.6"/>
-          <line x1="45" y1="6"  x2="45" y2="13" stroke="#8A5830" stroke-width="0.6"/>
-          <line x1="45" y1="20" x2="45" y2="27" stroke="#8A5830" stroke-width="0.6"/>
-          <!-- flashing -->
-          <rect x="35" y="35" width="20" height="3" fill="#B0B0A0" stroke="#909080" stroke-width="0.5"/>
-          <!-- chimney cap -->
-          <rect x="35" y="3" width="20" height="4" fill="#7A5028"/>
-        </svg>
-        <div class="tl">Chimney</div>
-        <div class="ts">Requires flashing / re-sealing</div>
-      </div>
-
-      <!-- Complex valleys -->
-      <div class="tile" data-val="Complex Valleys / Hips" data-add-pct="0.14">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <!-- Two intersecting gables -->
-          <polygon points="4,56 32,26 60,56" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <polygon points="30,56 58,22 86,56" fill="#266030" stroke="#1B3A22" stroke-width="1.5"/>
-          <!-- valley line -->
-          <line x1="45" y1="38" x2="45" y2="56" stroke="#E8D030" stroke-width="1.5" stroke-dasharray="3,2"/>
-          <!-- ridge line connecting peaks -->
-          <line x1="32" y1="26" x2="58" y2="22" stroke="#1B3A22" stroke-width="1" opacity="0.5"/>
-          <rect x="4" y="56" width="82" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-        </svg>
-        <div class="tl">Complex Roofline</div>
-        <div class="ts">Multiple valleys, hips, or gables</div>
-      </div>
-
-      <!-- Gutters -->
-      <div class="tile" data-val="Gutters / Fascia" data-add-low="1000" data-add-high="2200">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <polygon points="4,42 45,16 86,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="14" y="42" width="62" height="10" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <!-- gutter channel -->
-          <rect x="4" y="40" width="82" height="6" rx="3" fill="#8098B0" stroke="#6080A0" stroke-width="1"/>
-          <!-- downspout -->
-          <rect x="72" y="46" width="7" height="16" fill="#8098B0" stroke="#6080A0" stroke-width="0.8"/>
-          <rect x="70" y="61" width="12" height="3" rx="1" fill="#6080A0"/>
-          <rect x="14" y="52" width="62" height="6" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-        </svg>
-        <div class="tl">Gutters / Fascia</div>
-        <div class="ts">New or replacement gutters</div>
-      </div>
-
-      <!-- None -->
-      <div class="tile" data-val="None" data-add-low="0" data-add-high="0" id="noneComp">
-        <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
-          <polygon points="4,55 45,20 86,55" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
-          <rect x="14" y="55" width="62" height="7" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
-          <circle cx="45" cy="40" r="11" fill="white" stroke="#2D6934" stroke-width="1.8"/>
-          <text x="45" y="45" text-anchor="middle" fill="#2D6934" font-size="16" font-weight="800">✓</text>
-        </svg>
-        <div class="tl">None of these</div>
-        <div class="ts">Standard roof, no extras</div>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-g" onclick="go(4)">← Back</button>
-      <button class="btn btn-p" onclick="showEstimate()">See My Estimate →</button>
-    </div>
-    <div class="skip"><button onclick="showEstimate()">Skip — show estimate without extras</button></div>
-  </div>
-
-</div><!-- /card -->
-
-<!-- ══════════════ RESULTS ══════════════ -->
-<div class="result" id="resultPanel">
-
-  <div class="est-band anim">
-    <div class="est-tag">Your Ballpark Estimate</div>
-    <div class="est-num" id="estNum">—</div>
-    <div class="est-note">Preliminary range based on your inputs · Final price confirmed after free on-site inspection</div>
-  </div>
-
-  <!-- Purple trust band matching their site -->
-  <div class="trust-band">
-    <span class="tb">Fully Licensed &amp; Insured</span>
-    <span class="tb">Shingle Specialist Since 1985</span>
-    <span class="tb">40+ Years Experience</span>
-    <span class="tb">Women-Owned</span>
-    <span class="tb">Family &amp; Locally Owned</span>
-    <span class="tb">Outstanding Warranties</span>
-  </div>
-
-  <div class="card anim">
-    <h3 style="margin-bottom:16px">Your Project Summary</h3>
-    <div class="sum-grid" id="sumGrid"></div>
-
-    <div class="cta-box">
-      <p>Ready for an exact number? Our team serves <strong>Hampshire County &amp; Western Massachusetts</strong>. We'll come to you for a free, no-pressure on-site inspection.</p>
-      <button class="btn-cta" onclick="ctaClick()">📋 Request My Free Inspection</button>
-      <div class="or-div">— or call us now —</div>
-      <a class="ph-link" href="tel:4135341234">413-534-1234</a>
-    </div>
-  </div>
-
-  <div style="text-align:center; margin-top:16px;">
-    <button class="btn btn-g" onclick="restart()" style="font-size:0.82rem; padding:10px 22px;">↩ Start Over</button>
   </div>
 </div>
 
-</main>
-
-<footer>© 2026 Sexton Roofing &amp; Siding · Hampshire County, Western Massachusetts · 413-534-1234<br>Estimates are preliminary and subject to on-site inspection. Prices may vary based on site conditions.</footer>
+<footer class="site-footer">
+  © 2026 Sexton Roofing & Siding · West Hatfield, MA · 413-534-1234
+</footer>
 
 <script>
-// ──────────────────────────────────
-// STATE
-// ──────────────────────────────────
-const S = {
-  sqft: null,
-  pitchMult: null, pitchLabel: '',
-  matLow: null, matHigh: null, matLabel: '',
-  scopeLow: null, scopeHigh: null, scopeLabel: '',
-  comps: [], compAddLow: 0, compAddHigh: 0, compPct: 0,
+const CONFIG = {
+  PRICING_CSV_URL:    'REPLACE_WITH_PRICING_TAB_CSV_URL',
+  ZIPS_CSV_URL:       'REPLACE_WITH_ZIPS_TAB_CSV_URL',
+  DISCLAIMER_CSV_URL: 'REPLACE_WITH_DISCLAIMER_TAB_CSV_URL',
+  FALLBACK: {
+    materials:  { asphalt: 4.50, metal: 9.00, flat: 6.50 },
+    storyMult:  { '1': 1.00, '2': 1.20, '3': 1.40 },
+    pitchMult:  { low: 1.00, medium: 1.15, high: 1.30 },
+    garage:     { '1': 280, '2': 480, '3': 680 },
+    chimney:    275,
+    skylight:   350,
+    shed:       { small: 400, medium: 700, large: 1100 },
+    bufferLow:  0.90,
+    bufferHigh: 1.15,
+  },
+  FALLBACK_ZIPS: [
+    ['01001','Agawam, MA'],['01002','Amherst, MA'],['01007','Belchertown, MA'],
+    ['01020','Chicopee, MA'],['01021','Chicopee, MA'],['01022','Chicopee, MA'],
+    ['01026','Cummington, MA'],['01027','Easthampton, MA'],['01033','Granby, MA'],
+    ['01035','Hadley, MA'],['01038','Hatfield, MA'],['01039','Haydenville, MA'],
+    ['01040','Holyoke, MA'],['01050','Huntington, MA'],['01053','Leeds, MA'],
+    ['01054','Leverett, MA'],['01056','Ludlow, MA'],['01060','Northampton, MA'],
+    ['01062','Florence, MA'],['01063','Northampton, MA'],['01070','Plainfield, MA'],
+    ['01071','Russell, MA'],['01073','Southampton, MA'],['01075','South Hadley, MA'],
+    ['01077','Southwick, MA'],['01082','Ware, MA'],['01085','Westfield, MA'],
+    ['01088','West Hatfield, MA'],['01089','West Springfield, MA'],['01093','Whately, MA'],
+    ['01096','Williamsburg, MA'],['01098','Worthington, MA'],['01103','Springfield, MA'],
+    ['01104','Springfield, MA'],['01105','Springfield, MA'],['01106','Longmeadow, MA'],
+    ['01107','Springfield, MA'],['01108','Springfield, MA'],['01109','Springfield, MA'],
+    ['01301','Greenfield, MA'],['01342','Deerfield, MA'],['01349','Montague, MA'],
+    ['01370','Shelburne Falls, MA'],['01373','South Deerfield, MA'],['01375','Sunderland, MA'],
+    ['01376','Turners Falls, MA'],
+  ],
 };
 
-// ──────────────────────────────────
-// NAV
-// ──────────────────────────────────
-let cur = 1;
-function go(n) {
-  document.getElementById('p' + cur)?.classList.remove('active');
-  cur = n;
-  document.getElementById('p' + n)?.classList.add('active');
-  document.querySelectorAll('#progRow .ps').forEach(el => {
-    const i = +el.dataset.n;
-    el.classList.remove('active','done');
-    if (i < n) el.classList.add('done');
-    if (i === n) el.classList.add('active');
-  });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+let state = {
+  currentStep:1, zip:'', zipCity:'', roofType:'', sqft:'', stories:'',
+  pitch:'', garage:'', garageAttach:'', garageSize:'',
+  chimney:'', chimneyQty:1, skylight:'', skylightQty:1, shed:'', shedSize:'',
+};
+let pricing = null;
+let zipList = [];
+
+function parseCSV(text) {
+  return text.trim().split('\n').map(r => r.split(',').map(c => c.replace(/^"|"$/g,'').trim()));
 }
 
-// ──────────────────────────────────
-// SINGLE-SELECT TILES
-// ──────────────────────────────────
-function initSingle(cId, nextId, cb) {
-  document.querySelectorAll('#' + cId + ' .tile').forEach(t => {
-    t.addEventListener('click', () => {
-      document.querySelectorAll('#' + cId + ' .tile').forEach(x => x.classList.remove('sel'));
-      t.classList.add('sel');
-      cb(t);
-      if (nextId) document.getElementById(nextId).disabled = false;
-    });
-  });
-}
-
-initSingle('t-size', 'next1', t => {
-  S.sqft = +t.dataset.val;
-  document.getElementById('customSqft').value = '';
-});
-
-initSingle('t-pitch', 'next2', t => {
-  S.pitchMult  = +t.dataset.mult;
-  S.pitchLabel = t.querySelector('.tl').textContent.replace('★','').trim();
-});
-
-initSingle('t-material', 'next3', t => {
-  S.matLow   = +t.dataset.low;
-  S.matHigh  = +t.dataset.high;
-  S.matLabel = t.dataset.val;
-});
-
-initSingle('t-scope', 'next4', t => {
-  S.scopeLow   = +t.dataset.slow;
-  S.scopeHigh  = +t.dataset.shigh;
-  S.scopeLabel = t.dataset.val;
-});
-
-// Custom sqft
-function onCustomSqft() {
-  const v = parseInt(document.getElementById('customSqft').value);
-  if (v > 0) {
-    S.sqft = v;
-    document.querySelectorAll('#t-size .tile').forEach(t => t.classList.remove('sel'));
-    document.getElementById('next1').disabled = false;
-  }
-}
-
-// ──────────────────────────────────
-// MULTI-SELECT (complications)
-// ──────────────────────────────────
-const noneEl = document.getElementById('noneComp');
-document.querySelectorAll('#t-comps .tile').forEach(t => {
-  t.addEventListener('click', () => {
-    if (t.id === 'noneComp') {
-      document.querySelectorAll('#t-comps .tile').forEach(x => x.classList.remove('sel'));
-      t.classList.add('sel');
-    } else {
-      noneEl.classList.remove('sel');
-      t.classList.toggle('sel');
+async function loadGoogleSheet() {
+  try {
+    if (CONFIG.ZIPS_CSV_URL !== 'REPLACE_WITH_ZIPS_TAB_CSV_URL') {
+      const r = await fetch(CONFIG.ZIPS_CSV_URL);
+      const rows = parseCSV(await r.text()).slice(1);
+      zipList = rows.filter(r => r[0] && r[0].match(/^\d{5}$/)).map(r => [r[0], r[1]]);
     }
-    // Rebuild state
-    S.comps = [];
-    S.compAddLow = 0; S.compAddHigh = 0; S.compPct = 0;
-    document.querySelectorAll('#t-comps .tile.sel').forEach(x => {
-      S.comps.push(x.dataset.val);
-      S.compAddLow  += +(x.dataset.addLow  || 0);
-      S.compAddHigh += +(x.dataset.addHigh || 0);
-      S.compPct     += +(x.dataset.addPct  || 0);
-    });
+  } catch(e) {}
+  if (!zipList.length) zipList = CONFIG.FALLBACK_ZIPS;
+
+  try {
+    if (CONFIG.DISCLAIMER_CSV_URL !== 'REPLACE_WITH_DISCLAIMER_TAB_CSV_URL') {
+      const r = await fetch(CONFIG.DISCLAIMER_CSV_URL);
+      const rows = parseCSV(await r.text());
+      const text = rows[1] && rows[1][0];
+      if (text) document.getElementById('disclaimer-text').textContent = text;
+    }
+  } catch(e) {}
+
+  pricing = CONFIG.FALLBACK;
+}
+
+// Zip typeahead
+const zipInput = document.getElementById('zip-input');
+const zipDropdown = document.getElementById('zip-dropdown');
+const zipStatus = document.getElementById('zip-status');
+
+zipInput.addEventListener('input', () => {
+  const val = zipInput.value.replace(/\D/g,'');
+  zipInput.value = val;
+  state.zip = ''; state.zipCity = '';
+  zipStatus.className = 'zip-status';
+  zipDropdown.classList.remove('open');
+
+  if (val.length < 3) { updateNextBtn(); return; }
+
+  const matches = zipList.filter(z => z[0].startsWith(val)).slice(0, 8);
+
+  if (!matches.length) {
+    // Only show the error message once they've typed a full 5-digit zip
+    if (val.length === 5) {
+      zipStatus.innerHTML = `That zip code isn't in our current service area. <a href="tel:+14135341234" style="color:inherit;font-weight:600;">Call us at 413-534-1234</a> — we may still be able to help.`;
+      zipStatus.className = 'zip-status err';
+    }
+    updateNextBtn();
+    return;
+  }
+
+  zipDropdown.innerHTML = matches.map(z =>
+    `<div class="zip-option" data-zip="${z[0]}" data-city="${z[1]}"><strong>${z[0]}</strong> — ${z[1]}</div>`
+  ).join('');
+  zipDropdown.classList.add('open');
+  updateNextBtn();
+});
+
+zipDropdown.addEventListener('click', e => {
+  const opt = e.target.closest('.zip-option');
+  if (!opt) return;
+  state.zip = opt.dataset.zip; state.zipCity = opt.dataset.city;
+  zipInput.value = `${opt.dataset.zip} — ${opt.dataset.city}`;
+  zipDropdown.classList.remove('open');
+  zipStatus.textContent = `✓ Great — we service ${opt.dataset.city}`;
+  zipStatus.className = 'zip-status ok';
+  updateNextBtn();
+});
+
+document.addEventListener('click', e => { if (!e.target.closest('.zip-wrap')) zipDropdown.classList.remove('open'); });
+
+// Option buttons
+document.querySelectorAll('.option-btn[data-step]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`.option-btn[data-step="${btn.dataset.step}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const map = {'2':'roofType','4':'stories','5':'pitch'};
+    if (map[btn.dataset.step]) state[map[btn.dataset.step]] = btn.dataset.val;
+    updateNextBtn();
   });
 });
 
-// ──────────────────────────────────
-// PRICING
-// ──────────────────────────────────
-function calc() {
-  const sqft  = S.sqft      || 1500;
-  const pm    = S.pitchMult || 1.12;
-  const ml    = S.matLow    || 3.5;
-  const mh    = S.matHigh   || 6.5;
-  const sl    = S.scopeLow  || 1.0;
-  const sh    = S.scopeHigh || 1.0;
-  const pp    = S.compPct   || 0;
-  const al    = S.compAddLow  || 0;
-  const ah    = S.compAddHigh || 0;
+document.querySelectorAll('.option-btn[data-group]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`.option-btn[data-group="${btn.dataset.group}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const map = {'garage-attach':'garageAttach','garage-size':'garageSize','shed-size':'shedSize'};
+    if (map[btn.dataset.group]) state[map[btn.dataset.group]] = btn.dataset.val;
+    updateNextBtn();
+  });
+});
 
-  // Roof area = home sqft × pitch factor (roofs are bigger than floor area)
-  const roofArea = sqft * pm;
+document.querySelectorAll('.yesno-btn[data-step]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`.yesno-btn[data-step="${btn.dataset.step}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const map = {'6':'garage','7':'chimney','8':'skylight','9':'shed'};
+    const fuMap = {'6':'garage-followup','7':'chimney-followup','8':'skylight-followup','9':'shed-followup'};
+    if (map[btn.dataset.step]) state[map[btn.dataset.step]] = btn.dataset.val;
+    const fu = document.getElementById(fuMap[btn.dataset.step]);
+    if (fu) fu.classList.toggle('visible', btn.dataset.val === 'yes');
+    if (btn.dataset.val === 'no' && btn.dataset.step === '6') { state.garageAttach = ''; state.garageSize = ''; }
+    updateNextBtn();
+  });
+});
 
-  let low  = roofArea * ml * sl * (1 + pp) + al;
-  let high = roofArea * mh * sh * (1 + pp) + ah;
+// Qty steppers
+function setupQty(id, key, min=1, max=10) {
+  document.getElementById(`${id}-minus`).addEventListener('click', () => {
+    if (state[key] > min) { state[key]--; document.getElementById(`${id}-qty`).textContent = state[key]; }
+  });
+  document.getElementById(`${id}-plus`).addEventListener('click', () => {
+    if (state[key] < max) { state[key]++; document.getElementById(`${id}-qty`).textContent = state[key]; }
+  });
+}
+setupQty('chimney','chimneyQty');
+setupQty('skylight','skylightQty');
 
-  // Round to nearest $50, enforce minimums
-  low  = Math.max(Math.round(low  / 50) * 50, 300);
-  high = Math.max(Math.round(high / 50) * 50, 500);
-  return [low, high];
+document.getElementById('sqft-input').addEventListener('input', updateNextBtn);
+
+function canProceed() {
+  const s = state.currentStep;
+  if (s===1) return !!state.zip;
+  if (s===2) return !!state.roofType;
+  if (s===3) { const v = parseInt(document.getElementById('sqft-input').value); return v>=200&&v<=15000; }
+  if (s===4) return !!state.stories;
+  if (s===5) return !!state.pitch;
+  if (s===6) { if (!state.garage) return false; if (state.garage==='yes') return !!state.garageAttach&&!!state.garageSize; return true; }
+  if (s===7) return !!state.chimney;
+  if (s===8) return !!state.skylight;
+  if (s===9) { if (!state.shed) return false; if (state.shed==='yes') return !!state.shedSize; return true; }
+  return true;
 }
 
-// ──────────────────────────────────
-// SHOW RESULTS
-// ──────────────────────────────────
-function showEstimate() {
-  const [low, high] = calc();
-  document.getElementById('estNum').textContent =
-    '$' + low.toLocaleString() + ' – $' + high.toLocaleString();
+function updateNextBtn() { document.getElementById('btn-next').disabled = !canProceed(); }
 
-  const compStr = S.comps.length && S.comps[0] !== 'None'
-    ? S.comps.join(', ')
-    : 'None / standard';
+function updateProgress(n) {
+  const pct = Math.round((n/9)*100);
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('step-label-text').textContent = `Step ${n} of 9`;
+  document.getElementById('step-pct-text').textContent = pct+'%';
+}
 
-  const rows = [
-    ['Home Size',  (S.sqft || '—').toLocaleString() + ' sq ft'],
-    ['Roof Pitch', S.pitchLabel || 'Not specified'],
-    ['Material',   S.matLabel   || 'Not specified'],
-    ['Scope',      S.scopeLabel || 'Not specified'],
-    ['Extras',     compStr],
+function goToStep(n) {
+  document.getElementById(`step-${state.currentStep}`).classList.remove('active');
+  state.currentStep = n;
+  document.getElementById(`step-${n}`).classList.add('active');
+  document.getElementById('card-nav').style.display = 'flex';
+  document.getElementById('btn-back').disabled = (n===1);
+  updateProgress(n);
+  updateNextBtn();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (!canProceed()) return;
+  let next = state.currentStep + 1;
+  if (state.currentStep===4 && state.roofType==='flat') { state.pitch='low'; next=6; }
+  if (next > 9) { showResults(); return; }
+  goToStep(next);
+});
+
+document.getElementById('btn-back').addEventListener('click', () => {
+  if (state.currentStep<=1) return;
+  let prev = state.currentStep - 1;
+  if (state.currentStep===6 && state.roofType==='flat') prev=4;
+  goToStep(prev);
+});
+
+function calcEstimate() {
+  const p = pricing || CONFIG.FALLBACK;
+  const sqft = parseInt(document.getElementById('sqft-input').value) || 1500;
+  const stories = state.stories || '1';
+  const footprint = sqft / parseFloat(stories);
+  const pitchMult = state.roofType==='flat' ? 1.0 : (p.pitchMult[state.pitch] || 1.0);
+  const roofArea = footprint * pitchMult;
+  let base = roofArea * (p.materials[state.roofType] || p.materials.asphalt);
+  base *= (p.storyMult[stories] || 1.0);
+  if (state.garage==='yes') base += (p.garage[state.garageSize] || 0);
+  if (state.chimney==='yes') base += p.chimney * state.chimneyQty;
+  if (state.skylight==='yes') base += p.skylight * state.skylightQty;
+  if (state.shed==='yes') base += (p.shed[state.shedSize] || 0);
+  return {
+    low:  Math.round((base * p.bufferLow)  / 100) * 100,
+    high: Math.round((base * p.bufferHigh) / 100) * 100,
+  };
+}
+
+function fmt(n) { return '$' + n.toLocaleString('en-US'); }
+
+function showResults() {
+  state.sqft = document.getElementById('sqft-input').value;
+  const est = calcEstimate();
+  document.getElementById('result-low').textContent  = fmt(est.low);
+  document.getElementById('result-high').textContent = fmt(est.high);
+
+  const roofLabels  = {asphalt:'Asphalt Shingle', metal:'Metal', flat:'Flat Roof'};
+  const pitchLabels = {low:'Low', medium:'Medium', high:'High'};
+  const items = [
+    ['Location',    `${state.zip} — ${state.zipCity}`],
+    ['Roof Type',   roofLabels[state.roofType] || state.roofType],
+    ['House Size',  `${parseInt(state.sqft).toLocaleString()} sq ft`],
+    ['Stories',     state.stories==='3' ? '3+' : state.stories],
+    ['Pitch',       state.roofType==='flat' ? 'N/A' : (pitchLabels[state.pitch] || state.pitch)],
+    ['Garage',      state.garage==='yes' ? `${state.garageSize}-car, ${state.garageAttach}` : 'None'],
+    ['Chimney',     state.chimney==='yes' ? `${state.chimneyQty}` : 'None'],
+    ['Skylights',   state.skylight==='yes' ? `${state.skylightQty}` : 'None'],
+    ['Outbuilding', state.shed==='yes' ? state.shedSize : 'None'],
   ];
 
-  document.getElementById('sumGrid').innerHTML = rows.map(([k,v]) =>
-    `<div class="si"><div class="k">${k}</div><div class="v">${v}</div></div>`
+  document.getElementById('summary-grid').innerHTML = items.map(([k,v]) =>
+    `<div class="summary-item"><span>${k}</span><span>${v}</span></div>`
   ).join('');
 
-  document.getElementById('formCard').style.display = 'none';
-  document.getElementById('resultPanel').style.display = 'block';
-  document.getElementById('resultPanel').classList.add('active');
-
-  // All steps done
-  document.querySelectorAll('#progRow .ps').forEach(el => {
-    el.classList.remove('active');
-    el.classList.add('done');
-  });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-results').classList.add('active');
+  document.getElementById('card-nav').style.display = 'none';
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('step-label-text').textContent = 'Complete';
+  document.getElementById('step-pct-text').textContent = '100%';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function ctaClick() {
-  alert('In your live site, this would open a booking form or calendar.\n\nFor now, call us at 413-534-1234 and mention your online estimate!');
+document.getElementById('btn-send-email').addEventListener('click', () => {
+  const email = document.getElementById('email-input').value.trim();
+  const emailError = document.getElementById('email-error');
+  if (!email || !email.includes('@')) {
+    document.getElementById('email-input').classList.add('error');
+    emailError.style.display = 'block';
+    return;
+  }
+  document.getElementById('email-input').classList.remove('error');
+  emailError.style.display = 'none';
+  console.log('Email capture:', email, state);
+  // Hide gate, reveal estimate
+  document.getElementById('email-gate').style.display = 'none';
+  document.getElementById('estimate-reveal').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+function doRestart() {
+  state = { currentStep:1, zip:'', zipCity:'', roofType:'', sqft:'', stories:'', pitch:'',
+    garage:'', garageAttach:'', garageSize:'', chimney:'', chimneyQty:1,
+    skylight:'', skylightQty:1, shed:'', shedSize:'' };
+  document.querySelectorAll('.option-btn, .yesno-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.followup').forEach(f => f.classList.remove('visible'));
+  document.getElementById('zip-input').value = '';
+  document.getElementById('zip-status').className = 'zip-status';
+  document.getElementById('sqft-input').value = '';
+  document.getElementById('chimney-qty').textContent = '1';
+  document.getElementById('skylight-qty').textContent = '1';
+  document.getElementById('email-gate').style.display = 'block';
+  document.getElementById('estimate-reveal').style.display = 'none';
+  document.getElementById('email-input').value = '';
+  document.getElementById('email-error').style.display = 'none';
+  document.getElementById('email-input').classList.remove('error');
+  document.getElementById('card-nav').style.display = 'flex';
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  updateProgress(1);
+  document.getElementById('btn-back').disabled = true;
+  updateNextBtn();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function restart() {
-  document.querySelectorAll('.tile').forEach(t => t.classList.remove('sel'));
-  Object.assign(S, { sqft:null, pitchMult:null, pitchLabel:'', matLow:null, matHigh:null, matLabel:'', scopeLow:null, scopeHigh:null, scopeLabel:'', comps:[], compAddLow:0, compAddHigh:0, compPct:0 });
-  ['next1','next2','next3','next4'].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
-  document.getElementById('customSqft').value = '';
-  document.getElementById('formCard').style.display = 'block';
-  document.getElementById('resultPanel').style.display = 'none';
-  document.getElementById('resultPanel').classList.remove('active');
-  go(1);
-}
+document.getElementById('btn-restart').addEventListener('click', doRestart);
+document.getElementById('btn-restart-nav').addEventListener('click', doRestart);
+
+updateNextBtn();
+loadGoogleSheet();
 </script>
 </body>
 </html>
