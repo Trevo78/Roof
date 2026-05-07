@@ -48,19 +48,11 @@
     height: 64px;
     border-bottom: 3px solid var(--sage);
   }
-  .header-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .logo-icon {
-    width: 36px; height: 36px;
-    flex-shrink: 0;
-  }
+  .header-logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; flex-shrink: 0; }
   .brand-name {
     font-family: 'Oswald', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.25rem; font-weight: 700;
     color: var(--white);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -68,16 +60,14 @@
   }
   .brand-sub {
     font-family: 'Open Sans', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 300;
+    font-size: 0.65rem; font-weight: 300;
     color: #a8c4ad;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .header-phone {
     font-family: 'Oswald', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 1.05rem; font-weight: 600;
     color: var(--white);
     letter-spacing: 0.06em;
     text-decoration: none;
@@ -92,17 +82,13 @@
     justify-content: center;
     padding: 36px 16px 60px;
   }
-  .estimator-shell { width: 100%; max-width: 600px; }
+  .estimator-shell { width: 100%; max-width: 640px; }
 
   /* ── Intro ── */
-  .estimator-intro {
-    text-align: center;
-    margin-bottom: 28px;
-  }
+  .estimator-intro { text-align: center; margin-bottom: 28px; }
   .estimator-intro h1 {
     font-family: 'Oswald', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2rem; font-weight: 700;
     color: var(--green);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -111,18 +97,15 @@
   }
   .estimator-intro p {
     color: var(--text-mid);
-    font-size: 0.9rem;
-    font-weight: 300;
+    font-size: 0.9rem; font-weight: 300;
     line-height: 1.6;
   }
 
   /* ── Progress ── */
   .progress-wrap { margin-bottom: 24px; }
   .progress-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    font-weight: 600;
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; font-weight: 600;
     color: var(--text-light);
     margin-bottom: 7px;
     letter-spacing: 0.06em;
@@ -160,8 +143,7 @@
   }
 
   .step-label {
-    font-size: 0.68rem;
-    font-weight: 600;
+    font-size: 0.68rem; font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--sage);
@@ -169,8 +151,7 @@
   }
   .step-question {
     font-family: 'Oswald', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.45rem; font-weight: 600;
     color: var(--green);
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -190,6 +171,7 @@
   .options-grid { display: grid; gap: 9px; }
   .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
   .options-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .options-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 
   .option-btn {
     border: 2px solid var(--border);
@@ -205,10 +187,9 @@
     gap: 10px;
   }
   .option-btn:hover { border-color: var(--green-light); background: var(--sage-bg); }
-  .option-btn.selected { border-color: var(--green); background: var(--sage-bg); }
+  .option-btn.selected { border-color: var(--green); background: var(--sage-bg); box-shadow: 0 0 0 3px rgba(45,105,52,0.10); }
   .opt-label {
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.9rem; font-weight: 600;
     color: var(--text);
     display: block;
     font-family: 'Oswald', sans-serif;
@@ -224,6 +205,27 @@
   }
   .opt-icon { font-size: 1.2rem; flex-shrink: 0; }
 
+  /* ── Picture tile (centered, with SVG illustration) ── */
+  .pic-tile {
+    flex-direction: column;
+    text-align: center;
+    padding: 14px 8px 12px;
+    align-items: stretch;
+    gap: 4px;
+    position: relative;
+  }
+  .pic-tile svg { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
+  .pic-tile .opt-label { font-size: 0.82rem; }
+  .pic-tile .opt-sub { font-size: 0.69rem; line-height: 1.3; }
+  .pic-tile.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 6px; right: 8px;
+    font-size: 0.85rem;
+    color: var(--green);
+    font-weight: 700;
+  }
+
   /* ── Yes/No ── */
   .yesno-wrap { display: flex; gap: 9px; }
   .yesno-btn {
@@ -234,8 +236,7 @@
     padding: 13px;
     cursor: pointer;
     font-family: 'Oswald', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1rem; font-weight: 600;
     color: var(--text-mid);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -255,8 +256,7 @@
   }
   .followup.visible { display: block; }
   .followup-label {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 0.78rem; font-weight: 600;
     color: var(--text-mid);
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -285,6 +285,10 @@
     display: none;
   }
   .input-error.visible { display: block; }
+
+  .input-row { display: flex; align-items: center; gap: 10px; }
+  .input-row .text-input { flex: 0 0 160px; text-align: center; font-weight: 600; }
+  .input-row .input-suffix { font-size: 0.85rem; color: var(--text-light); }
 
   /* ── Zip typeahead ── */
   .zip-wrap { position: relative; }
@@ -350,8 +354,7 @@
     width: 50px; height: 42px;
     display: flex; align-items: center; justify-content: center;
     font-family: 'Oswald', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 600;
+    font-size: 1.2rem; font-weight: 600;
     color: var(--green);
     background: var(--white);
     border-left: 1px solid var(--border);
@@ -371,8 +374,7 @@
     background: none;
     border: none;
     font-family: 'Open Sans', sans-serif;
-    font-size: 0.84rem;
-    font-weight: 500;
+    font-size: 0.84rem; font-weight: 500;
     color: var(--text-light);
     cursor: pointer;
     padding: 8px 0;
@@ -401,8 +403,7 @@
     border-radius: var(--radius);
     padding: 11px 28px;
     font-family: 'Oswald', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1rem; font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     cursor: pointer;
@@ -428,8 +429,7 @@
   }
   .estimate-low, .estimate-high {
     font-family: 'Oswald', sans-serif;
-    font-size: 2.6rem;
-    font-weight: 700;
+    font-size: 2.6rem; font-weight: 700;
     color: var(--white);
     letter-spacing: 0.02em;
   }
@@ -454,8 +454,7 @@
   }
   .results-summary h4 {
     font-family: 'Oswald', sans-serif;
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: 0.72rem; font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--sage);
@@ -495,8 +494,7 @@
     border-radius: var(--radius);
     padding: 11px 16px;
     font-family: 'Oswald', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.9rem; font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     cursor: pointer;
@@ -518,33 +516,31 @@
     gap: 14px;
     flex-wrap: wrap;
   }
-  .cta-text { color: var(--white); }
+  .cta-text { color: var(--white); flex: 1; min-width: 200px; }
   .cta-text strong {
     font-family: 'Oswald', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1rem; font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     display: block;
     margin-bottom: 2px;
   }
   .cta-text span {
-    font-size: 0.78rem;
-    font-weight: 300;
+    font-size: 0.78rem; font-weight: 300;
     opacity: 0.9;
     line-height: 1.4;
   }
+  .cta-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn-cta {
     background: var(--green);
     color: var(--white);
     border: none;
     border-radius: var(--radius);
-    padding: 11px 22px;
+    padding: 11px 20px;
     font-family: 'Oswald', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 0.9rem; font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
@@ -552,6 +548,8 @@
     white-space: nowrap;
   }
   .btn-cta:hover { background: var(--green-mid); }
+  .btn-cta.alt { background: var(--purple); }
+  .btn-cta.alt:hover { background: var(--purple-mid); }
 
   .disclaimer {
     margin-top: 18px;
@@ -590,14 +588,13 @@
   }
 
   /* ── Responsive ── */
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     .card-body, .card-nav, .results-header, .results-body { padding-left: 18px; padding-right: 18px; }
-    .options-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+    .options-grid.cols-3, .options-grid.cols-4 { grid-template-columns: 1fr 1fr; }
     .estimate-low, .estimate-high { font-size: 2rem; }
     .summary-grid { grid-template-columns: 1fr; }
     .email-row { flex-direction: column; }
     .header-phone { display: none; }
-    .trust-bar { gap: 12px; }
   }
 </style>
 </head>
@@ -630,11 +627,11 @@
 
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="step-label-text">Step 1 of 9</span>
-        <span id="step-pct-text">11%</span>
+        <span id="step-label-text">Step 1 of 10</span>
+        <span id="step-pct-text">10%</span>
       </div>
       <div class="progress-track">
-        <div class="progress-fill" id="progress-fill" style="width:11%"></div>
+        <div class="progress-fill" id="progress-fill" style="width:10%"></div>
       </div>
     </div>
 
@@ -642,7 +639,7 @@
 
       <!-- STEP 1: Zip -->
       <div class="card-body step active" id="step-1">
-        <div class="step-label">Step 1 of 9</div>
+        <div class="step-label">Step 1 of 10</div>
         <div class="step-question">What's Your Zip Code?</div>
         <div class="step-hint">We'll confirm we service your area before we get started.</div>
         <div class="zip-wrap">
@@ -652,39 +649,92 @@
         </div>
       </div>
 
-      <!-- STEP 2: Roof Type -->
+      <!-- STEP 2: Roof Material -->
       <div class="card-body step" id="step-2">
-        <div class="step-label">Step 2 of 9</div>
+        <div class="step-label">Step 2 of 10</div>
         <div class="step-question">What Type of Roof?</div>
-        <div class="step-hint">Not sure? Asphalt shingle is the most common in New England.</div>
-        <div class="options-grid">
-          <button class="option-btn" data-step="2" data-val="asphalt">
-            <span class="opt-icon">🏠</span>
-            <span><span class="opt-label">Asphalt Shingle</span><span class="opt-sub">Most common, cost-effective</span></span>
+        <div class="step-hint">Asphalt shingle is the most common in New England — and our specialty since 1985.</div>
+        <div class="options-grid cols-3">
+
+          <button class="option-btn pic-tile" data-step="2" data-val="asphalt">
+            <svg width="100" height="60" viewBox="0 0 100 60" fill="none">
+              <clipPath id="m-asph"><rect width="100" height="60" rx="3"/></clipPath>
+              <rect width="100" height="60" rx="3" fill="#4E4E4E"/>
+              <g clip-path="url(#m-asph)">
+                <rect x="0"   y="0"  width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="32"  y="0"  width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="64"  y="0"  width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="-16" y="13" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="16"  y="13" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="48"  y="13" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="80"  y="13" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="0"   y="26" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="32"  y="26" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="64"  y="26" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="-16" y="39" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="16"  y="39" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="48"  y="39" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="80"  y="39" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+              </g>
+            </svg>
+            <span class="opt-label">Asphalt Shingle</span>
+            <span class="opt-sub">Most common · cost-effective</span>
           </button>
-          <button class="option-btn" data-step="2" data-val="metal">
-            <span class="opt-icon">⚙️</span>
-            <span><span class="opt-label">Metal Roof</span><span class="opt-sub">Durable, long-lasting</span></span>
+
+          <button class="option-btn pic-tile" data-step="2" data-val="metal">
+            <svg width="100" height="60" viewBox="0 0 100 60" fill="none">
+              <clipPath id="m-met"><rect width="100" height="60" rx="3"/></clipPath>
+              <rect width="100" height="60" rx="3" fill="#C2C8CC"/>
+              <g clip-path="url(#m-met)">
+                <rect x="0"  y="0" width="20" height="60" fill="#BCC4CA"/>
+                <rect x="20" y="0" width="18" height="60" fill="#C8D0D4"/>
+                <rect x="38" y="0" width="20" height="60" fill="#B8C0C8"/>
+                <rect x="58" y="0" width="20" height="60" fill="#CAD2D6"/>
+                <rect x="78" y="0" width="22" height="60" fill="#B8C0C8"/>
+                <rect x="18" y="0" width="4" height="60" fill="#8E9498"/>
+                <rect x="36" y="0" width="4" height="60" fill="#909898"/>
+                <rect x="56" y="0" width="4" height="60" fill="#8E9498"/>
+                <rect x="76" y="0" width="4" height="60" fill="#909898"/>
+              </g>
+            </svg>
+            <span class="opt-label">Metal Roof</span>
+            <span class="opt-sub">Standing seam · long-lasting</span>
           </button>
-          <button class="option-btn" data-step="2" data-val="flat">
-            <span class="opt-icon">▬</span>
-            <span><span class="opt-label">Flat Roof</span><span class="opt-sub">Low-slope / membrane</span></span>
+
+          <button class="option-btn pic-tile" data-step="2" data-val="flat">
+            <svg width="100" height="60" viewBox="0 0 100 60" fill="none">
+              <rect width="100" height="60" rx="3" fill="#D6D6CE"/>
+              <line x1="0" y1="20" x2="100" y2="20" stroke="#C0C0B8" stroke-width="2.5"/>
+              <line x1="0" y1="40" x2="100" y2="40" stroke="#C0C0B8" stroke-width="2.5"/>
+              <circle cx="50" cy="30" r="6" fill="none" stroke="#AAAA9E" stroke-width="1.6"/>
+              <circle cx="50" cy="30" r="2" fill="#AAAA9E"/>
+              <circle cx="14" cy="20" r="2" fill="#AAAA9E"/>
+              <circle cx="86" cy="20" r="2" fill="#AAAA9E"/>
+              <circle cx="14" cy="40" r="2" fill="#AAAA9E"/>
+              <circle cx="86" cy="40" r="2" fill="#AAAA9E"/>
+            </svg>
+            <span class="opt-label">Flat Roof</span>
+            <span class="opt-sub">TPO / EPDM membrane</span>
           </button>
+
         </div>
       </div>
 
       <!-- STEP 3: Sq Ft -->
       <div class="card-body step" id="step-3">
-        <div class="step-label">Step 3 of 9</div>
+        <div class="step-label">Step 3 of 10</div>
         <div class="step-question">Home Square Footage?</div>
         <div class="step-hint">Total living area — check your tax record or mortgage docs if unsure.</div>
-        <input type="number" class="text-input" id="sqft-input" placeholder="e.g. 1800" min="200" max="15000">
+        <div class="input-row">
+          <input type="number" class="text-input" id="sqft-input" placeholder="e.g. 1800" min="200" max="15000">
+          <span class="input-suffix">sq ft</span>
+        </div>
         <div class="input-error" id="sqft-error">Please enter a valid square footage (200–15,000 sq ft).</div>
       </div>
 
       <!-- STEP 4: Stories -->
       <div class="card-body step" id="step-4">
-        <div class="step-label">Step 4 of 9</div>
+        <div class="step-label">Step 4 of 10</div>
         <div class="step-question">How Many Stories?</div>
         <div class="step-hint">More stories means a smaller roof footprint relative to living area.</div>
         <div class="options-grid cols-3">
@@ -700,34 +750,168 @@
         </div>
       </div>
 
-      <!-- STEP 5: Pitch -->
+      <!-- STEP 5: Pitch (with diagrams) -->
       <div class="card-body step" id="step-5">
-        <div class="step-label">Step 5 of 9</div>
+        <div class="step-label">Step 5 of 10</div>
         <div class="step-question">How Steep Is Your Roof?</div>
-        <div class="options-grid">
-          <button class="option-btn" data-step="5" data-val="low">
-            <span class="opt-icon">📐</span>
-            <span><span class="opt-label">Low Pitch</span><span class="opt-sub">Up to ~18°</span></span>
+        <div class="step-hint">Pitch is rise over run — e.g., 6/12 means 6 inches up for every 12 inches across. Most homes are medium pitch.</div>
+        <div class="options-grid cols-3">
+
+          <button class="option-btn pic-tile" data-step="5" data-val="low">
+            <svg width="120" height="95" viewBox="0 -15 120 95" fill="none">
+              <rect x="14" y="58" width="92" height="14" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+              <polygon points="6,58 60,42 114,58" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+              <path d="M 88 58 A 18 18 0 0 0 114 58" stroke="#E8A030" stroke-width="1.5" fill="none"/>
+              <text x="60" y="22" text-anchor="middle" fill="#2D6934" font-size="14" font-weight="800">4/12</text>
+              <rect x="32" y="62" width="9" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+              <rect x="79" y="62" width="9" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+              <rect x="55" y="64" width="10" height="8" rx="0.5" fill="#7A5030" stroke="#5A3820" stroke-width="0.8"/>
+            </svg>
+            <span class="opt-label">4/12 or less</span>
+            <span class="opt-sub">Up to ~18° · gentle slope</span>
           </button>
-          <button class="option-btn" data-step="5" data-val="medium">
-            <span class="opt-icon">📐</span>
-            <span><span class="opt-label">Medium Pitch</span><span class="opt-sub">~23° to ~34° — Most Common</span></span>
+
+          <button class="option-btn pic-tile" data-step="5" data-val="medium">
+            <svg width="120" height="95" viewBox="0 -15 120 95" fill="none">
+              <rect x="22" y="60" width="76" height="14" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+              <polygon points="14,60 60,28 106,60" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+              <path d="M 84 60 A 22 22 0 0 0 106 60" stroke="#E8A030" stroke-width="1.5" fill="none"/>
+              <text x="60" y="10" text-anchor="middle" fill="#2D6934" font-size="14" font-weight="800">6/12</text>
+              <rect x="34" y="64" width="9" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+              <rect x="77" y="64" width="9" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.7"/>
+              <rect x="55" y="65" width="10" height="9" rx="0.5" fill="#7A5030" stroke="#5A3820" stroke-width="0.8"/>
+            </svg>
+            <span class="opt-label">5/12 to 8/12 ★</span>
+            <span class="opt-sub">~23° to ~34° · most common</span>
           </button>
-          <button class="option-btn" data-step="5" data-val="high">
-            <span class="opt-icon">📐</span>
-            <span><span class="opt-label">High Pitch</span><span class="opt-sub">~37° and above</span></span>
+
+          <button class="option-btn pic-tile" data-step="5" data-val="high">
+            <svg width="120" height="95" viewBox="0 -15 120 95" fill="none">
+              <rect x="36" y="64" width="48" height="10" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+              <polygon points="28,64 60,12 92,64" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+              <path d="M 76 64 A 16 16 0 0 0 92 64" stroke="#E8A030" stroke-width="1.5" fill="none"/>
+              <text x="60" y="0" text-anchor="middle" fill="#2D6934" font-size="13" font-weight="800">9/12+</text>
+              <rect x="42" y="68" width="7" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="71" y="68" width="7" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="56" y="68" width="8" height="6" rx="0.5" fill="#7A5030" stroke="#5A3820" stroke-width="0.7"/>
+            </svg>
+            <span class="opt-label">9/12 or steeper</span>
+            <span class="opt-sub">~37°+ · dramatic pitch</span>
           </button>
+
         </div>
       </div>
 
-      <!-- STEP 6: Garage -->
+      <!-- STEP 6: Roof Complexity (NEW) -->
       <div class="card-body step" id="step-6">
-        <div class="step-label">Step 6 of 9</div>
+        <div class="step-label">Step 6 of 10</div>
+        <div class="step-question">What's Your Roof Shape?</div>
+        <div class="step-hint">More gables, valleys, and dormers add labor and material. Pick the one that looks closest.</div>
+        <div class="options-grid cols-2">
+
+          <!-- Simple Ranch -->
+          <button class="option-btn pic-tile" data-step="6" data-val="simple">
+            <svg width="140" height="80" viewBox="0 0 140 80" fill="none">
+              <line x1="4" y1="74" x2="136" y2="74" stroke="#ddd" stroke-width="1"/>
+              <rect x="20" y="68" width="100" height="6" fill="#C0B48A"/>
+              <rect x="22" y="46" width="96" height="22" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+              <polygon points="14,46 70,16 126,46" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+              <rect x="30" y="50" width="14" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="96" y="50" width="14" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="62" y="54" width="16" height="14" rx="0.5" fill="#7A5030" stroke="#5A3820" stroke-width="0.8"/>
+            </svg>
+            <span class="opt-label">Simple</span>
+            <span class="opt-sub">Ranch · single ridge · rectangular</span>
+          </button>
+
+          <!-- Moderate Colonial -->
+          <button class="option-btn pic-tile" data-step="6" data-val="moderate">
+            <svg width="140" height="80" viewBox="0 0 140 80" fill="none">
+              <line x1="4" y1="74" x2="136" y2="74" stroke="#ddd" stroke-width="1"/>
+              <rect x="14" y="68" width="112" height="6" fill="#C0B48A"/>
+              <rect x="16" y="42" width="108" height="26" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+              <polygon points="8,42 70,12 132,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.5"/>
+              <!-- single dormer (gabled bump-out, sits below main ridge) -->
+              <polygon points="51,28 70,18 89,28" fill="#266030" stroke="#1B3A22" stroke-width="1"/>
+              <rect x="55" y="28" width="30" height="12" fill="#EAE5DA" stroke="#B8AF98" stroke-width="0.8"/>
+              <rect x="61" y="31" width="18" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <line x1="70" y1="31" x2="70" y2="39" stroke="#8FBDD8" stroke-width="0.4"/>
+              <line x1="61" y1="35" x2="79" y2="35" stroke="#8FBDD8" stroke-width="0.4"/>
+              <!-- windows -->
+              <rect x="22" y="48" width="12" height="9" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="106" y="48" width="12" height="9" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="22" y="60" width="12" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="106" y="60" width="12" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.6"/>
+              <rect x="62" y="58" width="16" height="10" rx="0.5" fill="#7A5030" stroke="#5A3820" stroke-width="0.7"/>
+            </svg>
+            <span class="opt-label">Moderate</span>
+            <span class="opt-sub">Colonial · Cape · a dormer or two</span>
+          </button>
+
+          <!-- Complex multi-gable -->
+          <button class="option-btn pic-tile" data-step="6" data-val="complex">
+            <svg width="140" height="80" viewBox="0 0 140 80" fill="none">
+              <line x1="4" y1="74" x2="136" y2="74" stroke="#ddd" stroke-width="1"/>
+              <rect x="6" y="68" width="128" height="6" fill="#C0B48A"/>
+              <!-- main body -->
+              <rect x="8" y="44" width="124" height="24" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+              <!-- left gable -->
+              <polygon points="2,44 28,22 54,44" fill="#2D6934" stroke="#1B3A22" stroke-width="1.4"/>
+              <!-- center cross-gable (front-facing) -->
+              <polygon points="48,52 70,18 92,52" fill="#266030" stroke="#1B3A22" stroke-width="1.4"/>
+              <!-- right gable -->
+              <polygon points="86,44 112,24 138,44" fill="#2D6934" stroke="#1B3A22" stroke-width="1.4"/>
+              <!-- valley dashes -->
+              <line x1="48" y1="44" x2="58" y2="48" stroke="#E8D030" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <line x1="92" y1="44" x2="84" y2="48" stroke="#E8D030" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <rect x="60" y="54" width="20" height="14" rx="0.5" fill="#7A5030" stroke="#5A3820" stroke-width="0.7"/>
+              <rect x="14" y="50" width="10" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.5"/>
+              <rect x="116" y="50" width="10" height="8" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.5"/>
+            </svg>
+            <span class="opt-label">Complex</span>
+            <span class="opt-sub">Multiple gables · valleys · hips</span>
+          </button>
+
+          <!-- Victorian -->
+          <button class="option-btn pic-tile" data-step="6" data-val="victorian">
+            <svg width="140" height="80" viewBox="0 0 140 80" fill="none">
+              <line x1="4" y1="74" x2="136" y2="74" stroke="#ddd" stroke-width="1"/>
+              <rect x="8" y="68" width="124" height="6" fill="#C0B48A"/>
+              <rect x="10" y="42" width="120" height="26" fill="#EAE5DA" stroke="#B8AF98" stroke-width="1"/>
+              <!-- main steep gable -->
+              <polygon points="20,42 56,4 92,42" fill="#2D6934" stroke="#1B3A22" stroke-width="1.4"/>
+              <!-- side wing gable -->
+              <polygon points="84,42 108,18 130,42" fill="#266030" stroke="#1B3A22" stroke-width="1.4"/>
+              <!-- turret on left -->
+              <polygon points="6,42 18,12 30,42" fill="#266030" stroke="#1B3A22" stroke-width="1.2"/>
+              <circle cx="18" cy="14" r="1.5" fill="#E8A030"/>
+              <line x1="18" y1="3" x2="18" y2="14" stroke="#E8A030" stroke-width="0.8"/>
+              <!-- dormer on main roof -->
+              <rect x="52" y="26" width="14" height="10" fill="#EAE5DA" stroke="#B8AF98" stroke-width="0.6"/>
+              <polygon points="48,26 59,18 70,26" fill="#1B3A22" stroke="#1B3A22" stroke-width="0.6"/>
+              <rect x="55" y="28" width="8" height="6" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.4"/>
+              <!-- windows -->
+              <rect x="14" y="48" width="8" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.5"/>
+              <rect x="36" y="48" width="8" height="10" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.5"/>
+              <rect x="98" y="50" width="8" height="9" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.5"/>
+              <rect x="118" y="50" width="8" height="9" fill="#B8D8F0" stroke="#8FBDD8" stroke-width="0.5"/>
+              <rect x="64" y="56" width="14" height="12" rx="0.5" fill="#7A5030" stroke="#5A3820" stroke-width="0.6"/>
+            </svg>
+            <span class="opt-label">Highly Complex</span>
+            <span class="opt-sub">Victorian · turrets · multiple dormers</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- STEP 7: Garage -->
+      <div class="card-body step" id="step-7">
+        <div class="step-label">Step 7 of 10</div>
         <div class="step-question">Include a Garage in Your Estimate?</div>
         <div class="step-hint">If you have a garage and want its roof included, select yes.</div>
         <div class="yesno-wrap">
-          <button class="yesno-btn" data-step="6" data-val="yes">Yes</button>
-          <button class="yesno-btn" data-step="6" data-val="no">No Garage</button>
+          <button class="yesno-btn" data-step="7" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="7" data-val="no">No Garage</button>
         </div>
         <div class="followup" id="garage-followup">
           <div class="followup-label">Attached or Detached?</div>
@@ -754,14 +938,14 @@
         </div>
       </div>
 
-      <!-- STEP 7: Chimney -->
-      <div class="card-body step" id="step-7">
-        <div class="step-label">Step 7 of 9</div>
+      <!-- STEP 8: Chimney -->
+      <div class="card-body step" id="step-8">
+        <div class="step-label">Step 8 of 10</div>
         <div class="step-question">Do You Have a Chimney?</div>
         <div class="step-hint">Chimney flashing requires additional work during a roof replacement.</div>
         <div class="yesno-wrap">
-          <button class="yesno-btn" data-step="7" data-val="yes">Yes</button>
-          <button class="yesno-btn" data-step="7" data-val="no">No Chimney</button>
+          <button class="yesno-btn" data-step="8" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="8" data-val="no">No Chimney</button>
         </div>
         <div class="followup" id="chimney-followup">
           <div class="followup-label">How Many Chimneys?</div>
@@ -773,14 +957,14 @@
         </div>
       </div>
 
-      <!-- STEP 8: Skylights -->
-      <div class="card-body step" id="step-8">
-        <div class="step-label">Step 8 of 9</div>
+      <!-- STEP 9: Skylights -->
+      <div class="card-body step" id="step-9">
+        <div class="step-label">Step 9 of 10</div>
         <div class="step-question">Do You Have Skylights?</div>
         <div class="step-hint">Skylights need to be resealed or replaced as part of a roof job.</div>
         <div class="yesno-wrap">
-          <button class="yesno-btn" data-step="8" data-val="yes">Yes</button>
-          <button class="yesno-btn" data-step="8" data-val="no">No Skylights</button>
+          <button class="yesno-btn" data-step="9" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="9" data-val="no">No Skylights</button>
         </div>
         <div class="followup" id="skylight-followup">
           <div class="followup-label">How Many Skylights?</div>
@@ -792,28 +976,23 @@
         </div>
       </div>
 
-      <!-- STEP 9: Shed -->
-      <div class="card-body step" id="step-9">
-        <div class="step-label">Step 9 of 9</div>
+      <!-- STEP 10: Shed (sqft input) -->
+      <div class="card-body step" id="step-10">
+        <div class="step-label">Step 10 of 10</div>
         <div class="step-question">Any Sheds or Outbuildings?</div>
-        <div class="step-hint">Include them here if you'd like those roofs done at the same time.</div>
+        <div class="step-hint">Sheds, barns, or other outbuildings — include them here if you'd like those roofs done at the same time.</div>
         <div class="yesno-wrap">
-          <button class="yesno-btn" data-step="9" data-val="yes">Yes</button>
-          <button class="yesno-btn" data-step="9" data-val="no">None</button>
+          <button class="yesno-btn" data-step="10" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="10" data-val="no">None</button>
         </div>
         <div class="followup" id="shed-followup">
-          <div class="followup-label">What Size?</div>
-          <div class="options-grid cols-3">
-            <button class="option-btn" data-group="shed-size" data-val="small">
-              <span><span class="opt-label">Small</span><span class="opt-sub">Up to 100 sq ft</span></span>
-            </button>
-            <button class="option-btn" data-group="shed-size" data-val="medium">
-              <span><span class="opt-label">Medium</span><span class="opt-sub">100–200 sq ft</span></span>
-            </button>
-            <button class="option-btn" data-group="shed-size" data-val="large">
-              <span><span class="opt-label">Large</span><span class="opt-sub">200+ sq ft</span></span>
-            </button>
+          <div class="followup-label">Approximate Footprint?</div>
+          <div class="input-row">
+            <input type="number" class="text-input" id="shed-sqft-input" placeholder="e.g. 200" min="20" max="5000">
+            <span class="input-suffix">sq ft</span>
           </div>
+          <div class="input-error" id="shed-sqft-error">Please enter a value between 20 and 5,000 sq ft.</div>
+          <div class="opt-sub" style="margin-top:8px;">Small shed ≈ 100 sq ft · Two-stall barn ≈ 600 sq ft · Large barn 1,000+ sq ft</div>
         </div>
       </div>
 
@@ -825,7 +1004,7 @@
           <div class="results-header">
             <div class="step-label">Almost There</div>
             <div class="step-question">Enter Your Email to See Your Estimate</div>
-            <div class="estimate-label" style="margin-top:8px;opacity:0.8;">We'll send you a copy too — no spam, ever.</div>
+            <div class="estimate-label" style="margin-top:8px;opacity:0.8;">We'll send you a copy too.</div>
           </div>
           <div class="results-body">
             <div class="email-gate-form">
@@ -858,7 +1037,10 @@
                 <strong>Ready for a Real Quote?</strong>
                 <span>We'll come out, assess your roof, and give you an accurate number — no obligation.</span>
               </div>
-              <a href="tel:+14135341234" class="btn-cta">Call 413-534-1234</a>
+              <div class="cta-buttons">
+                <a href="tel:+14135341234" class="btn-cta">Call 413-534-1234</a>
+                <a href="https://www.sextonroofing.com/request-roofing-service" target="_blank" rel="noopener" class="btn-cta alt">Contact Form</a>
+              </div>
             </div>
             <div class="disclaimer" id="disclaimer-text">
               DISCLAIMER: This estimate is provided for general informational purposes only and does not constitute a formal quote or contract. Actual costs may vary based on site conditions, material availability, and other factors determined during a professional on-site inspection. Sexton Roofing & Siding is not responsible for any decisions made based on this estimate. Contact us directly for a full assessment and binding quote.
@@ -884,45 +1066,60 @@
 </footer>
 
 <script>
+const TOTAL_STEPS = 10;
+
 const CONFIG = {
   PRICING_CSV_URL:    'REPLACE_WITH_PRICING_TAB_CSV_URL',
   ZIPS_CSV_URL:       'REPLACE_WITH_ZIPS_TAB_CSV_URL',
   DISCLAIMER_CSV_URL: 'REPLACE_WITH_DISCLAIMER_TAB_CSV_URL',
   FALLBACK: {
-    materials:  { asphalt: 4.50, metal: 9.00, flat: 6.50 },
-    storyMult:  { '1': 1.00, '2': 1.20, '3': 1.40 },
-    pitchMult:  { low: 1.00, medium: 1.15, high: 1.30 },
-    garage:     { '1': 280, '2': 480, '3': 680 },
-    chimney:    275,
-    skylight:   350,
-    shed:       { small: 400, medium: 700, large: 1100 },
-    bufferLow:  0.90,
-    bufferHigh: 1.15,
+    materials:    { asphalt: 7.50, metal: 22.50, flat: 12.00 },
+    storyMult:    { '1': 1.00, '2': 1.15, '3': 1.30 },
+    pitchMult:    { low: 1.00, medium: 1.15, high: 1.30 },
+    complexityMult: { simple: 1.00, moderate: 1.12, complex: 1.25, victorian: 1.42 },
+    garage:       { '1': 380, '2': 650, '3': 920 },
+    chimney:      455,
+    skylight:     1750,
+    shedRate:     6.00,
+    bufferLow:    0.90,
+    bufferHigh:   1.15,
   },
   FALLBACK_ZIPS: [
-    ['01001','Agawam, MA'],['01002','Amherst, MA'],['01007','Belchertown, MA'],
+    ['01001','Agawam, MA'],['01002','Amherst, MA'],['01003','Amherst, MA'],['01004','Amherst, MA'],
+    ['01007','Belchertown, MA'],['01008','Blandford, MA'],['01010','Brimfield, MA'],
     ['01020','Chicopee, MA'],['01021','Chicopee, MA'],['01022','Chicopee, MA'],
-    ['01026','Cummington, MA'],['01027','Easthampton, MA'],['01033','Granby, MA'],
-    ['01035','Hadley, MA'],['01038','Hatfield, MA'],['01039','Haydenville, MA'],
-    ['01040','Holyoke, MA'],['01050','Huntington, MA'],['01053','Leeds, MA'],
-    ['01054','Leverett, MA'],['01056','Ludlow, MA'],['01060','Northampton, MA'],
-    ['01062','Florence, MA'],['01063','Northampton, MA'],['01070','Plainfield, MA'],
-    ['01071','Russell, MA'],['01073','Southampton, MA'],['01075','South Hadley, MA'],
-    ['01077','Southwick, MA'],['01082','Ware, MA'],['01085','Westfield, MA'],
-    ['01088','West Hatfield, MA'],['01089','West Springfield, MA'],['01093','Whately, MA'],
-    ['01096','Williamsburg, MA'],['01098','Worthington, MA'],['01103','Springfield, MA'],
-    ['01104','Springfield, MA'],['01105','Springfield, MA'],['01106','Longmeadow, MA'],
-    ['01107','Springfield, MA'],['01108','Springfield, MA'],['01109','Springfield, MA'],
-    ['01301','Greenfield, MA'],['01342','Deerfield, MA'],['01349','Montague, MA'],
+    ['01026','Cummington, MA'],['01027','Easthampton, MA'],['01028','East Longmeadow, MA'],
+    ['01030','Feeding Hills, MA'],['01032','Goshen, MA'],['01033','Granby, MA'],
+    ['01034','Granville, MA'],['01035','Hadley, MA'],['01036','Hampden, MA'],
+    ['01038','Hatfield, MA'],['01039','Haydenville, MA'],['01040','Holyoke, MA'],['01041','Holyoke, MA'],
+    ['01050','Huntington, MA'],['01053','Leeds, MA'],['01054','Leverett, MA'],
+    ['01056','Ludlow, MA'],['01057','Monson, MA'],
+    ['01060','Northampton, MA'],['01061','Northampton, MA'],['01062','Florence, MA'],['01063','Northampton, MA'],
+    ['01066','North Hatfield, MA'],['01069','Palmer, MA'],['01070','Plainfield, MA'],['01071','Russell, MA'],
+    ['01072','Shutesbury, MA'],['01073','Southampton, MA'],['01075','South Hadley, MA'],['01077','Southwick, MA'],
+    ['01082','Ware, MA'],['01084','West Chesterfield, MA'],['01085','Westfield, MA'],['01086','Westfield, MA'],
+    ['01088','West Hatfield, MA'],['01089','West Springfield, MA'],['01090','West Springfield, MA'],
+    ['01093','Whately, MA'],['01095','Wilbraham, MA'],['01096','Williamsburg, MA'],
+    ['01097','Woronoco, MA'],['01098','Worthington, MA'],
+    ['01101','Springfield, MA'],['01103','Springfield, MA'],['01104','Springfield, MA'],['01105','Springfield, MA'],
+    ['01106','Longmeadow, MA'],['01107','Springfield, MA'],['01108','Springfield, MA'],['01109','Springfield, MA'],
+    ['01118','Springfield, MA'],['01119','Springfield, MA'],['01128','Springfield, MA'],['01129','Springfield, MA'],
+    ['01151','Indian Orchard, MA'],['01195','Westfield, MA'],
+    ['01301','Greenfield, MA'],['01302','Greenfield, MA'],['01330','Ashfield, MA'],['01337','Bernardston, MA'],
+    ['01340','Colrain, MA'],['01342','Deerfield, MA'],['01344','Erving, MA'],['01346','Heath, MA'],
+    ['01349','Montague, MA'],['01351','Montague, MA'],['01354','Gill, MA'],['01355','New Salem, MA'],
+    ['01360','Northfield, MA'],['01364','Orange, MA'],['01366','Petersham, MA'],['01367','Rowe, MA'],
     ['01370','Shelburne Falls, MA'],['01373','South Deerfield, MA'],['01375','Sunderland, MA'],
-    ['01376','Turners Falls, MA'],
+    ['01376','Turners Falls, MA'],['01379','Wendell, MA'],['01380','Wendell Depot, MA'],
   ],
 };
 
 let state = {
   currentStep:1, zip:'', zipCity:'', roofType:'', sqft:'', stories:'',
-  pitch:'', garage:'', garageAttach:'', garageSize:'',
-  chimney:'', chimneyQty:1, skylight:'', skylightQty:1, shed:'', shedSize:'',
+  pitch:'', complexity:'',
+  garage:'', garageAttach:'', garageSize:'',
+  chimney:'', chimneyQty:1, skylight:'', skylightQty:1,
+  shed:'', shedSqft:'',
 };
 let pricing = null;
 let zipList = [];
@@ -953,7 +1150,6 @@ async function loadGoogleSheet() {
   pricing = CONFIG.FALLBACK;
 }
 
-// Zip typeahead
 const zipInput = document.getElementById('zip-input');
 const zipDropdown = document.getElementById('zip-dropdown');
 const zipStatus = document.getElementById('zip-status');
@@ -964,13 +1160,9 @@ zipInput.addEventListener('input', () => {
   state.zip = ''; state.zipCity = '';
   zipStatus.className = 'zip-status';
   zipDropdown.classList.remove('open');
-
   if (val.length < 3) { updateNextBtn(); return; }
-
   const matches = zipList.filter(z => z[0].startsWith(val)).slice(0, 8);
-
   if (!matches.length) {
-    // Only show the error message once they've typed a full 5-digit zip
     if (val.length === 5) {
       zipStatus.innerHTML = `That zip code isn't in our current service area. <a href="tel:+14135341234" style="color:inherit;font-weight:600;">Call us at 413-534-1234</a> — we may still be able to help.`;
       zipStatus.className = 'zip-status err';
@@ -978,7 +1170,6 @@ zipInput.addEventListener('input', () => {
     updateNextBtn();
     return;
   }
-
   zipDropdown.innerHTML = matches.map(z =>
     `<div class="zip-option" data-zip="${z[0]}" data-city="${z[1]}"><strong>${z[0]}</strong> — ${z[1]}</div>`
   ).join('');
@@ -999,12 +1190,11 @@ zipDropdown.addEventListener('click', e => {
 
 document.addEventListener('click', e => { if (!e.target.closest('.zip-wrap')) zipDropdown.classList.remove('open'); });
 
-// Option buttons
 document.querySelectorAll('.option-btn[data-step]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll(`.option-btn[data-step="${btn.dataset.step}"]`).forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
-    const map = {'2':'roofType','4':'stories','5':'pitch'};
+    const map = {'2':'roofType','4':'stories','5':'pitch','6':'complexity'};
     if (map[btn.dataset.step]) state[map[btn.dataset.step]] = btn.dataset.val;
     updateNextBtn();
   });
@@ -1014,7 +1204,7 @@ document.querySelectorAll('.option-btn[data-group]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll(`.option-btn[data-group="${btn.dataset.group}"]`).forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
-    const map = {'garage-attach':'garageAttach','garage-size':'garageSize','shed-size':'shedSize'};
+    const map = {'garage-attach':'garageAttach','garage-size':'garageSize'};
     if (map[btn.dataset.group]) state[map[btn.dataset.group]] = btn.dataset.val;
     updateNextBtn();
   });
@@ -1024,17 +1214,17 @@ document.querySelectorAll('.yesno-btn[data-step]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll(`.yesno-btn[data-step="${btn.dataset.step}"]`).forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
-    const map = {'6':'garage','7':'chimney','8':'skylight','9':'shed'};
-    const fuMap = {'6':'garage-followup','7':'chimney-followup','8':'skylight-followup','9':'shed-followup'};
+    const map = {'7':'garage','8':'chimney','9':'skylight','10':'shed'};
+    const fuMap = {'7':'garage-followup','8':'chimney-followup','9':'skylight-followup','10':'shed-followup'};
     if (map[btn.dataset.step]) state[map[btn.dataset.step]] = btn.dataset.val;
     const fu = document.getElementById(fuMap[btn.dataset.step]);
     if (fu) fu.classList.toggle('visible', btn.dataset.val === 'yes');
-    if (btn.dataset.val === 'no' && btn.dataset.step === '6') { state.garageAttach = ''; state.garageSize = ''; }
+    if (btn.dataset.val === 'no' && btn.dataset.step === '7') { state.garageAttach = ''; state.garageSize = ''; }
+    if (btn.dataset.val === 'no' && btn.dataset.step === '10') { state.shedSqft = ''; document.getElementById('shed-sqft-input').value = ''; }
     updateNextBtn();
   });
 });
 
-// Qty steppers
 function setupQty(id, key, min=1, max=10) {
   document.getElementById(`${id}-minus`).addEventListener('click', () => {
     if (state[key] > min) { state[key]--; document.getElementById(`${id}-qty`).textContent = state[key]; }
@@ -1047,6 +1237,7 @@ setupQty('chimney','chimneyQty');
 setupQty('skylight','skylightQty');
 
 document.getElementById('sqft-input').addEventListener('input', updateNextBtn);
+document.getElementById('shed-sqft-input').addEventListener('input', updateNextBtn);
 
 function canProceed() {
   const s = state.currentStep;
@@ -1055,19 +1246,27 @@ function canProceed() {
   if (s===3) { const v = parseInt(document.getElementById('sqft-input').value); return v>=200&&v<=15000; }
   if (s===4) return !!state.stories;
   if (s===5) return !!state.pitch;
-  if (s===6) { if (!state.garage) return false; if (state.garage==='yes') return !!state.garageAttach&&!!state.garageSize; return true; }
-  if (s===7) return !!state.chimney;
-  if (s===8) return !!state.skylight;
-  if (s===9) { if (!state.shed) return false; if (state.shed==='yes') return !!state.shedSize; return true; }
+  if (s===6) return !!state.complexity;
+  if (s===7) { if (!state.garage) return false; if (state.garage==='yes') return !!state.garageAttach&&!!state.garageSize; return true; }
+  if (s===8) return !!state.chimney;
+  if (s===9) return !!state.skylight;
+  if (s===10) {
+    if (!state.shed) return false;
+    if (state.shed==='yes') {
+      const v = parseInt(document.getElementById('shed-sqft-input').value);
+      return v>=20 && v<=5000;
+    }
+    return true;
+  }
   return true;
 }
 
 function updateNextBtn() { document.getElementById('btn-next').disabled = !canProceed(); }
 
 function updateProgress(n) {
-  const pct = Math.round((n/9)*100);
+  const pct = Math.round((n/TOTAL_STEPS)*100);
   document.getElementById('progress-fill').style.width = pct+'%';
-  document.getElementById('step-label-text').textContent = `Step ${n} of 9`;
+  document.getElementById('step-label-text').textContent = `Step ${n} of ${TOTAL_STEPS}`;
   document.getElementById('step-pct-text').textContent = pct+'%';
 }
 
@@ -1086,7 +1285,7 @@ document.getElementById('btn-next').addEventListener('click', () => {
   if (!canProceed()) return;
   let next = state.currentStep + 1;
   if (state.currentStep===4 && state.roofType==='flat') { state.pitch='low'; next=6; }
-  if (next > 9) { showResults(); return; }
+  if (next > TOTAL_STEPS) { showResults(); return; }
   goToStep(next);
 });
 
@@ -1103,13 +1302,18 @@ function calcEstimate() {
   const stories = state.stories || '1';
   const footprint = sqft / parseFloat(stories);
   const pitchMult = state.roofType==='flat' ? 1.0 : (p.pitchMult[state.pitch] || 1.0);
+  const complexityMult = p.complexityMult[state.complexity] || 1.0;
   const roofArea = footprint * pitchMult;
   let base = roofArea * (p.materials[state.roofType] || p.materials.asphalt);
   base *= (p.storyMult[stories] || 1.0);
+  base *= complexityMult;
   if (state.garage==='yes') base += (p.garage[state.garageSize] || 0);
   if (state.chimney==='yes') base += p.chimney * state.chimneyQty;
   if (state.skylight==='yes') base += p.skylight * state.skylightQty;
-  if (state.shed==='yes') base += (p.shed[state.shedSize] || 0);
+  if (state.shed==='yes') {
+    const ssq = parseInt(state.shedSqft) || 0;
+    base += ssq * p.shedRate;
+  }
   return {
     low:  Math.round((base * p.bufferLow)  / 100) * 100,
     high: Math.round((base * p.bufferHigh) / 100) * 100,
@@ -1120,28 +1324,28 @@ function fmt(n) { return '$' + n.toLocaleString('en-US'); }
 
 function showResults() {
   state.sqft = document.getElementById('sqft-input').value;
+  state.shedSqft = document.getElementById('shed-sqft-input').value;
   const est = calcEstimate();
   document.getElementById('result-low').textContent  = fmt(est.low);
   document.getElementById('result-high').textContent = fmt(est.high);
-
-  const roofLabels  = {asphalt:'Asphalt Shingle', metal:'Metal', flat:'Flat Roof'};
-  const pitchLabels = {low:'Low', medium:'Medium', high:'High'};
+  const roofLabels  = { asphalt:'Asphalt Shingle', metal:'Metal', flat:'Flat Roof' };
+  const pitchLabels = { low:'4/12 or less (≤ 18°)', medium:'5/12 – 8/12 (23°–34°)', high:'9/12+ (37°+)' };
+  const complexityLabels = { simple:'Simple', moderate:'Moderate', complex:'Complex', victorian:'Highly Complex' };
   const items = [
     ['Location',    `${state.zip} — ${state.zipCity}`],
     ['Roof Type',   roofLabels[state.roofType] || state.roofType],
     ['House Size',  `${parseInt(state.sqft).toLocaleString()} sq ft`],
     ['Stories',     state.stories==='3' ? '3+' : state.stories],
     ['Pitch',       state.roofType==='flat' ? 'N/A' : (pitchLabels[state.pitch] || state.pitch)],
+    ['Roof Shape',  complexityLabels[state.complexity] || state.complexity],
     ['Garage',      state.garage==='yes' ? `${state.garageSize}-car, ${state.garageAttach}` : 'None'],
     ['Chimney',     state.chimney==='yes' ? `${state.chimneyQty}` : 'None'],
     ['Skylights',   state.skylight==='yes' ? `${state.skylightQty}` : 'None'],
-    ['Outbuilding', state.shed==='yes' ? state.shedSize : 'None'],
+    ['Outbuilding', state.shed==='yes' ? `${parseInt(state.shedSqft).toLocaleString()} sq ft` : 'None'],
   ];
-
   document.getElementById('summary-grid').innerHTML = items.map(([k,v]) =>
     `<div class="summary-item"><span>${k}</span><span>${v}</span></div>`
   ).join('');
-
   document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
   document.getElementById('step-results').classList.add('active');
   document.getElementById('card-nav').style.display = 'none';
@@ -1162,21 +1366,21 @@ document.getElementById('btn-send-email').addEventListener('click', () => {
   document.getElementById('email-input').classList.remove('error');
   emailError.style.display = 'none';
   console.log('Email capture:', email, state);
-  // Hide gate, reveal estimate
   document.getElementById('email-gate').style.display = 'none';
   document.getElementById('estimate-reveal').style.display = 'block';
   window.scrollTo({top:0,behavior:'smooth'});
 });
 
 function doRestart() {
-  state = { currentStep:1, zip:'', zipCity:'', roofType:'', sqft:'', stories:'', pitch:'',
+  state = { currentStep:1, zip:'', zipCity:'', roofType:'', sqft:'', stories:'', pitch:'', complexity:'',
     garage:'', garageAttach:'', garageSize:'', chimney:'', chimneyQty:1,
-    skylight:'', skylightQty:1, shed:'', shedSize:'' };
+    skylight:'', skylightQty:1, shed:'', shedSqft:'' };
   document.querySelectorAll('.option-btn, .yesno-btn').forEach(b => b.classList.remove('selected'));
   document.querySelectorAll('.followup').forEach(f => f.classList.remove('visible'));
   document.getElementById('zip-input').value = '';
   document.getElementById('zip-status').className = 'zip-status';
   document.getElementById('sqft-input').value = '';
+  document.getElementById('shed-sqft-input').value = '';
   document.getElementById('chimney-qty').textContent = '1';
   document.getElementById('skylight-qty').textContent = '1';
   document.getElementById('email-gate').style.display = 'block';
