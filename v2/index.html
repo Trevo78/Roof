@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roofing Estimate — Sexton Roofing & Siding</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:       #2c4a35;
+    --green-mid:   #3a5c44;
+    --green-light: #4d7a59;
+    --purple:      #5c3a7e;
+    --purple-mid:  #6e4a96;
+    --sage:        #6b8f6e;
+    --sage-bg:     #e8f0e9;
+    --white:       #ffffff;
+    --offwhite:    #f6f8f5;
+    --text:        #1e2b1f;
+    --text-mid:    #475c48;
+    --text-light:  #8a9e8b;
+    --border:      #ccd8cd;
+    --radius:      2px;
+    --shadow:      0 2px 12px rgba(30,43,31,0.09);
+    --shadow-lg:   0 6px 32px rgba(30,43,31,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--green);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    border-bottom: 3px solid var(--sage);
+  }
+  .header-logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; flex-shrink: 0; }
+  .brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.65rem; font-weight: 300;
+    color: #a8c4ad;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .header-phone {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .header-phone:hover { color: #a8c4ad; }
+
+  /* ── Layout ── */
+  .page-wrap {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 36px 16px 60px;
+  }
+  .estimator-shell { width: 100%; max-width: 640px; }
+
+  /* ── Intro ── */
+  .estimator-intro { text-align: center; margin-bottom: 28px; }
+  .estimator-intro h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .estimator-intro p {
+    color: var(--text-mid);
+    font-size: 0.9rem; font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── Progress ── */
+  .progress-wrap { margin-bottom: 24px; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 7px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 4px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border-top: 4px solid var(--green);
+  }
+  .card-body { padding: 32px 36px 28px; }
+
+  /* ── Step ── */
+  .step { display: none; }
+  .step.active { display: block; animation: fadeUp 0.28s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+  .step-question {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.45rem; font-weight: 600;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+  .step-hint {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 22px;
+    line-height: 1.55;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ── Option buttons ── */
+  .options-grid { display: grid; gap: 9px; }
+  .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .options-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .options-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .option-btn {
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    font-family: 'Open Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .option-btn:hover { border-color: var(--green-light); background: var(--sage-bg); }
+  .option-btn.selected { border-color: var(--green); background: var(--sage-bg); box-shadow: 0 0 0 3px rgba(45,105,52,0.10); }
+  .opt-label {
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--text);
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .opt-sub {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    display: block;
+    margin-top: 1px;
+    font-weight: 300;
+  }
+  .opt-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+  /* ── Picture tile (centered, with SVG illustration) ── */
+  .pic-tile {
+    flex-direction: column;
+    text-align: center;
+    padding: 14px 8px 12px;
+    align-items: stretch;
+    gap: 4px;
+    position: relative;
+  }
+  .pic-tile svg { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
+  .pic-tile .opt-label { font-size: 0.82rem; }
+  .pic-tile .opt-sub { font-size: 0.69rem; line-height: 1.3; }
+  .pic-tile.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 6px; right: 8px;
+    font-size: 0.85rem;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* ── Flip tiles (info only, not selectable) ── */
+  .flip-tile { perspective: 800px; cursor: pointer; outline: none; }
+  .flip-inner {
+    display: grid; height: 100%;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    transform-style: preserve-3d;
+  }
+  .flip-tile.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    grid-area: 1 / 1;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    padding: 14px 8px 12px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+    text-align: center;
+    transition: border-color 0.16s, background 0.16s;
+  }
+  .flip-face svg { display: block; margin: 0 auto 6px; max-width: 100%; height: auto; }
+  .flip-face .opt-label { font-size: 0.82rem; }
+  .flip-face .opt-sub { font-size: 0.69rem; line-height: 1.3; }
+  .flip-tile:hover .flip-front, .flip-tile:focus-visible .flip-front { border-color: var(--green-light); background: var(--sage-bg); }
+  .flip-back {
+    transform: rotateY(180deg);
+    background: var(--green);
+    border: 2px solid var(--green);
+    color: var(--white);
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 10px;
+  }
+  .flip-msg { font-size: 0.76rem; line-height: 1.45; font-weight: 400; }
+  .flip-call {
+    align-self: center;
+    background: var(--white); color: var(--green);
+    font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
+    padding: 6px 12px; border-radius: var(--radius); white-space: nowrap;
+  }
+  .flip-call:hover { background: var(--sage-bg); }
+  .flip-cue {
+    margin-top: auto; padding-top: 5px;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--purple);
+  }
+  .flip-back .flip-cue { color: #a8c4ad; margin-top: 0; padding-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+
+  /* ── Help line (phone on every step) ── */
+  .card-help {
+    padding: 12px 36px 14px;
+    background: var(--sage-bg);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.82rem; color: var(--text-mid);
+  }
+  .card-help a {
+    font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 0.95rem;
+    letter-spacing: 0.05em; color: var(--green); text-decoration: none; white-space: nowrap;
+  }
+  .card-help a:hover { text-decoration: underline; }
+
+  /* ── Yes/No ── */
+  .yesno-wrap { display: flex; gap: 9px; }
+  .yesno-btn {
+    flex: 1;
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 13px;
+    cursor: pointer;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: all 0.16s ease;
+    text-align: center;
+  }
+  .yesno-btn:hover { border-color: var(--green-light); background: var(--sage-bg); }
+  .yesno-btn.selected { border-color: var(--green); background: var(--sage-bg); color: var(--green); }
+
+  /* ── Follow-up ── */
+  .followup {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: none;
+    animation: fadeUp 0.22s ease;
+  }
+  .followup.visible { display: block; }
+  .followup-label {
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  /* ── Inputs ── */
+  .text-input {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.16s;
+    outline: none;
+  }
+  .text-input:focus { border-color: var(--green); }
+  .text-input.error { border-color: #c0392b; }
+  .input-error {
+    font-size: 0.76rem;
+    color: #c0392b;
+    margin-top: 5px;
+    display: none;
+  }
+  .input-error.visible { display: block; }
+
+  .input-row { display: flex; align-items: center; gap: 10px; }
+  .input-row .text-input { flex: 0 0 160px; text-align: center; font-weight: 600; }
+  .input-row .input-suffix { font-size: 0.85rem; color: var(--text-light); }
+
+  /* ── Zip typeahead ── */
+  .zip-wrap { position: relative; }
+  .zip-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0; right: 0;
+    background: var(--white);
+    border: 2px solid var(--green);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+  }
+  .zip-dropdown.open { display: block; }
+  .zip-option {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--offwhite);
+    transition: background 0.1s;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .zip-option:last-child { border-bottom: none; }
+  .zip-option:hover, .zip-option.highlighted { background: var(--sage-bg); }
+  .zip-option strong { color: var(--green); font-weight: 700; }
+  .zip-status {
+    font-size: 0.8rem;
+    margin-top: 8px;
+    padding: 7px 11px;
+    border-radius: var(--radius);
+    display: none;
+    font-weight: 500;
+  }
+  .zip-status.ok  { display: block; background: #e6f4e8; color: #2a6b35; }
+  .zip-status.err { display: block; background: #fdf0ef; color: #c0392b; }
+
+  /* ── Qty stepper ── */
+  .qty-wrap {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    width: fit-content;
+  }
+  .qty-btn {
+    width: 42px; height: 42px;
+    background: var(--offwhite);
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--green);
+    font-weight: 700;
+    transition: background 0.14s;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .qty-btn:hover { background: var(--sage-bg); }
+  .qty-display {
+    width: 50px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--green);
+    background: var(--white);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  /* ── Navigation ── */
+  .card-nav {
+    padding: 18px 36px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--offwhite);
+    background: var(--white);
+  }
+  .btn-back {
+    background: none;
+    border: none;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.84rem; font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 8px 0;
+    transition: color 0.14s;
+  }
+  .btn-back:hover { color: var(--green); }
+  .btn-back:disabled { opacity: 0; pointer-events: none; }
+
+  .btn-restart-nav {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 7px 14px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn-restart-nav:hover { border-color: var(--green); color: var(--green); }
+
+  .btn-next {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 28px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.16s, transform 0.1s;
+  }
+  .btn-next:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-next:active { transform: translateY(0); }
+  .btn-next:disabled { background: var(--border); cursor: not-allowed; transform: none; }
+
+  /* ── Results ── */
+  .results-header {
+    background: var(--green);
+    padding: 28px 36px 24px;
+    color: var(--white);
+  }
+  .results-header .step-label { color: #a8c4ad; }
+  .results-header .step-question { color: var(--white); font-size: 1.2rem; }
+  .estimate-range {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .estimate-low, .estimate-high {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.6rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .estimate-sep { font-size: 1.1rem; color: #a8c4ad; font-weight: 300; }
+  .estimate-label {
+    font-size: 0.68rem;
+    color: #a8c4ad;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .results-body { padding: 24px 36px 28px; }
+
+  .results-summary {
+    background: var(--sage-bg);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--green);
+  }
+  .results-summary h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 10px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+  .summary-item {
+    font-size: 0.82rem;
+    display: flex;
+    gap: 6px;
+  }
+  .summary-item span:first-child { color: var(--text-light); font-weight: 300; }
+  .summary-item span:last-child  { font-weight: 600; color: var(--text); }
+
+  .email-prompt {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .email-prompt p {
+    font-size: 0.86rem;
+    color: var(--text-mid);
+    margin-bottom: 11px;
+    line-height: 1.5;
+  }
+  .email-row { display: flex; gap: 8px; }
+  .email-row .text-input { flex: 1; }
+  .btn-email {
+    background: var(--purple);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s;
+  }
+  .btn-email:hover { background: var(--purple-mid); }
+  .email-thanks { font-size: 0.84rem; color: #2a6b35; display: none; padding: 6px 0; font-weight: 500; }
+  .email-thanks.visible { display: block; }
+
+  /* ── CTA block ── */
+  .cta-block {
+    background: var(--sage);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .cta-text { color: var(--white); flex: 1; min-width: 200px; }
+  .cta-text strong {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .cta-text span {
+    font-size: 0.78rem; font-weight: 300;
+    opacity: 0.9;
+    line-height: 1.4;
+  }
+  .cta-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-cta {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 11px 20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.14s;
+    white-space: nowrap;
+  }
+  .btn-cta:hover { background: var(--green-mid); }
+  .btn-cta.alt { background: var(--purple); }
+  .btn-cta.alt:hover { background: var(--purple-mid); }
+
+  .disclaimer {
+    margin-top: 18px;
+    font-size: 0.71rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-style: italic;
+  }
+  .btn-restart {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn-restart:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── Footer ── */
+  .site-footer {
+    background: var(--green);
+    text-align: center;
+    padding: 14px;
+    font-size: 0.7rem;
+    color: #7a9e80;
+    letter-spacing: 0.06em;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 560px) {
+    .card-body, .card-nav, .results-header, .results-body { padding-left: 18px; padding-right: 18px; }
+    .options-grid.cols-2, .options-grid.cols-3, .options-grid.cols-4 { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .flip-back { padding: 12px 7px; }
+    .flip-call { font-size: 0.72rem; padding: 6px 7px; letter-spacing: 0.03em; }
+    .estimate-low, .estimate-high { font-size: 2rem; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .email-row { flex-direction: column; }
+    .site-header { padding: 0 14px; }
+    .logo-icon { width: 30px; height: 30px; }
+    .header-logo { gap: 8px; }
+    .brand-name { font-size: 0.8rem; }
+    .brand-sub { font-size: 0.56rem; }
+    .header-phone { font-size: 0.95rem; white-space: nowrap; }
+    .card-help { padding-left: 18px; padding-right: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-logo">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 3L33 14V33H23V23H13V33H3V14L18 3Z" fill="white" opacity="0.15"/>
+      <path d="M18 3L33 14V33H23V23H13V33H3V14L18 3Z" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M11 14 L18 8 L25 14" stroke="white" stroke-width="1.5" fill="none"/>
+      <rect x="14" y="17" width="4" height="4" rx="0.5" fill="white" opacity="0.8"/>
+      <rect x="20" y="17" width="3" height="3" rx="0.5" fill="white" opacity="0.5"/>
+    </svg>
+    <div>
+      <div class="brand-name">Sexton Roofing & Siding</div>
+      <div class="brand-sub">Instant Estimate</div>
+    </div>
+  </div>
+  <a href="tel:+14135341234" class="header-phone">413-534-1234</a>
+</header>
+
+<div class="page-wrap">
+  <div class="estimator-shell">
+
+    <div class="estimator-intro">
+      <h1>Get Your Free Roof Estimate</h1>
+      <p>Answer a few questions and we'll give you a ballpark replacement cost — no sales call required.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="step-label-text">Step 1 of 10</span>
+        <span id="step-pct-text">10%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+      </div>
+    </div>
+
+    <div class="card" id="main-card">
+
+      <!-- STEP 1: Zip -->
+      <div class="card-body step active" id="step-1">
+        <div class="step-label">Step 1 of 10</div>
+        <div class="step-question">What's Your Zip Code?</div>
+        <div class="step-hint">We'll confirm we service your area before we get started.</div>
+        <div class="zip-wrap">
+          <input type="text" class="text-input" id="zip-input" placeholder="e.g. 01060" maxlength="5" autocomplete="off">
+          <div class="zip-dropdown" id="zip-dropdown"></div>
+          <div class="zip-status" id="zip-status"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Roof Material -->
+      <div class="card-body step" id="step-2">
+        <div class="step-label">Step 2 of 10</div>
+        <div class="step-question">What Type of Roof Are You Looking For?</div>
+        <div class="step-hint">Asphalt shingle is the most common in New England — and our specialty since 1985.</div>
+        <div class="options-grid cols-3">
+
+          <button class="option-btn pic-tile" data-step="2" data-val="asphalt">
+            <svg width="100" height="60" viewBox="0 0 100 60" fill="none">
+              <clipPath id="m-asph"><rect width="100" height="60" rx="3"/></clipPath>
+              <rect width="100" height="60" rx="3" fill="#4E4E4E"/>
+              <g clip-path="url(#m-asph)">
+                <rect x="0"   y="0"  width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="32"  y="0"  width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="64"  y="0"  width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="-16" y="13" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="16"  y="13" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="48"  y="13" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="80"  y="13" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="0"   y="26" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="32"  y="26" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="64"  y="26" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="-16" y="39" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="16"  y="39" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="48"  y="39" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="80"  y="39" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+              </g>
+            </svg>
+            <span class="opt-label">Asphalt Shingle</span>
+            <span class="opt-sub">Most common · cost-effective</span>
+          </button>
+
+          <button class="option-btn pic-tile" data-step="2" data-val="metal">
+            <svg width="100" height="60" viewBox="0 0 100 60" fill="none">
+              <clipPath id="m-met"><rect width="100" height="60" rx="3"/></clipPath>
+              <rect width="100" height="60" rx="3" fill="#C2C8CC"/>
+              <g clip-path="url(#m-met)">
+                <rect x="0"  y="0" width="20" height="60" fill="#BCC4CA"/>
+                <rect x="20" y="0" width="18" height="60" fill="#C8D0D4"/>
+                <rect x="38" y="0" width="20" height="60" fill="#B8C0C8"/>
+                <rect x="58" y="0" width="20" height="60" fill="#CAD2D6"/>
+                <rect x="78" y="0" width="22" height="60" fill="#B8C0C8"/>
+                <rect x="18" y="0" width="4" height="60" fill="#8E9498"/>
+                <rect x="36" y="0" width="4" height="60" fill="#909898"/>
+                <rect x="56" y="0" width="4" height="60" fill="#8E9498"/>
+                <rect x="76" y="0" width="4" height="60" fill="#909898"/>
+              </g>
+            </svg>
+            <span class="opt-label">Standing Seam Metal</span>
+            <span class="opt-sub">Clean lines · long-lasting</span>
+          </button>
+
+          <button class="option-btn pic-tile" data-step="2" data-val="corrugated">
+            <svg width="100" height="60" viewBox="0 0 100 60" fill="none"><defs><pattern id="p-corr" width="7" height="60" patternUnits="userSpaceOnUse"><rect width="7" height="60" fill="#BDC5CA"/><rect width="2.2" height="60" fill="#98A1A7"/><rect x="2.2" width="1.5" height="60" fill="#E1E6E9"/></pattern><clipPath id="m-corr"><rect width="100" height="60" rx="3"/></clipPath></defs><g clip-path="url(#m-corr)"><rect width="100" height="60" fill="url(#p-corr)"/><rect y="29" width="100" height="1.4" fill="#7F888E" opacity="0.55"/><rect y="30.4" width="100" height="1" fill="#EEF2F4" opacity="0.6"/></g></svg>
+            <span class="opt-label">Corrugated Metal</span>
+            <span class="opt-sub">Ribbed panels · durable</span>
+          </button>
+
+          <div class="flip-tile" data-flip="flat" role="button" tabindex="0" aria-pressed="false">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg width="100" height="60" viewBox="0 0 100 60" fill="none">
+              <rect width="100" height="60" rx="3" fill="#D6D6CE"/>
+              <line x1="0" y1="20" x2="100" y2="20" stroke="#C0C0B8" stroke-width="2.5"/>
+              <line x1="0" y1="40" x2="100" y2="40" stroke="#C0C0B8" stroke-width="2.5"/>
+              <circle cx="50" cy="30" r="6" fill="none" stroke="#AAAA9E" stroke-width="1.6"/>
+              <circle cx="50" cy="30" r="2" fill="#AAAA9E"/>
+              <circle cx="14" cy="20" r="2" fill="#AAAA9E"/>
+              <circle cx="86" cy="20" r="2" fill="#AAAA9E"/>
+              <circle cx="14" cy="40" r="2" fill="#AAAA9E"/>
+              <circle cx="86" cy="40" r="2" fill="#AAAA9E"/>
+            </svg>
+                <span class="opt-label">Flat Roof</span>
+                <span class="opt-sub">TPO / EPDM membrane</span>
+                <span class="flip-cue">Tap for details</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-msg">These get complicated quickly, please call us for a custom assessment.</span>
+                <a href="tel:+14135341234" class="flip-call" tabindex="-1">Call 413-534-1234</a>
+                <span class="flip-cue">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-tile" data-flip="mixed" role="button" tabindex="0" aria-pressed="false">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg width="100" height="60" viewBox="0 0 100 60" fill="none"><defs><clipPath id="mx-l"><polygon points="0,0 58,0 42,60 0,60"/></clipPath><clipPath id="mx-r"><polygon points="58,0 100,0 100,60 42,60"/></clipPath><clipPath id="mx-all"><rect width="100" height="60" rx="3"/></clipPath></defs><g clip-path="url(#mx-all)"><g clip-path="url(#mx-l)">
+              <clipPath id="mx-asph"><rect width="100" height="60" rx="3"/></clipPath>
+              <rect width="100" height="60" rx="3" fill="#4E4E4E"/>
+              <g clip-path="url(#mx-asph)">
+                <rect x="0"   y="0"  width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="32"  y="0"  width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="64"  y="0"  width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="-16" y="13" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="16"  y="13" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="48"  y="13" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="80"  y="13" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="0"   y="26" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="32"  y="26" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="64"  y="26" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="-16" y="39" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="16"  y="39" width="32" height="14" rx="1" fill="#484848" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="48"  y="39" width="32" height="14" rx="1" fill="#525252" stroke="#3A3A3A" stroke-width="0.5"/>
+                <rect x="80"  y="39" width="32" height="14" rx="1" fill="#464646" stroke="#3A3A3A" stroke-width="0.5"/>
+              </g>
+            </g><g clip-path="url(#mx-r)">
+              <clipPath id="mx-met"><rect width="100" height="60" rx="3"/></clipPath>
+              <rect width="100" height="60" rx="3" fill="#C2C8CC"/>
+              <g clip-path="url(#mx-met)">
+                <rect x="0"  y="0" width="20" height="60" fill="#BCC4CA"/>
+                <rect x="20" y="0" width="18" height="60" fill="#C8D0D4"/>
+                <rect x="38" y="0" width="20" height="60" fill="#B8C0C8"/>
+                <rect x="58" y="0" width="20" height="60" fill="#CAD2D6"/>
+                <rect x="78" y="0" width="22" height="60" fill="#B8C0C8"/>
+                <rect x="18" y="0" width="4" height="60" fill="#8E9498"/>
+                <rect x="36" y="0" width="4" height="60" fill="#909898"/>
+                <rect x="56" y="0" width="4" height="60" fill="#8E9498"/>
+                <rect x="76" y="0" width="4" height="60" fill="#909898"/>
+              </g>
+            </g><line x1="58" y1="0" x2="42" y2="60" stroke="#fff" stroke-width="2.5"/></g></svg>
+                <span class="opt-label">Mixed Roof</span>
+                <span class="opt-sub">Asphalt plus Metal or Asphalt plus Flat</span>
+                <span class="flip-cue">Tap for details</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-msg">Have more than one roof type? Please choose the option that most represents your home.</span>
+                <span class="flip-cue">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-tile" data-flip="slate" role="button" tabindex="0" aria-pressed="false">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <svg width="100" height="60" viewBox="0 0 100 60" fill="none"><clipPath id="m-slate"><rect width="100" height="60" rx="3"/></clipPath><g clip-path="url(#m-slate)"><rect x="0" y="0" width="18" height="10" fill="#5E6572" stroke="#3F444E" stroke-width="0.5"/><rect x="18" y="0" width="18" height="10" fill="#5A6170" stroke="#3F444E" stroke-width="0.5"/><rect x="36" y="0" width="18" height="10" fill="#646B78" stroke="#3F444E" stroke-width="0.5"/><rect x="54" y="0" width="18" height="10" fill="#6F6880" stroke="#3F444E" stroke-width="0.5"/><rect x="72" y="0" width="18" height="10" fill="#565C68" stroke="#3F444E" stroke-width="0.5"/><rect x="90" y="0" width="18" height="10" fill="#6C7381" stroke="#3F444E" stroke-width="0.5"/><rect x="-9" y="10" width="18" height="10" fill="#6C7381" stroke="#3F444E" stroke-width="0.5"/><rect x="9" y="10" width="18" height="10" fill="#5E6572" stroke="#3F444E" stroke-width="0.5"/><rect x="27" y="10" width="18" height="10" fill="#5A6170" stroke="#3F444E" stroke-width="0.5"/><rect x="45" y="10" width="18" height="10" fill="#646B78" stroke="#3F444E" stroke-width="0.5"/><rect x="63" y="10" width="18" height="10" fill="#6F6880" stroke="#3F444E" stroke-width="0.5"/><rect x="81" y="10" width="18" height="10" fill="#565C68" stroke="#3F444E" stroke-width="0.5"/><rect x="99" y="10" width="18" height="10" fill="#6C7381" stroke="#3F444E" stroke-width="0.5"/><rect x="0" y="20" width="18" height="10" fill="#6C7381" stroke="#3F444E" stroke-width="0.5"/><rect x="18" y="20" width="18" height="10" fill="#5E6572" stroke="#3F444E" stroke-width="0.5"/><rect x="36" y="20" width="18" height="10" fill="#5A6170" stroke="#3F444E" stroke-width="0.5"/><rect x="54" y="20" width="18" height="10" fill="#646B78" stroke="#3F444E" stroke-width="0.5"/><rect x="72" y="20" width="18" height="10" fill="#6F6880" stroke="#3F444E" stroke-width="0.5"/><rect x="90" y="20" width="18" height="10" fill="#565C68" stroke="#3F444E" stroke-width="0.5"/><rect x="-9" y="30" width="18" height="10" fill="#565C68" stroke="#3F444E" stroke-width="0.5"/><rect x="9" y="30" width="18" height="10" fill="#6C7381" stroke="#3F444E" stroke-width="0.5"/><rect x="27" y="30" width="18" height="10" fill="#5E6572" stroke="#3F444E" stroke-width="0.5"/><rect x="45" y="30" width="18" height="10" fill="#5A6170" stroke="#3F444E" stroke-width="0.5"/><rect x="63" y="30" width="18" height="10" fill="#646B78" stroke="#3F444E" stroke-width="0.5"/><rect x="81" y="30" width="18" height="10" fill="#6F6880" stroke="#3F444E" stroke-width="0.5"/><rect x="99" y="30" width="18" height="10" fill="#565C68" stroke="#3F444E" stroke-width="0.5"/><rect x="0" y="40" width="18" height="10" fill="#565C68" stroke="#3F444E" stroke-width="0.5"/><rect x="18" y="40" width="18" height="10" fill="#6C7381" stroke="#3F444E" stroke-width="0.5"/><rect x="36" y="40" width="18" height="10" fill="#5E6572" stroke="#3F444E" stroke-width="0.5"/><rect x="54" y="40" width="18" height="10" fill="#5A6170" stroke="#3F444E" stroke-width="0.5"/><rect x="72" y="40" width="18" height="10" fill="#646B78" stroke="#3F444E" stroke-width="0.5"/><rect x="90" y="40" width="18" height="10" fill="#6F6880" stroke="#3F444E" stroke-width="0.5"/><rect x="-9" y="50" width="18" height="10" fill="#6F6880" stroke="#3F444E" stroke-width="0.5"/><rect x="9" y="50" width="18" height="10" fill="#565C68" stroke="#3F444E" stroke-width="0.5"/><rect x="27" y="50" width="18" height="10" fill="#6C7381" stroke="#3F444E" stroke-width="0.5"/><rect x="45" y="50" width="18" height="10" fill="#5E6572" stroke="#3F444E" stroke-width="0.5"/><rect x="63" y="50" width="18" height="10" fill="#5A6170" stroke="#3F444E" stroke-width="0.5"/><rect x="81" y="50" width="18" height="10" fill="#646B78" stroke="#3F444E" stroke-width="0.5"/><rect x="99" y="50" width="18" height="10" fill="#6F6880" stroke="#3F444E" stroke-width="0.5"/></g></svg>
+                <span class="opt-label">Slate Roof</span>
+                <span class="opt-sub">Synthetic slate</span>
+                <span class="flip-cue">Tap for details</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="flip-msg">We install synthetic slate. Please call for a custom assessment, requires in-home evaluation.</span>
+                <a href="tel:+14135341234" class="flip-call" tabindex="-1">Call 413-534-1234</a>
+                <span class="flip-cue">Tap to flip back</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- STEP 3: Sq Ft -->
+      <div class="card-body step" id="step-3">
+        <div class="step-label">Step 3 of 10</div>
+        <div class="step-question">Home Square Footage?</div>
+        <div class="step-hint">Total living area — check your tax record or mortgage docs if unsure.</div>
+        <div class="input-row">
+          <input type="number" class="text-input" id="sqft-input" placeholder="e.g. 1800" min="200" max="15000">
+          <span class="input-suffix">sq ft</span>
+        </div>
+        <div class="input-error" id="sqft-error">Please enter a valid square footage (200–15,000 sq ft).</div>
+      </div>
+
+      <!-- STEP 4: Stories -->
+      <div class="card-body step" id="step-4">
+        <div class="step-label">Step 4 of 10</div>
+        <div class="step-question">How Many Stories?</div>
+        <div class="step-hint">More stories means a smaller roof footprint relative to living area.</div>
+        <div class="options-grid cols-3">
+          <button class="option-btn" data-step="4" data-val="1" style="justify-content:center;text-align:center;">
+            <span><span class="opt-label" style="font-size:1.6rem;">1</span><span class="opt-sub">Story</span></span>
+          </button>
+          <button class="option-btn" data-step="4" data-val="2" style="justify-content:center;text-align:center;">
+            <span><span class="opt-label" style="font-size:1.6rem;">2</span><span class="opt-sub">Stories</span></span>
+          </button>
+          <button class="option-btn" data-step="4" data-val="3" style="justify-content:center;text-align:center;">
+            <span><span class="opt-label" style="font-size:1.6rem;">3+</span><span class="opt-sub">Stories</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Pitch (with diagrams) -->
+      <div class="card-body step" id="step-5">
+        <div class="step-label">Step 5 of 10</div>
+        <div class="step-question">How Steep Is Your Roof?</div>
+        <div class="step-hint">Pitch is rise over run — e.g., 6/12 means 6 inches up for every 12 inches across. Most homes are medium pitch.</div>
+        <div class="options-grid cols-3">
+
+          <button class="option-btn pic-tile" data-step="5" data-val="low">
+            <svg width="168" height="101" viewBox="0 26 140 84" fill="none" aria-hidden="true"><ellipse cx="70" cy="103" rx="66" ry="5.5" fill="#e3ecdf"/><clipPath id="pc-lo"><polygon points="28,102 112,102 112,74 70,60 28,74"/></clipPath><polygon points="28,102 112,102 112,74 70,60 28,74" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.8" stroke-linejoin="round"/><path d="M28 98.6H112M28 95.2H112M28 91.8H112M28 88.4H112M28 85H112M28 81.6H112M28 78.2H112M28 74.8H112M28 71.4H112M28 68H112M28 64.6H112M28 61.2H112" stroke="#e3dccb" stroke-width="0.5" clip-path="url(#pc-lo)"/><polyline points="21,76.3 70,60 119,76.3" fill="none" stroke="#8d8777" stroke-width="8.2" stroke-linejoin="miter" stroke-linecap="butt"/><polyline points="21,76.3 70,60 119,76.3" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/><polyline points="21,74.1 70,57.8 119,74.1" fill="none" stroke="#5a6068" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="butt"/><rect x="35.9" y="79.9" width="15.2" height="14.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="37" y="81" width="13" height="12" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M43.5 81V93M37 87H50" stroke="#ffffff" stroke-width="0.8"/><rect x="88.9" y="79.9" width="15.2" height="14.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="90" y="81" width="13" height="12" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M96.5 81V93M90 87H103" stroke="#ffffff" stroke-width="0.8"/><rect x="63" y="80" width="14" height="22" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="64" y="81" width="12" height="21" fill="#5c3a7e" stroke="#3c2553" stroke-width="0.45"/><rect x="65.8" y="83" width="8.4" height="6.5" fill="#c9d9e6"/><rect x="65" y="67" width="10" height="4.5" rx="1" fill="#d9d3c6" stroke="#a8a08c" stroke-width="0.45"/><ellipse cx="32" cy="98.6" rx="6" ry="4.6" fill="#6b8f6e"/><ellipse cx="108" cy="98.6" rx="6" ry="4.6" fill="#6b8f6e"/><ellipse cx="50" cy="99.5" rx="4.5" ry="3.4" fill="#4d7a59"/><ellipse cx="88" cy="99.5" rx="4.5" ry="3.4" fill="#4d7a59"/><path d="M87 53.7H113V62.3Z" fill="rgba(232,160,48,0.16)" stroke="#c77700" stroke-width="1.3" stroke-linejoin="round"/><text x="100" y="50.7" text-anchor="middle" fill="#c77700" font-family="Oswald,sans-serif" font-size="9.5" font-weight="600">12</text><text x="116.5" y="61.5" fill="#c77700" font-family="Oswald,sans-serif" font-size="9.5" font-weight="600">4</text></svg>
+            <span class="opt-label">4/12 or less</span>
+            <span class="opt-sub">Up to ~18° · gentle slope</span>
+          </button>
+
+          <button class="option-btn pic-tile" data-step="5" data-val="medium">
+            <svg width="168" height="101" viewBox="0 26 140 84" fill="none" aria-hidden="true"><ellipse cx="70" cy="103" rx="66" ry="5.5" fill="#e3ecdf"/><clipPath id="pc-md"><polygon points="28,102 112,102 112,74 70,53 28,74"/></clipPath><polygon points="28,102 112,102 112,74 70,53 28,74" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.8" stroke-linejoin="round"/><path d="M28 98.6H112M28 95.2H112M28 91.8H112M28 88.4H112M28 85H112M28 81.6H112M28 78.2H112M28 74.8H112M28 71.4H112M28 68H112M28 64.6H112M28 61.2H112M28 57.8H112M28 54.4H112" stroke="#e3dccb" stroke-width="0.5" clip-path="url(#pc-md)"/><polyline points="21,77.5 70,53 119,77.5" fill="none" stroke="#8d8777" stroke-width="8.2" stroke-linejoin="miter" stroke-linecap="butt"/><polyline points="21,77.5 70,53 119,77.5" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/><polyline points="21,75.3 70,50.8 119,75.3" fill="none" stroke="#5a6068" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="butt"/><rect x="35.9" y="79.9" width="15.2" height="14.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="37" y="81" width="13" height="12" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M43.5 81V93M37 87H50" stroke="#ffffff" stroke-width="0.8"/><rect x="88.9" y="79.9" width="15.2" height="14.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="90" y="81" width="13" height="12" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M96.5 81V93M90 87H103" stroke="#ffffff" stroke-width="0.8"/><rect x="63" y="80" width="14" height="22" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="64" y="81" width="12" height="21" fill="#5c3a7e" stroke="#3c2553" stroke-width="0.45"/><rect x="65.8" y="83" width="8.4" height="6.5" fill="#c9d9e6"/><rect x="63.9" y="59.1" width="12.2" height="12.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="65" y="60.2" width="10" height="10" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M70 60.2V70.2M65 65.2H75" stroke="#ffffff" stroke-width="0.8"/><ellipse cx="32" cy="98.6" rx="6" ry="4.6" fill="#6b8f6e"/><ellipse cx="108" cy="98.6" rx="6" ry="4.6" fill="#6b8f6e"/><ellipse cx="50" cy="99.5" rx="4.5" ry="3.4" fill="#4d7a59"/><ellipse cx="88" cy="99.5" rx="4.5" ry="3.4" fill="#4d7a59"/><path d="M87 49.5H113V62.5Z" fill="rgba(232,160,48,0.16)" stroke="#c77700" stroke-width="1.3" stroke-linejoin="round"/><text x="100" y="46.5" text-anchor="middle" fill="#c77700" font-family="Oswald,sans-serif" font-size="9.5" font-weight="600">12</text><text x="116.5" y="59.5" fill="#c77700" font-family="Oswald,sans-serif" font-size="9.5" font-weight="600">6</text></svg>
+            <span class="opt-label">5/12 to 8/12 ★</span>
+            <span class="opt-sub">~23° to ~34° · most common</span>
+          </button>
+
+          <button class="option-btn pic-tile" data-step="5" data-val="high">
+            <svg width="168" height="101" viewBox="0 26 140 84" fill="none" aria-hidden="true"><ellipse cx="70" cy="103" rx="66" ry="5.5" fill="#e3ecdf"/><clipPath id="pc-hi"><polygon points="28,102 112,102 112,74 70,39 28,74"/></clipPath><polygon points="28,102 112,102 112,74 70,39 28,74" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.8" stroke-linejoin="round"/><path d="M28 98.6H112M28 95.2H112M28 91.8H112M28 88.4H112M28 85H112M28 81.6H112M28 78.2H112M28 74.8H112M28 71.4H112M28 68H112M28 64.6H112M28 61.2H112M28 57.8H112M28 54.4H112M28 51H112M28 47.6H112M28 44.2H112M28 40.8H112" stroke="#e3dccb" stroke-width="0.5" clip-path="url(#pc-hi)"/><polyline points="21,79.8 70,39 119,79.8" fill="none" stroke="#8d8777" stroke-width="8.2" stroke-linejoin="miter" stroke-linecap="butt"/><polyline points="21,79.8 70,39 119,79.8" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt"/><polyline points="21,77.6 70,36.8 119,77.6" fill="none" stroke="#5a6068" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="butt"/><rect x="35.9" y="79.9" width="15.2" height="14.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="37" y="81" width="13" height="12" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M43.5 81V93M37 87H50" stroke="#ffffff" stroke-width="0.8"/><rect x="88.9" y="79.9" width="15.2" height="14.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="90" y="81" width="13" height="12" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M96.5 81V93M90 87H103" stroke="#ffffff" stroke-width="0.8"/><rect x="63" y="80" width="14" height="22" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="64" y="81" width="12" height="21" fill="#5c3a7e" stroke="#3c2553" stroke-width="0.45"/><rect x="65.8" y="83" width="8.4" height="6.5" fill="#c9d9e6"/><rect x="63.9" y="53.2" width="12.2" height="12.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.5"/><rect x="65" y="54.3" width="10" height="10" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.45"/><path d="M70 54.3V64.3M65 59.3H75" stroke="#ffffff" stroke-width="0.8"/><ellipse cx="32" cy="98.6" rx="6" ry="4.6" fill="#6b8f6e"/><ellipse cx="108" cy="98.6" rx="6" ry="4.6" fill="#6b8f6e"/><ellipse cx="50" cy="99.5" rx="4.5" ry="3.4" fill="#4d7a59"/><ellipse cx="88" cy="99.5" rx="4.5" ry="3.4" fill="#4d7a59"/><path d="M87 41.2H113V62.8Z" fill="rgba(232,160,48,0.16)" stroke="#c77700" stroke-width="1.3" stroke-linejoin="round"/><text x="100" y="38.2" text-anchor="middle" fill="#c77700" font-family="Oswald,sans-serif" font-size="9.5" font-weight="600">12</text><text x="116.5" y="55.5" fill="#c77700" font-family="Oswald,sans-serif" font-size="9.5" font-weight="600">10</text></svg>
+            <span class="opt-label">9/12 or steeper</span>
+            <span class="opt-sub">~37°+ · dramatic pitch</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- STEP 6: Roof Complexity (NEW) -->
+      <div class="card-body step" id="step-6">
+        <div class="step-label">Step 6 of 10</div>
+        <div class="step-question">What's Your Roof Shape?</div>
+        <div class="step-hint">More gables, valleys, and dormers add labor and material. Pick the one that looks closest.</div>
+        <div class="options-grid cols-2">
+
+          <!-- Simple Ranch -->
+          <button class="option-btn pic-tile" data-step="6" data-val="simple">
+            <svg width="210" height="130" viewBox="-15.9 -91.6 161.4 99.7" fill="none" aria-hidden="true"><polygon points="-9.9,1.9 116.1,1.9 139.5,-13.2 13.5,-13.2" fill="#e3ecdf" stroke="#e3ecdf" stroke-width="7" stroke-linejoin="round"/><polygon points="17.6,-36.4 135.6,-36.4 124.7,-45.2 6.7,-45.2" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="112,-0 131.3,-12.4 131.3,-37.4 121.7,-45.2 112,-25" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M112.3 -3.4L131.1 -15.5M112.3 -6.6L131.1 -18.7M112.3 -9.8L131.1 -21.9M112.3 -13L131.1 -25.1M112.3 -16.2L131.1 -28.3M112.3 -19.4L131.1 -31.5M112.3 -22.6L131.1 -34.7M112.7 -26L130.7 -37.6M114.9 -30.6L128.4 -39.4M117.1 -35.3L126.2 -41.2M119.3 -39.9L124 -42.9" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="0,-0 112,-0 112,-25 0,-25" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M0.4 -3.2L111.6 -3.2M0.4 -6.4L111.6 -6.4M0.4 -9.6L111.6 -9.6M0.4 -12.8L111.6 -12.8M0.4 -16L111.6 -16M0.4 -19.2L111.6 -19.2M0.4 -22.4L111.6 -22.4" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="115.4,-10.3 120.4,-13.5 120.4,-25.3 115.4,-22.1" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="115.8,-11.4 120,-14.1 120,-24.1 115.8,-21.4" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M117.9 -12.8L117.9 -22.8M115.8 -16.4L120 -19.1" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="123.4,-15.4 128.3,-18.6 128.3,-30.4 123.4,-27.2" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="123.8,-16.6 128,-19.3 128,-29.3 123.8,-26.6" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M125.9 -17.9L125.9 -27.9M123.8 -21.6L128 -24.3" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="9.1,-8.1 25.9,-8.1 25.9,-19.9 9.1,-19.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="10,-9 25,-9 25,-19 10,-19" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M17.5 -9L17.5 -19M10 -14L25 -14" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="33.1,-8.1 49.9,-8.1 49.9,-19.9 33.1,-19.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="34,-9 49,-9 49,-19 34,-19" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M41.5 -9L41.5 -19M34 -14L49 -14" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="59,-0 70,-0 70,-20 59,-20" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="60,-0 69,-0 69,-19 60,-19" fill="#5c3a7e" stroke="#3c2553" stroke-width="0.4" stroke-linejoin="round"/><polygon points="61.4,-11 67.6,-11 67.6,-17.4 61.4,-17.4" fill="#c9d9e6" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="56.2,0.8 70.2,0.8 71.5,-0 57.5,-0" fill="#cfcabd" stroke="#a8a290" stroke-width="0.3" stroke-linejoin="round"/><polygon points="79.1,-8.1 102.9,-8.1 102.9,-19.9 79.1,-19.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="80,-9 102,-9 102,-19 80,-19" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M91 -9L91 -19M80 -14L102 -14" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="-4.3,-22.4 113.7,-22.4 124.7,-45.2 6.7,-45.2" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M-2.7 -25.6L115.3 -25.6M-1.1 -28.9L116.9 -28.9M0.4 -32.2L118.4 -32.2M2 -35.4L120 -35.4M3.5 -38.7L121.5 -38.7M5.1 -41.9L123.1 -41.9" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="-4.3,-22.4 113.7,-22.4 113.7,-21.1 -4.3,-21.1" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.35" stroke-linejoin="round"/><polyline points="113.7,-21.8 124.7,-44.6 135.6,-35.8" fill="none" stroke="#8d8777" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="113.7,-21.8 124.7,-44.6 135.6,-35.8" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="36.3,-38.2 39.2,-44.3 39.2,-50.9 36.3,-49" fill="#86432f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="28.3,-38.2 36.3,-38.2 36.3,-49 28.3,-49" fill="#a9583f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="26.9,-48.8 36.9,-48.8 40.7,-51.2 30.7,-51.2" fill="#c9c2b4" stroke="#7d7768" stroke-width="0.45" stroke-linejoin="round"/><polygon points="26.9,-47.2 36.9,-47.2 36.9,-48.8 26.9,-48.8" fill="#d9d3c6" stroke="#7d7768" stroke-width="0.4" stroke-linejoin="round"/><ellipse cx="4.3" cy="-2.1" rx="5.6" ry="4.2" fill="#6b8f6e"/><ellipse cx="2.7" cy="-3.5" rx="2.6" ry="1.9" fill="#86a888"/><ellipse cx="28.3" cy="-1.5" rx="4.5" ry="3.4" fill="#4d7a59"/><ellipse cx="27" cy="-2.6" rx="2.1" ry="1.5" fill="#6b8f6e"/><ellipse cx="90.3" cy="-1.8" rx="5" ry="3.8" fill="#6b8f6e"/><ellipse cx="88.9" cy="-3.1" rx="2.3" ry="1.7" fill="#86a888"/><ellipse cx="104.3" cy="-1.3" rx="4.2" ry="3.2" fill="#4d7a59"/><ellipse cx="103.1" cy="-2.4" rx="2" ry="1.4" fill="#6b8f6e"/></svg>
+            <span class="opt-label">Simple</span>
+            <span class="opt-sub">Ranch · single ridge · rectangular</span>
+          </button>
+
+          <!-- Moderate Colonial -->
+          <button class="option-btn pic-tile" data-step="6" data-val="moderate">
+            <svg width="210" height="130" viewBox="-15.9 -83.4 148.3 91.5" fill="none" aria-hidden="true"><polygon points="-9.9,1.9 102.1,1.9 126.3,-13.7 14.3,-13.7" fill="#e3ecdf" stroke="#e3ecdf" stroke-width="7" stroke-linejoin="round"/><polygon points="18.4,-43.6 122.4,-43.6 111.1,-64.5 7.1,-64.5" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="98,-0 118.2,-13 118.2,-46 108.1,-64.5 98,-33" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M98.3 -3.4L117.9 -16M98.3 -6.6L117.9 -19.2M98.3 -9.8L117.9 -22.4M98.3 -13L117.9 -25.6M98.3 -16.2L117.9 -28.8M98.3 -19.4L117.9 -32M98.3 -22.6L117.9 -35.2M98.3 -25.8L117.9 -38.4M98.3 -29L117.9 -41.6M98.3 -32.2L117.9 -44.8M99.1 -35.9L117 -47.4M100.4 -40L115.7 -49.8M101.7 -44L114.4 -52.2M103 -48L113.2 -54.5M104.3 -52.1L111.9 -56.9M105.6 -56.1L110.6 -59.3M106.9 -60.1L109.3 -61.7" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="0,-0 98,-0 98,-33 0,-33" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M0.4 -3.2L97.6 -3.2M0.4 -6.4L97.6 -6.4M0.4 -9.6L97.6 -9.6M0.4 -12.8L97.6 -12.8M0.4 -16L97.6 -16M0.4 -19.2L97.6 -19.2M0.4 -22.4L97.6 -22.4M0.4 -25.6L97.6 -25.6M0.4 -28.8L97.6 -28.8M0.4 -32L97.6 -32" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="101,-10 105.9,-13.2 105.9,-27 101,-23.8" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="101.4,-11.2 105.6,-13.9 105.6,-25.9 101.4,-23.2" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M103.5 -12.5L103.5 -24.5M101.4 -17.2L105.6 -19.9" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="110.2,-16 115.2,-19.1 115.2,-32.9 110.2,-29.8" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="110.6,-17.1 114.8,-19.8 114.8,-31.8 110.6,-29.1" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M112.7 -18.5L112.7 -30.5M110.6 -23.1L114.8 -25.8" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="105.6,-41 110.6,-44.2 110.6,-57 105.6,-53.8" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="106,-42.1 110.2,-44.8 110.2,-55.8 106,-53.1" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M108.1 -43.5L108.1 -54.5M106 -47.6L110.2 -50.3" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="8.1,-8.1 22.9,-8.1 22.9,-23.9 8.1,-23.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="9,-9 22,-9 22,-23 9,-23" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M15.5 -9L15.5 -23M9 -16L22 -16" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="26.1,-8.1 40.9,-8.1 40.9,-23.9 26.1,-23.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="27,-9 40,-9 40,-23 27,-23" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M33.5 -9L33.5 -23M27 -16L40 -16" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="43.5,-0 54.5,-0 54.5,-22 43.5,-22" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="44.5,-0 53.5,-0 53.5,-21 44.5,-21" fill="#5c3a7e" stroke="#3c2553" stroke-width="0.4" stroke-linejoin="round"/><polygon points="45.9,-12.2 52.1,-12.2 52.1,-19.4 45.9,-19.4" fill="#c9d9e6" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="40.7,0.8 54.7,0.8 56,-0 42,-0" fill="#cfcabd" stroke="#a8a290" stroke-width="0.3" stroke-linejoin="round"/><polygon points="59.1,-8.1 73.9,-8.1 73.9,-23.9 59.1,-23.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="60,-9 73,-9 73,-23 60,-23" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M66.5 -9L66.5 -23M60 -16L73 -16" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="77.1,-8.1 91.9,-8.1 91.9,-23.9 77.1,-23.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="78,-9 91,-9 91,-23 78,-23" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M84.5 -9L84.5 -23M78 -16L91 -16" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="-4.3,-29.1 99.7,-29.1 111.1,-64.5 7.1,-64.5" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M-3.2 -32.3L100.8 -32.3M-2.2 -35.5L101.8 -35.5M-1.2 -38.7L102.8 -38.7M-0.1 -41.9L103.9 -41.9M0.9 -45.2L104.9 -45.2M1.9 -48.4L105.9 -48.4M3 -51.6L107 -51.6M4 -54.8L108 -54.8M5 -58L109 -58M6 -61.3L110 -61.3" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="-4.3,-29.1 99.7,-29.1 99.7,-27.8 -4.3,-27.8" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.35" stroke-linejoin="round"/><polyline points="99.7,-28.5 111.1,-63.9 122.4,-43" fill="none" stroke="#8d8777" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="99.7,-28.5 111.1,-63.9 122.4,-43" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="61,-57.9 63.9,-67.1 63.9,-72 61,-70.1" fill="#86432f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="52,-57.9 61,-57.9 61,-70.1 52,-70.1" fill="#a9583f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="50.6,-69.9 61.6,-69.9 65.3,-72.3 54.3,-72.3" fill="#c9c2b4" stroke="#7d7768" stroke-width="0.45" stroke-linejoin="round"/><polygon points="50.6,-68.3 61.6,-68.3 61.6,-69.9 50.6,-69.9" fill="#d9d3c6" stroke="#7d7768" stroke-width="0.4" stroke-linejoin="round"/><polygon points="13.4,-50.2 23.6,-56.7 31.2,-61.6 18.3,-53.4" fill="#3f444a" stroke="#2f3338" stroke-width="0.5" stroke-linejoin="round"/><polygon points="33.1,-39.6 33.1,-50.6 37.5,-53.4" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.5" stroke-linejoin="round"/><polygon points="15.1,-39.6 33.1,-39.6 33.1,-50.6 24.1,-57.1 15.1,-50.6" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.5" stroke-linejoin="round"/><polygon points="16.4,-40.5 31.8,-40.5 31.8,-50.9 16.4,-50.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="17.3,-41.4 30.9,-41.4 30.9,-50 17.3,-50" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M24.1 -41.4L24.1 -50M17.3 -45.7L30.9 -45.7" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="33.8,-50.2 38.7,-53.4 31.2,-61.6 23.6,-56.7" fill="#474c53" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M30.4 -52.4L36.2 -56.1M27 -54.6L33.7 -58.9" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polyline points="13.4,-49.8 23.6,-56.3 33.8,-49.8" fill="none" stroke="#8d8777" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><polyline points="13.4,-49.8 23.6,-56.3 33.8,-49.8" fill="none" stroke="#ffffff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/><polygon points="67.4,-50.2 77.6,-56.7 85.2,-61.6 72.3,-53.4" fill="#3f444a" stroke="#2f3338" stroke-width="0.5" stroke-linejoin="round"/><polygon points="87.1,-39.6 87.1,-50.6 91.5,-53.4" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.5" stroke-linejoin="round"/><polygon points="69.1,-39.6 87.1,-39.6 87.1,-50.6 78.1,-57.1 69.1,-50.6" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.5" stroke-linejoin="round"/><polygon points="70.4,-40.5 85.8,-40.5 85.8,-50.9 70.4,-50.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="71.3,-41.4 84.9,-41.4 84.9,-50 71.3,-50" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M78.1 -41.4L78.1 -50M71.3 -45.7L84.9 -45.7" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="87.8,-50.2 92.7,-53.4 85.2,-61.6 77.6,-56.7" fill="#474c53" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M84.4 -52.4L90.2 -56.1M81 -54.6L87.7 -58.9" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polyline points="67.4,-49.8 77.6,-56.3 87.8,-49.8" fill="none" stroke="#8d8777" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><polyline points="67.4,-49.8 77.6,-56.3 87.8,-49.8" fill="none" stroke="#ffffff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="4.3" cy="-2.1" rx="5.6" ry="4.2" fill="#6b8f6e"/><ellipse cx="2.7" cy="-3.5" rx="2.6" ry="1.9" fill="#86a888"/><ellipse cx="28.3" cy="-1.6" rx="4.8" ry="3.6" fill="#4d7a59"/><ellipse cx="27" cy="-2.8" rx="2.2" ry="1.6" fill="#6b8f6e"/><ellipse cx="66.3" cy="-1.6" rx="4.8" ry="3.6" fill="#4d7a59"/><ellipse cx="65" cy="-2.8" rx="2.2" ry="1.6" fill="#6b8f6e"/><ellipse cx="90.3" cy="-2.1" rx="5.6" ry="4.2" fill="#6b8f6e"/><ellipse cx="88.7" cy="-3.5" rx="2.6" ry="1.9" fill="#86a888"/></svg>
+            <span class="opt-label">Moderate</span>
+            <span class="opt-sub">Colonial · Cape · a dormer or two</span>
+          </button>
+
+          <!-- Complex multi-gable -->
+          <button class="option-btn pic-tile" data-step="6" data-val="complex">
+            <svg width="210" height="130" viewBox="-15.9 -117.7 203.8 125.8" fill="none" aria-hidden="true"><polygon points="-9.9,1.9 150.1,1.9 181.9,-18.6 21.9,-18.6" fill="#e3ecdf" stroke="#e3ecdf" stroke-width="7" stroke-linejoin="round"/><polygon points="26,-49.9 140,-49.9 129.5,-65.9 15.5,-65.9" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="117.2,-5.9 135.7,-17.8 135.7,-51.8 126.5,-65.9 117.2,-39.9" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M117.5 -9.3L135.5 -20.9M117.5 -12.5L135.5 -24.1M117.5 -15.7L135.5 -27.3M117.5 -18.9L135.5 -30.5M117.5 -22.1L135.5 -33.7M117.5 -25.3L135.5 -36.9M117.5 -28.5L135.5 -40.1M117.5 -31.7L135.5 -43.3M117.5 -34.9L135.5 -46.5M117.5 -38.1L135.5 -49.7M118 -41.7L134.9 -52.5M119.5 -45.8L133.4 -54.8M121 -50L132 -57M122.5 -54.1L130.5 -59.3M124 -58.3L129 -61.5M125.4 -62.4L127.5 -63.7" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="9.2,-5.9 117.2,-5.9 117.2,-39.9 9.2,-39.9" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M9.6 -9.1L116.8 -9.1M9.6 -12.3L116.8 -12.3M9.6 -15.5L116.8 -15.5M9.6 -18.7L116.8 -18.7M9.6 -21.9L116.8 -21.9M9.6 -25.1L116.8 -25.1M9.6 -28.3L116.8 -28.3M9.6 -31.5L116.8 -31.5M9.6 -34.7L116.8 -34.7M9.6 -37.9L116.8 -37.9" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="14.3,-14 27.1,-14 27.1,-28.8 14.3,-28.8" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="15.2,-14.9 26.2,-14.9 26.2,-27.9 15.2,-27.9" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M20.7 -14.9L20.7 -27.9M15.2 -21.4L26.2 -21.4" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="5,-36.4 119,-36.4 129.5,-65.9 15.5,-65.9" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M6.1 -39.7L120.1 -39.7M7.3 -43L121.3 -43M8.5 -46.2L122.5 -46.2M9.6 -49.5L123.6 -49.5M10.8 -52.8L124.8 -52.8M12 -56.1L126 -56.1M13.1 -59.3L127.1 -59.3M14.3 -62.6L128.3 -62.6" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="5,-36.4 119,-36.4 119,-35.1 5,-35.1" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.35" stroke-linejoin="round"/><polyline points="119,-35.8 129.5,-65.3 140,-49.3" fill="none" stroke="#8d8777" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="119,-35.8 129.5,-65.3 140,-49.3" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="64.8,-61.2 67.7,-69.4 67.7,-72.7 64.8,-70.8" fill="#86432f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="56.8,-61.2 64.8,-61.2 64.8,-70.8 56.8,-70.8" fill="#a9583f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="55.4,-70.5 65.4,-70.5 69.2,-73 59.2,-73" fill="#c9c2b4" stroke="#7d7768" stroke-width="0.45" stroke-linejoin="round"/><polygon points="55.4,-68.9 65.4,-68.9 65.4,-70.5 55.4,-70.5" fill="#d9d3c6" stroke="#7d7768" stroke-width="0.4" stroke-linejoin="round"/><polygon points="132.3,-38.4 176.3,-38.4 147.9,-47.1 143.9,-47.1" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="157.8,-7.6 172,-16.7 172,-39.7 157.8,-30.6" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M158 -10.9L171.8 -19.8M158 -14.1L171.8 -23M158 -17.3L171.8 -26.2M158 -20.5L171.8 -29.4M158 -23.7L171.8 -32.6M158 -26.9L171.8 -35.8" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="119.8,-7.6 157.8,-7.6 157.8,-30.6 119.8,-30.6" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M120.2 -10.8L157.4 -10.8M120.2 -14L157.4 -14M120.2 -17.2L157.4 -17.2M120.2 -20.4L157.4 -20.4M120.2 -23.6L157.4 -23.6M120.2 -26.8L157.4 -26.8" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="123.8,-7.6 153.8,-7.6 153.8,-25.6 123.8,-25.6" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="124.8,-7.6 152.8,-7.6 152.8,-24.6 124.8,-24.6" fill="#ebe7dd" stroke="#a8a290" stroke-width="0.4" stroke-linejoin="round"/><path d="M124.8 -11.8L152.8 -11.8M124.8 -16.1L152.8 -16.1M124.8 -20.3L152.8 -20.3" stroke="#bdb7a6" stroke-width="0.45" fill="none"/><polygon points="160.7,-17.6 165.7,-20.8 165.7,-32.6 160.7,-29.4" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="161.1,-18.7 165.3,-21.4 165.3,-31.4 161.1,-28.7" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M163.2 -20.1L163.2 -30.1M161.1 -23.7L165.3 -26.4" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="115.5,-27.6 159.5,-27.6 147.9,-47.1 143.9,-47.1" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M119 -30.1L158.1 -30.1M122.6 -32.5L156.6 -32.5M126.2 -35L155.2 -35M129.7 -37.4L153.7 -37.4M133.2 -39.8L152.2 -39.8M136.8 -42.3L150.8 -42.3M140.3 -44.7L149.3 -44.7" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="159.5,-27.6 176.3,-38.4 147.9,-47.1 147.9,-47.1" fill="#474c53" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M158.1 -30.1L172.8 -39.5M156.6 -32.5L169.2 -40.6M155.2 -35L165.7 -41.7M153.7 -37.4L162.1 -42.8M152.2 -39.8L158.6 -43.9M150.8 -42.3L155 -45M149.3 -44.7L151.4 -46.1" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="115.5,-27.6 159.5,-27.6 159.5,-26.3 115.5,-26.3" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.35" stroke-linejoin="round"/><polygon points="159.5,-27.6 176.3,-38.4 176.3,-37.1 159.5,-26.3" fill="#e6e1d4" stroke="#a8a08c" stroke-width="0.35" stroke-linejoin="round"/><polygon points="20.3,-34.8 35.8,-49.1 45.8,-55.5 23.7,-36.9" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="49.9,-3.8 53.2,-5.9 53.2,-39.9 49.9,-37.8" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M50.1 -7.1L53 -9M50.1 -10.3L53 -12.2M50.1 -13.5L53 -15.4M50.1 -16.7L53 -18.6M50.1 -19.9L53 -21.8M50.1 -23.1L53 -25M50.1 -26.3L53 -28.2M50.1 -29.5L53 -31.4M50.1 -32.7L53 -34.6M50.1 -35.9L53 -37.8" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="23.9,-3.8 49.9,-3.8 49.9,-37.8 36.9,-49.8 23.9,-37.8" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M24.3 -7L49.5 -7M24.3 -10.2L49.5 -10.2M24.3 -13.4L49.5 -13.4M24.3 -16.6L49.5 -16.6M24.3 -19.8L49.5 -19.8M24.3 -23L49.5 -23M24.3 -26.2L49.5 -26.2M24.3 -29.4L49.5 -29.4M24.3 -32.6L49.5 -32.6M24.3 -35.8L49.5 -35.8M25.6 -39L48.2 -39M29 -42.2L44.7 -42.2M32.5 -45.4L41.2 -45.4M36 -48.6L37.8 -48.6" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="29.5,-11.9 44.3,-11.9 44.3,-27.7 29.5,-27.7" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="30.4,-12.8 43.4,-12.8 43.4,-26.8 30.4,-26.8" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M36.9 -12.8L36.9 -26.8M30.4 -19.8L43.4 -19.8" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="32.5,-32.9 41.3,-32.9 41.3,-41.7 32.5,-41.7" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="33.4,-33.8 40.4,-33.8 40.4,-40.8 33.4,-40.8" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><polygon points="51.3,-34.8 54.7,-36.9 45.8,-55.5 35.8,-49.1" fill="#474c53" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M48.7 -37.2L53.2 -40M46.2 -39.6L51.7 -43.1M43.6 -42L50.2 -46.2M41 -44.3L48.7 -49.3M38.4 -46.7L47.3 -52.4" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polyline points="20.3,-34.2 35.8,-48.5 51.3,-34.2" fill="none" stroke="#8d8777" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><polyline points="20.3,-34.2 35.8,-48.5 51.3,-34.2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><polygon points="58.2,-5.9 69.2,-5.9 69.2,-26.9 58.2,-26.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="59.2,-5.9 68.2,-5.9 68.2,-25.9 59.2,-25.9" fill="#5c3a7e" stroke="#3c2553" stroke-width="0.4" stroke-linejoin="round"/><polygon points="60.6,-17.5 66.8,-17.5 66.8,-24.3 60.6,-24.3" fill="#c9d9e6" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="55.5,-5.1 69.5,-5.1 70.7,-5.9 56.7,-5.9" fill="#cfcabd" stroke="#a8a290" stroke-width="0.3" stroke-linejoin="round"/><polygon points="60.5,-30.9 83,-52.3 102,-64.6 69.6,-36.9" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="104,-0 113.2,-5.9 113.2,-39.9 104,-34" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M104.3 -3.4L113 -9M104.3 -6.6L113 -12.2M104.3 -9.8L113 -15.4M104.3 -13L113 -18.6M104.3 -16.2L113 -21.8M104.3 -19.4L113 -25M104.3 -22.6L113 -28.2M104.3 -25.8L113 -31.4M104.3 -29L113 -34.6M104.3 -32.2L113 -37.8" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="106.1,-9.5 111.1,-12.7 111.1,-27.5 106.1,-24.3" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="106.5,-10.6 110.7,-13.3 110.7,-26.3 106.5,-23.6" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M108.6 -12L108.6 -25M106.5 -17.1L110.7 -19.8" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="64,-0 104,-0 104,-34 84,-53 64,-34" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M64.4 -3.2L103.6 -3.2M64.4 -6.4L103.6 -6.4M64.4 -9.6L103.6 -9.6M64.4 -12.8L103.6 -12.8M64.4 -16L103.6 -16M64.4 -19.2L103.6 -19.2M64.4 -22.4L103.6 -22.4M64.4 -25.6L103.6 -25.6M64.4 -28.8L103.6 -28.8M64.4 -32L103.6 -32M65.7 -35.2L102.3 -35.2M69 -38.4L99 -38.4M72.4 -41.6L95.6 -41.6M75.8 -44.8L92.2 -44.8M79.1 -48L88.9 -48M82.5 -51.2L85.5 -51.2" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="71.1,-8.1 96.9,-8.1 96.9,-23.9 71.1,-23.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="72,-9 96,-9 96,-23 72,-23" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M84 -9L84 -23M72 -16L96 -16" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="78.1,-32.1 89.9,-32.1 89.9,-42.9 78.1,-42.9" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="79,-33 89,-33 89,-42 79,-42" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M84 -33L84 -42M79 -37.5L89 -37.5" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="105.5,-30.9 114.6,-36.9 102,-64.6 83,-52.3" fill="#474c53" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M103 -33.3L113.2 -39.9M100.5 -35.7L111.8 -43M98 -38.1L110.4 -46.1M95.5 -40.5L109 -49.2M93 -42.8L107.6 -52.3M90.5 -45.2L106.2 -55.3M88 -47.6L104.8 -58.4M85.5 -50L103.4 -61.5" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polyline points="60.5,-30.3 83,-51.7 105.5,-30.3" fill="none" stroke="#8d8777" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><polyline points="60.5,-30.3 83,-51.7 105.5,-30.3" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="10.7" cy="-7.5" rx="5.6" ry="4.2" fill="#6b8f6e"/><ellipse cx="9.1" cy="-8.9" rx="2.6" ry="1.9" fill="#86a888"/><ellipse cx="62.7" cy="-6.9" rx="4.5" ry="3.4" fill="#4d7a59"/><ellipse cx="61.4" cy="-8" rx="2.1" ry="1.5" fill="#6b8f6e"/><ellipse cx="68.3" cy="-1.8" rx="5" ry="3.8" fill="#6b8f6e"/><ellipse cx="66.9" cy="-3.1" rx="2.3" ry="1.7" fill="#86a888"/><ellipse cx="96.3" cy="-1.5" rx="4.5" ry="3.4" fill="#4d7a59"/><ellipse cx="95" cy="-2.6" rx="2.1" ry="1.5" fill="#6b8f6e"/><ellipse cx="149.2" cy="-8.5" rx="4.5" ry="3.4" fill="#6b8f6e"/><ellipse cx="148" cy="-9.6" rx="2.1" ry="1.5" fill="#86a888"/></svg>
+            <span class="opt-label">Complex</span>
+            <span class="opt-sub">Multiple gables · valleys · hips</span>
+          </button>
+
+          <!-- Victorian -->
+          <button class="option-btn pic-tile" data-step="6" data-val="victorian">
+            <svg width="210" height="130" viewBox="-21.9 -105.6 183.8 113.5" fill="none" aria-hidden="true"><polygon points="-15.9,1.9 124.1,1.9 155.9,-18.6 15.9,-18.6" fill="#e3ecdf" stroke="#e3ecdf" stroke-width="7" stroke-linejoin="round"/><polygon points="26,-57.8 124,-57.8 113.9,-90.2 15.9,-90.2" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="102.1,-6.5 119.7,-17.8 119.7,-61.8 110.9,-90.2 102.1,-50.5" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M102.3 -9.8L119.5 -20.9M102.3 -13L119.5 -24.1M102.3 -16.2L119.5 -27.3M102.3 -19.4L119.5 -30.5M102.3 -22.6L119.5 -33.7M102.3 -25.8L119.5 -36.9M102.3 -29L119.5 -40.1M102.3 -32.2L119.5 -43.3M102.3 -35.4L119.5 -46.5M102.3 -38.6L119.5 -49.7M102.3 -41.8L119.5 -52.9M102.3 -45L119.5 -56.1M102.3 -48.2L119.5 -59.3M102.5 -51.6L119.3 -62.3M103.4 -55.3L118.4 -65M104.2 -59L117.6 -67.7M105 -62.8L116.8 -70.3M105.9 -66.5L115.9 -73M106.7 -70.2L115.1 -75.7M107.5 -74L114.3 -78.3M108.4 -77.7L113.4 -81M109.2 -81.4L112.6 -83.7M110 -85.2L111.8 -86.3M110.8 -88.9L111 -89" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="10.1,-6.5 102.1,-6.5 102.1,-50.5 10.1,-50.5" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M10.5 -9.7L101.7 -9.7M10.5 -12.9L101.7 -12.9M10.5 -16.1L101.7 -16.1M10.5 -19.3L101.7 -19.3M10.5 -22.5L101.7 -22.5M10.5 -25.7L101.7 -25.7M10.5 -28.9L101.7 -28.9M10.5 -32.1L101.7 -32.1M10.5 -35.3L101.7 -35.3M10.5 -38.5L101.7 -38.5M10.5 -41.7L101.7 -41.7M10.5 -44.9L101.7 -44.9M10.5 -48.1L101.7 -48.1" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="108,-61.4 112.5,-64.3 112.5,-78.1 108,-75.2" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="108.4,-62.5 112.2,-65 112.2,-77 108.4,-74.5" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M110.3 -63.7L110.3 -75.7M108.4 -68.5L112.2 -71" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="33.2,-33.6 44,-33.6 44,-48.4 33.2,-48.4" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="34.1,-34.5 43.1,-34.5 43.1,-47.5 34.1,-47.5" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M38.6 -34.5L38.6 -47.5M34.1 -41L43.1 -41" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="5.8,-44.8 103.8,-44.8 113.9,-90.2 15.9,-90.2" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M6.5 -48.1L104.5 -48.1M7.3 -51.3L105.3 -51.3M8 -54.5L106 -54.5M8.7 -57.8L106.7 -57.8M9.4 -61L107.4 -61M10.1 -64.2L108.1 -64.2M10.9 -67.5L108.9 -67.5M11.6 -70.7L109.6 -70.7M12.3 -74L110.3 -74M13 -77.2L111 -77.2M13.7 -80.4L111.7 -80.4M14.5 -83.7L112.5 -83.7M15.2 -86.9L113.2 -86.9" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="5.8,-44.8 103.8,-44.8 103.8,-43.5 5.8,-43.5" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.35" stroke-linejoin="round"/><polyline points="103.8,-44.2 113.9,-89.6 124,-57.2" fill="none" stroke="#8d8777" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="103.8,-44.2 113.9,-89.6 124,-57.2" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="56.5,-88.3 59,-99.6 59,-100.5 56.5,-98.9" fill="#86432f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="48.5,-88.3 56.5,-88.3 56.5,-98.9 48.5,-98.9" fill="#a9583f" stroke="#5e2f21" stroke-width="0.45" stroke-linejoin="round"/><polygon points="47.1,-98.6 57.1,-98.6 60.4,-100.8 50.4,-100.8" fill="#c9c2b4" stroke="#7d7768" stroke-width="0.45" stroke-linejoin="round"/><polygon points="47.1,-97 57.1,-97 57.1,-98.6 47.1,-98.6" fill="#d9d3c6" stroke="#7d7768" stroke-width="0.4" stroke-linejoin="round"/><polygon points="32.9,-71.5 42.1,-78.5 47,-81.6 36,-73.5" fill="#3f444a" stroke="#2f3338" stroke-width="0.5" stroke-linejoin="round"/><polygon points="50.6,-61.8 50.6,-71.8 53.2,-73.5" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.5" stroke-linejoin="round"/><polygon points="34.6,-61.8 50.6,-61.8 50.6,-71.8 42.6,-78.8 34.6,-71.8" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.5" stroke-linejoin="round"/><polygon points="35.9,-62.7 49.3,-62.7 49.3,-72.1 35.9,-72.1" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="36.8,-63.6 48.4,-63.6 48.4,-71.2 36.8,-71.2" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M42.6 -63.6L42.6 -71.2M36.8 -67.4L48.4 -67.4" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="51.3,-71.5 54.4,-73.5 47,-81.6 42.1,-78.5" fill="#474c53" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M48.2 -73.8L51.9 -76.2M45.2 -76.2L49.5 -78.9" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polyline points="32.9,-71.1 42.1,-78.1 51.3,-71.1" fill="none" stroke="#8d8777" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><polyline points="32.9,-71.1 42.1,-78.1 51.3,-71.1" fill="none" stroke="#ffffff" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/><polygon points="115.5,-41.6 149.5,-41.6 142.3,-56.4 108.3,-56.4" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="133.4,-8.6 145.2,-16.2 145.2,-44.2 139.3,-56.4 133.4,-36.6" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M133.7 -12L144.9 -19.2M133.7 -15.2L144.9 -22.4M133.7 -18.4L144.9 -25.6M133.7 -21.6L144.9 -28.8M133.7 -24.8L144.9 -32M133.7 -28L144.9 -35.2M133.7 -31.2L144.9 -38.4M133.7 -34.4L144.9 -41.6M134 -37.8L144.7 -44.6M135.2 -41.7L143.5 -47.1M136.3 -45.7L142.3 -49.5M137.5 -49.7L141.1 -52M138.7 -53.6L139.9 -54.4" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="105.4,-8.6 133.4,-8.6 133.4,-36.6 105.4,-36.6" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M105.8 -11.8L133 -11.8M105.8 -15L133 -15M105.8 -18.2L133 -18.2M105.8 -21.4L133 -21.4M105.8 -24.6L133 -24.6M105.8 -27.8L133 -27.8M105.8 -31L133 -31M105.8 -34.2L133 -34.2" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="113.5,-16.7 126.3,-16.7 126.3,-31.5 113.5,-31.5" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="114.4,-17.6 125.4,-17.6 125.4,-30.6 114.4,-30.6" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M119.9 -17.6L119.9 -30.6M114.4 -24.1L125.4 -24.1" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="136.8,-18.9 141.8,-22.1 141.8,-36.9 136.8,-33.7" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="137.2,-20.1 141.4,-22.8 141.4,-35.8 137.2,-33.1" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M139.3 -21.4L139.3 -34.4M137.2 -26.6L141.4 -29.3" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="101.2,-32.4 135.2,-32.4 142.3,-56.4 108.3,-56.4" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M102.2 -35.8L136.2 -35.8M103.2 -39.3L137.2 -39.3M104.2 -42.7L138.2 -42.7M105.3 -46.1L139.3 -46.1M106.3 -49.6L140.3 -49.6M107.3 -53L141.3 -53" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="101.2,-32.4 135.2,-32.4 135.2,-31.1 101.2,-31.1" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.35" stroke-linejoin="round"/><polyline points="135.2,-31.8 142.3,-55.8 149.5,-41" fill="none" stroke="#8d8777" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><polyline points="135.2,-31.8 142.3,-55.8 149.5,-41" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/><polygon points="46.1,-40.7 68.6,-74.4 85.9,-85.5 54.6,-46.1" fill="#3f444a" stroke="#2f3338" stroke-width="0.6" stroke-linejoin="round"/><polygon points="89.7,-1.1 98.1,-6.5 98.1,-50.5 89.7,-45.1" fill="#d8d1c1" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M89.9 -4.4L97.8 -9.5M89.9 -7.6L97.8 -12.7M89.9 -10.8L97.8 -15.9M89.9 -14L97.8 -19.1M89.9 -17.2L97.8 -22.3M89.9 -20.4L97.8 -25.5M89.9 -23.6L97.8 -28.7M89.9 -26.8L97.8 -31.9M89.9 -30L97.8 -35.1M89.9 -33.2L97.8 -38.3M89.9 -36.4L97.8 -41.5M89.9 -39.6L97.8 -44.7M89.9 -42.8L97.8 -47.9" stroke="#c6bea9" stroke-width="0.4" fill="none"/><polygon points="91.4,-29.3 95.9,-32.2 95.9,-46 91.4,-43.1" fill="#f1ede3" stroke="#a8a08c" stroke-width="0.4" stroke-linejoin="round"/><polygon points="91.8,-30.4 95.6,-32.9 95.6,-44.9 91.8,-42.4" fill="#8fb2c8" stroke="#7396ad" stroke-width="0.35" stroke-linejoin="round"/><path d="M93.7 -31.6L93.7 -43.6M91.8 -36.4L95.6 -38.9" stroke="#f1ede3" stroke-width="0.6" fill="none"/><polygon points="49.7,-1.1 89.7,-1.1 89.7,-45.1 69.7,-75.1 49.7,-45.1" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.6" stroke-linejoin="round"/><path d="M50.1 -4.3L89.3 -4.3M50.1 -7.5L89.3 -7.5M50.1 -10.7L89.3 -10.7M50.1 -13.9L89.3 -13.9M50.1 -17.1L89.3 -17.1M50.1 -20.3L89.3 -20.3M50.1 -23.5L89.3 -23.5M50.1 -26.7L89.3 -26.7M50.1 -29.9L89.3 -29.9M50.1 -33.1L89.3 -33.1M50.1 -36.3L89.3 -36.3M50.1 -39.5L89.3 -39.5M50.1 -42.7L89.3 -42.7M50.6 -45.9L88.7 -45.9M52.7 -49.1L86.6 -49.1M54.9 -52.3L84.5 -52.3M57 -55.5L82.3 -55.5M59.1 -58.7L80.2 -58.7M61.3 -61.9L78.1 -61.9M63.4 -65.1L75.9 -65.1M65.5 -68.3L73.8 -68.3M67.7 -71.5L71.7 -71.5" stroke="#e3dccb" stroke-width="0.4" fill="none"/><polygon points="55.8,-9.2 68.6,-9.2 68.6,-25 55.8,-25" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="56.7,-10.1 67.7,-10.1 67.7,-24.1 56.7,-24.1" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M62.2 -10.1L62.2 -24.1M56.7 -17.1L67.7 -17.1" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="70.8,-9.2 83.6,-9.2 83.6,-25 70.8,-25" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="71.7,-10.1 82.7,-10.1 82.7,-24.1 71.7,-24.1" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M77.2 -10.1L77.2 -24.1M71.7 -17.1L82.7 -17.1" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="55.8,-28.2 68.6,-28.2 68.6,-42 55.8,-42" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="56.7,-29.1 67.7,-29.1 67.7,-41.1 56.7,-41.1" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M62.2 -29.1L62.2 -41.1M56.7 -35.1L67.7 -35.1" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="70.8,-28.2 83.6,-28.2 83.6,-42 70.8,-42" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="71.7,-29.1 82.7,-29.1 82.7,-41.1 71.7,-41.1" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><path d="M77.2 -29.1L77.2 -41.1M71.7 -35.1L82.7 -35.1" stroke="#ffffff" stroke-width="0.6" fill="none"/><polygon points="64.3,-49.2 75.1,-49.2 75.1,-61 64.3,-61" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="65.2,-50.1 74.2,-50.1 74.2,-60.1 65.2,-60.1" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><polygon points="91.1,-40.7 99.6,-46.1 85.9,-85.5 68.6,-74.4" fill="#474c53" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M89.3 -43.5L98.5 -49.4M87.4 -46.3L97.3 -52.7M85.5 -49.1L96.2 -55.9M83.6 -51.9L95 -59.2M81.8 -54.7L93.9 -62.5M79.9 -57.5L92.7 -65.8M78 -60.3L91.6 -69.1M76.1 -63.2L90.4 -72.4M74.3 -66L89.3 -75.6M72.4 -68.8L88.2 -78.9M70.5 -71.6L87 -82.2" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polyline points="46.1,-40.1 68.6,-73.8 91.1,-40.1" fill="none" stroke="#8d8777" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><polyline points="46.1,-40.1 68.6,-73.8 91.1,-40.1" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M27.8 -2.4L27.8 -24.4M38.8 -2.4L38.8 -24.4M49.8 -2.4L49.8 -24.4" stroke="#8d8777" stroke-width="1.7" fill="none"/><path d="M27.8 -2.4L27.8 -24.4M38.8 -2.4L38.8 -24.4M49.8 -2.4L49.8 -24.4" stroke="#ffffff" stroke-width="1.1" fill="none"/><polygon points="39.1,-6.5 50.1,-6.5 50.1,-26.5 39.1,-26.5" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="40.1,-6.5 49.1,-6.5 49.1,-25.5 40.1,-25.5" fill="#5c3a7e" stroke="#3c2553" stroke-width="0.4" stroke-linejoin="round"/><polygon points="41.5,-17.5 47.7,-17.5 47.7,-23.9 41.5,-23.9" fill="#c9d9e6" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="36.3,-5.7 50.3,-5.7 51.6,-6.5 37.6,-6.5" fill="#cfcabd" stroke="#a8a290" stroke-width="0.3" stroke-linejoin="round"/><polygon points="16.9,-22.9 51.9,-22.9 59.1,-35.5 24.1,-35.5" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><path d="M18.7 -26L53.7 -26M20.5 -29.2L55.5 -29.2M22.3 -32.3L57.3 -32.3" stroke="#3a3e44" stroke-width="0.45" fill="none"/><polygon points="16.9,-22.9 51.9,-22.9 51.9,-21.6 16.9,-21.6" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.35" stroke-linejoin="round"/><polygon points="0.8,-3 1.2,-2.5 2.2,-2 3.8,-1.6 5.8,-1.4 8.1,-1.4 10.7,-1.4 13.3,-1.6 16,-2 18.4,-2.5 20.6,-3 22.4,-3.7 23.7,-4.3 24.5,-5 24.6,-5.6 24.6,-61.6 24.5,-61 23.7,-60.3 22.4,-59.7 20.6,-59 18.4,-58.5 16,-58 13.3,-57.6 10.7,-57.4 8.1,-57.4 5.8,-57.4 3.8,-57.6 2.2,-58 1.2,-58.5 0.8,-59" fill="#f4f0e6" stroke="#6f6a5c" stroke-width="0.55" stroke-linejoin="round"/><polygon points="18.4,-2.5 20.6,-3 22.4,-3.7 23.7,-4.3 24.5,-5 24.6,-5.6 24.6,-61.6 24.5,-61 23.7,-60.3 22.4,-59.7 20.6,-59 18.4,-58.5" fill="#d8d1c1" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M0.8 -6.2L1.2 -5.7M1.2 -5.7L2.2 -5.2M2.2 -5.2L3.8 -4.8M3.8 -4.8L5.8 -4.6M5.8 -4.6L8.1 -4.6M8.1 -4.6L10.7 -4.6M10.7 -4.6L13.3 -4.8M13.3 -4.8L16 -5.2M16 -5.2L18.4 -5.7M18.4 -5.7L20.6 -6.2M20.6 -6.2L22.4 -6.9M22.4 -6.9L23.7 -7.5M23.7 -7.5L24.5 -8.2M24.5 -8.2L24.6 -8.8M0.8 -9.4L1.2 -8.9M1.2 -8.9L2.2 -8.4M2.2 -8.4L3.8 -8M3.8 -8L5.8 -7.8M5.8 -7.8L8.1 -7.8M8.1 -7.8L10.7 -7.8M10.7 -7.8L13.3 -8M13.3 -8L16 -8.4M16 -8.4L18.4 -8.9M18.4 -8.9L20.6 -9.4M20.6 -9.4L22.4 -10.1M22.4 -10.1L23.7 -10.7M23.7 -10.7L24.5 -11.4M24.5 -11.4L24.6 -12M0.8 -12.6L1.2 -12.1M1.2 -12.1L2.2 -11.6M2.2 -11.6L3.8 -11.2M3.8 -11.2L5.8 -11M5.8 -11L8.1 -11M8.1 -11L10.7 -11M10.7 -11L13.3 -11.2M13.3 -11.2L16 -11.6M16 -11.6L18.4 -12.1M18.4 -12.1L20.6 -12.6M20.6 -12.6L22.4 -13.3M22.4 -13.3L23.7 -13.9M23.7 -13.9L24.5 -14.6M24.5 -14.6L24.6 -15.2M0.8 -15.8L1.2 -15.3M1.2 -15.3L2.2 -14.8M2.2 -14.8L3.8 -14.4M3.8 -14.4L5.8 -14.2M5.8 -14.2L8.1 -14.2M8.1 -14.2L10.7 -14.2M10.7 -14.2L13.3 -14.4M13.3 -14.4L16 -14.8M16 -14.8L18.4 -15.3M18.4 -15.3L20.6 -15.8M20.6 -15.8L22.4 -16.5M22.4 -16.5L23.7 -17.1M23.7 -17.1L24.5 -17.8M24.5 -17.8L24.6 -18.4M0.8 -19L1.2 -18.5M1.2 -18.5L2.2 -18M2.2 -18L3.8 -17.6M3.8 -17.6L5.8 -17.4M5.8 -17.4L8.1 -17.4M8.1 -17.4L10.7 -17.4M10.7 -17.4L13.3 -17.6M13.3 -17.6L16 -18M16 -18L18.4 -18.5M18.4 -18.5L20.6 -19M20.6 -19L22.4 -19.7M22.4 -19.7L23.7 -20.3M23.7 -20.3L24.5 -21M24.5 -21L24.6 -21.6M0.8 -22.2L1.2 -21.7M1.2 -21.7L2.2 -21.2M2.2 -21.2L3.8 -20.8M3.8 -20.8L5.8 -20.6M5.8 -20.6L8.1 -20.6M8.1 -20.6L10.7 -20.6M10.7 -20.6L13.3 -20.8M13.3 -20.8L16 -21.2M16 -21.2L18.4 -21.7M18.4 -21.7L20.6 -22.2M20.6 -22.2L22.4 -22.9M22.4 -22.9L23.7 -23.5M23.7 -23.5L24.5 -24.2M24.5 -24.2L24.6 -24.8M0.8 -25.4L1.2 -24.9M1.2 -24.9L2.2 -24.4M2.2 -24.4L3.8 -24M3.8 -24L5.8 -23.8M5.8 -23.8L8.1 -23.8M8.1 -23.8L10.7 -23.8M10.7 -23.8L13.3 -24M13.3 -24L16 -24.4M16 -24.4L18.4 -24.9M18.4 -24.9L20.6 -25.4M20.6 -25.4L22.4 -26.1M22.4 -26.1L23.7 -26.7M23.7 -26.7L24.5 -27.4M24.5 -27.4L24.6 -28M0.8 -28.6L1.2 -28.1M1.2 -28.1L2.2 -27.6M2.2 -27.6L3.8 -27.2M3.8 -27.2L5.8 -27M5.8 -27L8.1 -26.9M8.1 -26.9L10.7 -27M10.7 -27L13.3 -27.2M13.3 -27.2L16 -27.6M16 -27.6L18.4 -28.1M18.4 -28.1L20.6 -28.6M20.6 -28.6L22.4 -29.3M22.4 -29.3L23.7 -29.9M23.7 -29.9L24.5 -30.6M24.5 -30.6L24.6 -31.2M0.8 -31.8L1.2 -31.3M1.2 -31.3L2.2 -30.8M2.2 -30.8L3.8 -30.4M3.8 -30.4L5.8 -30.2M5.8 -30.2L8.1 -30.1M8.1 -30.1L10.7 -30.2M10.7 -30.2L13.3 -30.4M13.3 -30.4L16 -30.8M16 -30.8L18.4 -31.3M18.4 -31.3L20.6 -31.8M20.6 -31.8L22.4 -32.5M22.4 -32.5L23.7 -33.1M23.7 -33.1L24.5 -33.8M24.5 -33.8L24.6 -34.4M0.8 -35L1.2 -34.5M1.2 -34.5L2.2 -34M2.2 -34L3.8 -33.6M3.8 -33.6L5.8 -33.4M5.8 -33.4L8.1 -33.3M8.1 -33.3L10.7 -33.4M10.7 -33.4L13.3 -33.6M13.3 -33.6L16 -34M16 -34L18.4 -34.5M18.4 -34.5L20.6 -35M20.6 -35L22.4 -35.7M22.4 -35.7L23.7 -36.3M23.7 -36.3L24.5 -37M24.5 -37L24.6 -37.6M0.8 -38.2L1.2 -37.7M1.2 -37.7L2.2 -37.2M2.2 -37.2L3.8 -36.8M3.8 -36.8L5.8 -36.6M5.8 -36.6L8.1 -36.5M8.1 -36.5L10.7 -36.6M10.7 -36.6L13.3 -36.8M13.3 -36.8L16 -37.2M16 -37.2L18.4 -37.7M18.4 -37.7L20.6 -38.2M20.6 -38.2L22.4 -38.9M22.4 -38.9L23.7 -39.5M23.7 -39.5L24.5 -40.2M24.5 -40.2L24.6 -40.8M0.8 -41.4L1.2 -40.9M1.2 -40.9L2.2 -40.4M2.2 -40.4L3.8 -40M3.8 -40L5.8 -39.8M5.8 -39.8L8.1 -39.8M8.1 -39.8L10.7 -39.8M10.7 -39.8L13.3 -40M13.3 -40L16 -40.4M16 -40.4L18.4 -40.9M18.4 -40.9L20.6 -41.4M20.6 -41.4L22.4 -42.1M22.4 -42.1L23.7 -42.7M23.7 -42.7L24.5 -43.4M24.5 -43.4L24.6 -44M0.8 -44.6L1.2 -44.1M1.2 -44.1L2.2 -43.6M2.2 -43.6L3.8 -43.2M3.8 -43.2L5.8 -43M5.8 -43L8.1 -43M8.1 -43L10.7 -43M10.7 -43L13.3 -43.2M13.3 -43.2L16 -43.6M16 -43.6L18.4 -44.1M18.4 -44.1L20.6 -44.6M20.6 -44.6L22.4 -45.3M22.4 -45.3L23.7 -45.9M23.7 -45.9L24.5 -46.6M24.5 -46.6L24.6 -47.2M0.8 -47.8L1.2 -47.3M1.2 -47.3L2.2 -46.8M2.2 -46.8L3.8 -46.4M3.8 -46.4L5.8 -46.2M5.8 -46.2L8.1 -46.2M8.1 -46.2L10.7 -46.2M10.7 -46.2L13.3 -46.4M13.3 -46.4L16 -46.8M16 -46.8L18.4 -47.3M18.4 -47.3L20.6 -47.8M20.6 -47.8L22.4 -48.5M22.4 -48.5L23.7 -49.1M23.7 -49.1L24.5 -49.8M24.5 -49.8L24.6 -50.4M0.8 -51L1.2 -50.5M1.2 -50.5L2.2 -50M2.2 -50L3.8 -49.6M3.8 -49.6L5.8 -49.4M5.8 -49.4L8.1 -49.4M8.1 -49.4L10.7 -49.4M10.7 -49.4L13.3 -49.6M13.3 -49.6L16 -50M16 -50L18.4 -50.5M18.4 -50.5L20.6 -51M20.6 -51L22.4 -51.7M22.4 -51.7L23.7 -52.3M23.7 -52.3L24.5 -53M24.5 -53L24.6 -53.6M0.8 -54.2L1.2 -53.7M1.2 -53.7L2.2 -53.2M2.2 -53.2L3.8 -52.8M3.8 -52.8L5.8 -52.6M5.8 -52.6L8.1 -52.6M8.1 -52.6L10.7 -52.6M10.7 -52.6L13.3 -52.8M13.3 -52.8L16 -53.2M16 -53.2L18.4 -53.7M18.4 -53.7L20.6 -54.2M20.6 -54.2L22.4 -54.9M22.4 -54.9L23.7 -55.5M23.7 -55.5L24.5 -56.2M24.5 -56.2L24.6 -56.8M0.8 -57.4L1.2 -56.9M1.2 -56.9L2.2 -56.4M2.2 -56.4L3.8 -56M3.8 -56L5.8 -55.8M5.8 -55.8L8.1 -55.8M8.1 -55.8L10.7 -55.8M10.7 -55.8L13.3 -56M13.3 -56L16 -56.4M16 -56.4L18.4 -56.9M18.4 -56.9L20.6 -57.4M20.6 -57.4L22.4 -58.1M22.4 -58.1L23.7 -58.7M23.7 -58.7L24.5 -59.4M24.5 -59.4L24.6 -60" stroke="#e3dccb" stroke-width="0.35" fill="none"/><polygon points="1.3,-13.2 7.1,-13 7.1,-23.6 1.3,-23.8" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="2.1,-14 6.3,-13.8 6.3,-22.8 2.1,-23" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><polygon points="1.3,-35.6 7.1,-35.4 7.1,-46 1.3,-46.2" fill="#ffffff" stroke="#b9b2a0" stroke-width="0.4" stroke-linejoin="round"/><polygon points="2.1,-36.4 6.3,-36.2 6.3,-45.2 2.1,-45.4" fill="#a8c8dc" stroke="#7fa3ba" stroke-width="0.35" stroke-linejoin="round"/><polygon points="-2,-57.2 -1.5,-56.5 -0.2,-55.9 1.7,-55.5 4.1,-55.2 7,-55.1 10.2,-55.2 13.5,-55.5 16.7,-55.9 19.8,-56.5 22.5,-57.2 24.7,-58 26.3,-58.8 27.3,-59.6 27.5,-60.4 12.7,-90.3" fill="#5a6068" stroke="#2f3338" stroke-width="0.7" stroke-linejoin="round"/><polygon points="16.7,-55.9 19.8,-56.5 22.5,-57.2 24.7,-58 26.3,-58.8 27.3,-59.6 27.5,-60.4 12.7,-90.3" fill="#474c53" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M1.7 -65.5L2.1 -65M2.1 -65L3 -64.5M3 -64.5L4.4 -64.2M4.4 -64.2L6.3 -64M6.3 -64L8.4 -63.9M8.4 -63.9L10.8 -64M10.8 -64L13.3 -64.2M13.3 -64.2L15.7 -64.5M15.7 -64.5L18 -65M18 -65L20.1 -65.5M20.1 -65.5L21.7 -66.1M21.7 -66.1L22.9 -66.7M22.9 -66.7L23.6 -67.3M23.6 -67.3L23.8 -67.9M5.4 -73.8L5.6 -73.4M5.6 -73.4L6.2 -73.1M6.2 -73.1L7.2 -72.9M7.2 -72.9L8.4 -72.8M8.4 -72.8L9.9 -72.7M9.9 -72.7L11.4 -72.8M11.4 -72.8L13.1 -72.9M13.1 -72.9L14.7 -73.1M14.7 -73.1L16.3 -73.4M16.3 -73.4L17.6 -73.8M17.6 -73.8L18.7 -74.2M18.7 -74.2L19.5 -74.6M19.5 -74.6L20 -75M20 -75L20.1 -75.4M9 -82L9.2 -81.9M9.2 -81.9L9.5 -81.7M9.5 -81.7L10 -81.6M10 -81.6L10.6 -81.6M10.6 -81.6L11.3 -81.5M11.3 -81.5L12.1 -81.6M12.1 -81.6L12.9 -81.6M12.9 -81.6L13.7 -81.7M13.7 -81.7L14.5 -81.9M14.5 -81.9L15.2 -82M15.2 -82L15.7 -82.2M15.7 -82.2L16.1 -82.4M16.1 -82.4L16.4 -82.6M16.4 -82.6L16.4 -82.8" stroke="#3a3e44" stroke-width="0.4" fill="none"/><line x1="12.7" y1="-90.3" x2="12.7" y2="-95.3" stroke="#c77700" stroke-width="0.8" stroke-linecap="round"/><circle cx="12.7" cy="-95.3" r="1.1" fill="#c77700"/><ellipse cx="24.8" cy="-3.1" rx="4.5" ry="3.4" fill="#6b8f6e"/><ellipse cx="23.6" cy="-4.2" rx="2.1" ry="1.5" fill="#86a888"/><ellipse cx="54" cy="-2.7" rx="4.8" ry="3.6" fill="#4d7a59"/><ellipse cx="52.6" cy="-3.9" rx="2.2" ry="1.6" fill="#6b8f6e"/><ellipse cx="84" cy="-2.6" rx="4.5" ry="3.4" fill="#6b8f6e"/><ellipse cx="82.7" cy="-3.7" rx="2.1" ry="1.5" fill="#86a888"/><ellipse cx="123.8" cy="-10.1" rx="4.5" ry="3.4" fill="#4d7a59"/><ellipse cx="122.5" cy="-11.2" rx="2.1" ry="1.5" fill="#6b8f6e"/></svg>
+            <span class="opt-label">Highly Complex</span>
+            <span class="opt-sub">Victorian · turrets · multiple dormers</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- STEP 7: Garage -->
+      <div class="card-body step" id="step-7">
+        <div class="step-label">Step 7 of 10</div>
+        <div class="step-question">Include a Garage in Your Estimate?</div>
+        <div class="step-hint">If you have a garage and want its roof included, select yes.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="7" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="7" data-val="no">No Garage</button>
+        </div>
+        <div class="followup" id="garage-followup">
+          <div class="followup-label">Attached or Detached?</div>
+          <div class="options-grid cols-2" style="margin-bottom:14px;">
+            <button class="option-btn" data-group="garage-attach" data-val="attached">
+              <span><span class="opt-label">Attached</span><span class="opt-sub">Connected to the house</span></span>
+            </button>
+            <button class="option-btn" data-group="garage-attach" data-val="detached">
+              <span><span class="opt-label">Detached</span><span class="opt-sub">Separate structure</span></span>
+            </button>
+          </div>
+          <div class="followup-label">How Many Cars?</div>
+          <div class="options-grid cols-3">
+            <button class="option-btn" data-group="garage-size" data-val="1" style="justify-content:center;text-align:center;">
+              <span><span class="opt-label" style="font-size:1.5rem;">1</span><span class="opt-sub">Car</span></span>
+            </button>
+            <button class="option-btn" data-group="garage-size" data-val="2" style="justify-content:center;text-align:center;">
+              <span><span class="opt-label" style="font-size:1.5rem;">2</span><span class="opt-sub">Cars</span></span>
+            </button>
+            <button class="option-btn" data-group="garage-size" data-val="3" style="justify-content:center;text-align:center;">
+              <span><span class="opt-label" style="font-size:1.5rem;">3+</span><span class="opt-sub">Cars</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8: Chimney -->
+      <div class="card-body step" id="step-8">
+        <div class="step-label">Step 8 of 10</div>
+        <div class="step-question">Do You Have a Chimney?</div>
+        <div class="step-hint">Chimney flashing requires additional work during a roof replacement.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="8" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="8" data-val="no">No Chimney</button>
+        </div>
+        <div class="followup" id="chimney-followup">
+          <div class="followup-label">How Many Chimneys?</div>
+          <div class="qty-wrap">
+            <button class="qty-btn" id="chimney-minus">−</button>
+            <div class="qty-display" id="chimney-qty">1</div>
+            <button class="qty-btn" id="chimney-plus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 9: Skylights -->
+      <div class="card-body step" id="step-9">
+        <div class="step-label">Step 9 of 10</div>
+        <div class="step-question">Do You Have Skylights?</div>
+        <div class="step-hint">Skylights need to be resealed or replaced as part of a roof job.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="9" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="9" data-val="no">No Skylights</button>
+        </div>
+        <div class="followup" id="skylight-followup">
+          <div class="followup-label">How Many Skylights?</div>
+          <div class="qty-wrap">
+            <button class="qty-btn" id="skylight-minus">−</button>
+            <div class="qty-display" id="skylight-qty">1</div>
+            <button class="qty-btn" id="skylight-plus">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 10: Shed (sqft input) -->
+      <div class="card-body step" id="step-10">
+        <div class="step-label">Step 10 of 10</div>
+        <div class="step-question">Any Sheds or Outbuildings?</div>
+        <div class="step-hint">Sheds, barns, or other outbuildings — include them here if you'd like those roofs done at the same time.</div>
+        <div class="yesno-wrap">
+          <button class="yesno-btn" data-step="10" data-val="yes">Yes</button>
+          <button class="yesno-btn" data-step="10" data-val="no">None</button>
+        </div>
+        <div class="followup" id="shed-followup">
+          <div class="followup-label">Approximate Footprint?</div>
+          <div class="input-row">
+            <input type="number" class="text-input" id="shed-sqft-input" placeholder="e.g. 200" min="20" max="5000">
+            <span class="input-suffix">sq ft</span>
+          </div>
+          <div class="input-error" id="shed-sqft-error">Please enter a value between 20 and 5,000 sq ft.</div>
+          <div class="opt-sub" style="margin-top:8px;">Small shed ≈ 100 sq ft · Two-stall barn ≈ 600 sq ft · Large barn 1,000+ sq ft</div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="step" id="step-results">
+
+        <!-- Email gate (shown first) -->
+        <div id="email-gate">
+          <div class="results-header">
+            <div class="step-label">Almost There</div>
+            <div class="step-question">Enter Your Email to See Your Estimate</div>
+            <div class="estimate-label" style="margin-top:8px;opacity:0.8;">We'll send you a copy too.</div>
+          </div>
+          <div class="results-body">
+            <div class="email-gate-form">
+              <input type="email" class="text-input" id="email-input" placeholder="your@email.com" style="margin-bottom:10px;">
+              <button class="btn-next" id="btn-send-email" style="width:100%;padding:13px;">See My Estimate →</button>
+              <div class="input-error" id="email-error" style="display:none;margin-top:6px;">Please enter a valid email address.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estimate (revealed after email) -->
+        <div id="estimate-reveal" style="display:none;">
+          <div class="results-header">
+            <div class="step-label">Your Estimate</div>
+            <div class="step-question">Here's Your Ballpark Replacement Cost</div>
+            <div class="estimate-range">
+              <span class="estimate-low" id="result-low">—</span>
+              <span class="estimate-sep">to</span>
+              <span class="estimate-high" id="result-high">—</span>
+            </div>
+            <div class="estimate-label">Estimated Total Range</div>
+          </div>
+          <div class="results-body">
+            <div class="results-summary">
+              <h4>Your Inputs</h4>
+              <div class="summary-grid" id="summary-grid"></div>
+            </div>
+            <div class="cta-block">
+              <div class="cta-text">
+                <strong>Ready for a Real Quote?</strong>
+                <span>We'll come out, assess your roof, and give you an accurate number — no obligation.</span>
+              </div>
+              <div class="cta-buttons">
+                <a href="tel:+14135341234" class="btn-cta">Call 413-534-1234</a>
+                <a href="https://www.sextonroofing.com/request-roofing-service" target="_blank" rel="noopener" class="btn-cta alt">Contact Form</a>
+              </div>
+            </div>
+            <div class="disclaimer" id="disclaimer-text">
+              DISCLAIMER: This estimate is provided for general informational purposes only and does not constitute a formal quote or contract. Actual costs may vary based on site conditions, material availability, and other factors determined during a professional on-site inspection. Sexton Roofing & Siding is not responsible for any decisions made based on this estimate. Contact us directly for a full assessment and binding quote.
+            </div>
+            <button class="btn-restart" id="btn-restart">← Start Over</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card-nav" id="card-nav">
+        <button class="btn-back" id="btn-back" disabled>← Back</button>
+        <button class="btn-restart-nav" id="btn-restart-nav">Start Over</button>
+        <button class="btn-next" id="btn-next">Continue →</button>
+      </div>
+
+      <div class="card-help">Questions? Call us at <a href="tel:+14135341234">413-534-1234</a></div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  © 2026 Sexton Roofing & Siding · West Hatfield, MA · 413-534-1234
+</footer>
+
+<script>
+const TOTAL_STEPS = 10;
+
+const CONFIG = {
+  PRICING_CSV_URL:    'REPLACE_WITH_PRICING_TAB_CSV_URL',
+  ZIPS_CSV_URL:       'REPLACE_WITH_ZIPS_TAB_CSV_URL',
+  DISCLAIMER_CSV_URL: 'REPLACE_WITH_DISCLAIMER_TAB_CSV_URL',
+  FALLBACK: {
+    materials:    { asphalt: 7.50, metal: 22.50, corrugated: 14.00 },  // metal = standing seam. corrugated is a PLACEHOLDER until Sexton confirms
+    storyMult:    { '1': 1.00, '2': 1.15, '3': 1.30 },
+    pitchMult:    { low: 1.00, medium: 1.15, high: 1.30 },
+    complexityMult: { simple: 1.00, moderate: 1.12, complex: 1.25, victorian: 1.42 },
+    garage:       { '1': 380, '2': 650, '3': 920 },
+    chimney:      455,
+    skylight:     1750,
+    shedRate:     6.00,
+    bufferLow:    0.90,
+    bufferHigh:   1.15,
+  },
+  FALLBACK_ZIPS: [
+    ['01001','Agawam, MA'],['01002','Amherst, MA'],['01003','Amherst, MA'],['01004','Amherst, MA'],
+    ['01007','Belchertown, MA'],['01008','Blandford, MA'],['01010','Brimfield, MA'],
+    ['01020','Chicopee, MA'],['01021','Chicopee, MA'],['01022','Chicopee, MA'],
+    ['01026','Cummington, MA'],['01027','Easthampton, MA'],['01028','East Longmeadow, MA'],
+    ['01030','Feeding Hills, MA'],['01032','Goshen, MA'],['01033','Granby, MA'],
+    ['01034','Granville, MA'],['01035','Hadley, MA'],['01036','Hampden, MA'],
+    ['01038','Hatfield, MA'],['01039','Haydenville, MA'],['01040','Holyoke, MA'],['01041','Holyoke, MA'],
+    ['01050','Huntington, MA'],['01053','Leeds, MA'],['01054','Leverett, MA'],
+    ['01056','Ludlow, MA'],['01057','Monson, MA'],
+    ['01060','Northampton, MA'],['01061','Northampton, MA'],['01062','Florence, MA'],['01063','Northampton, MA'],
+    ['01066','North Hatfield, MA'],['01069','Palmer, MA'],['01070','Plainfield, MA'],['01071','Russell, MA'],
+    ['01072','Shutesbury, MA'],['01073','Southampton, MA'],['01075','South Hadley, MA'],['01077','Southwick, MA'],
+    ['01082','Ware, MA'],['01084','West Chesterfield, MA'],['01085','Westfield, MA'],['01086','Westfield, MA'],
+    ['01088','West Hatfield, MA'],['01089','West Springfield, MA'],['01090','West Springfield, MA'],
+    ['01093','Whately, MA'],['01095','Wilbraham, MA'],['01096','Williamsburg, MA'],
+    ['01097','Woronoco, MA'],['01098','Worthington, MA'],
+    ['01101','Springfield, MA'],['01103','Springfield, MA'],['01104','Springfield, MA'],['01105','Springfield, MA'],
+    ['01106','Longmeadow, MA'],['01107','Springfield, MA'],['01108','Springfield, MA'],['01109','Springfield, MA'],
+    ['01118','Springfield, MA'],['01119','Springfield, MA'],['01128','Springfield, MA'],['01129','Springfield, MA'],
+    ['01151','Indian Orchard, MA'],['01195','Westfield, MA'],
+    ['01301','Greenfield, MA'],['01302','Greenfield, MA'],['01330','Ashfield, MA'],['01337','Bernardston, MA'],
+    ['01340','Colrain, MA'],['01342','Deerfield, MA'],['01344','Erving, MA'],['01346','Heath, MA'],
+    ['01349','Montague, MA'],['01351','Montague, MA'],['01354','Gill, MA'],['01355','New Salem, MA'],
+    ['01360','Northfield, MA'],['01364','Orange, MA'],['01366','Petersham, MA'],['01367','Rowe, MA'],
+    ['01370','Shelburne Falls, MA'],['01373','South Deerfield, MA'],['01375','Sunderland, MA'],
+    ['01376','Turners Falls, MA'],['01379','Wendell, MA'],['01380','Wendell Depot, MA'],
+  ],
+};
+
+let state = {
+  currentStep:1, zip:'', zipCity:'', roofType:'', sqft:'', stories:'',
+  pitch:'', complexity:'',
+  garage:'', garageAttach:'', garageSize:'',
+  chimney:'', chimneyQty:1, skylight:'', skylightQty:1,
+  shed:'', shedSqft:'',
+};
+let pricing = null;
+let zipList = [];
+
+function parseCSV(text) {
+  return text.trim().split('\n').map(r => r.split(',').map(c => c.replace(/^"|"$/g,'').trim()));
+}
+
+async function loadGoogleSheet() {
+  try {
+    if (CONFIG.ZIPS_CSV_URL !== 'REPLACE_WITH_ZIPS_TAB_CSV_URL') {
+      const r = await fetch(CONFIG.ZIPS_CSV_URL);
+      const rows = parseCSV(await r.text()).slice(1);
+      zipList = rows.filter(r => r[0] && r[0].match(/^\d{5}$/)).map(r => [r[0], r[1]]);
+    }
+  } catch(e) {}
+  if (!zipList.length) zipList = CONFIG.FALLBACK_ZIPS;
+
+  try {
+    if (CONFIG.DISCLAIMER_CSV_URL !== 'REPLACE_WITH_DISCLAIMER_TAB_CSV_URL') {
+      const r = await fetch(CONFIG.DISCLAIMER_CSV_URL);
+      const rows = parseCSV(await r.text());
+      const text = rows[1] && rows[1][0];
+      if (text) document.getElementById('disclaimer-text').textContent = text;
+    }
+  } catch(e) {}
+
+  pricing = CONFIG.FALLBACK;
+}
+
+const zipInput = document.getElementById('zip-input');
+const zipDropdown = document.getElementById('zip-dropdown');
+const zipStatus = document.getElementById('zip-status');
+
+zipInput.addEventListener('input', () => {
+  const val = zipInput.value.replace(/\D/g,'');
+  zipInput.value = val;
+  state.zip = ''; state.zipCity = '';
+  zipStatus.className = 'zip-status';
+  zipDropdown.classList.remove('open');
+  if (val.length < 3) { updateNextBtn(); return; }
+  const matches = zipList.filter(z => z[0].startsWith(val)).slice(0, 8);
+  if (!matches.length) {
+    if (val.length === 5) {
+      zipStatus.innerHTML = `That zip code isn't in our current service area. <a href="tel:+14135341234" style="color:inherit;font-weight:600;">Call us at 413-534-1234</a> — we may still be able to help.`;
+      zipStatus.className = 'zip-status err';
+    }
+    updateNextBtn();
+    return;
+  }
+  zipDropdown.innerHTML = matches.map(z =>
+    `<div class="zip-option" data-zip="${z[0]}" data-city="${z[1]}"><strong>${z[0]}</strong> — ${z[1]}</div>`
+  ).join('');
+  zipDropdown.classList.add('open');
+  updateNextBtn();
+});
+
+zipDropdown.addEventListener('click', e => {
+  const opt = e.target.closest('.zip-option');
+  if (!opt) return;
+  state.zip = opt.dataset.zip; state.zipCity = opt.dataset.city;
+  zipInput.value = `${opt.dataset.zip} — ${opt.dataset.city}`;
+  zipDropdown.classList.remove('open');
+  zipStatus.textContent = `✓ Great — we service ${opt.dataset.city}`;
+  zipStatus.className = 'zip-status ok';
+  updateNextBtn();
+});
+
+document.addEventListener('click', e => { if (!e.target.closest('.zip-wrap')) zipDropdown.classList.remove('open'); });
+
+document.querySelectorAll('.option-btn[data-step]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`.option-btn[data-step="${btn.dataset.step}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const map = {'2':'roofType','4':'stories','5':'pitch','6':'complexity'};
+    if (map[btn.dataset.step]) state[map[btn.dataset.step]] = btn.dataset.val;
+    updateNextBtn();
+  });
+});
+
+document.querySelectorAll('.option-btn[data-group]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`.option-btn[data-group="${btn.dataset.group}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const map = {'garage-attach':'garageAttach','garage-size':'garageSize'};
+    if (map[btn.dataset.group]) state[map[btn.dataset.group]] = btn.dataset.val;
+    updateNextBtn();
+  });
+});
+
+document.querySelectorAll('.yesno-btn[data-step]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll(`.yesno-btn[data-step="${btn.dataset.step}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const map = {'7':'garage','8':'chimney','9':'skylight','10':'shed'};
+    const fuMap = {'7':'garage-followup','8':'chimney-followup','9':'skylight-followup','10':'shed-followup'};
+    if (map[btn.dataset.step]) state[map[btn.dataset.step]] = btn.dataset.val;
+    const fu = document.getElementById(fuMap[btn.dataset.step]);
+    if (fu) fu.classList.toggle('visible', btn.dataset.val === 'yes');
+    if (btn.dataset.val === 'no' && btn.dataset.step === '7') { state.garageAttach = ''; state.garageSize = ''; }
+    if (btn.dataset.val === 'no' && btn.dataset.step === '10') { state.shedSqft = ''; document.getElementById('shed-sqft-input').value = ''; }
+    updateNextBtn();
+  });
+});
+
+// Info-only tiles on the roof type step: tap to flip, tap again to flip back
+function setFlip(tile, on) {
+  tile.classList.toggle('flipped', on);
+  tile.setAttribute('aria-pressed', on ? 'true' : 'false');
+  tile.querySelectorAll('a').forEach(a => a.tabIndex = on ? 0 : -1);
+}
+document.querySelectorAll('.flip-tile').forEach(tile => {
+  tile.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    setFlip(tile, !tile.classList.contains('flipped'));
+  });
+  tile.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) {
+      e.preventDefault();
+      setFlip(tile, !tile.classList.contains('flipped'));
+    }
+  });
+});
+
+function setupQty(id, key, min=1, max=10) {
+  document.getElementById(`${id}-minus`).addEventListener('click', () => {
+    if (state[key] > min) { state[key]--; document.getElementById(`${id}-qty`).textContent = state[key]; }
+  });
+  document.getElementById(`${id}-plus`).addEventListener('click', () => {
+    if (state[key] < max) { state[key]++; document.getElementById(`${id}-qty`).textContent = state[key]; }
+  });
+}
+setupQty('chimney','chimneyQty');
+setupQty('skylight','skylightQty');
+
+document.getElementById('sqft-input').addEventListener('input', updateNextBtn);
+document.getElementById('shed-sqft-input').addEventListener('input', updateNextBtn);
+
+function canProceed() {
+  const s = state.currentStep;
+  if (s===1) return !!state.zip;
+  if (s===2) return !!state.roofType;
+  if (s===3) { const v = parseInt(document.getElementById('sqft-input').value); return v>=200&&v<=15000; }
+  if (s===4) return !!state.stories;
+  if (s===5) return !!state.pitch;
+  if (s===6) return !!state.complexity;
+  if (s===7) { if (!state.garage) return false; if (state.garage==='yes') return !!state.garageAttach&&!!state.garageSize; return true; }
+  if (s===8) return !!state.chimney;
+  if (s===9) return !!state.skylight;
+  if (s===10) {
+    if (!state.shed) return false;
+    if (state.shed==='yes') {
+      const v = parseInt(document.getElementById('shed-sqft-input').value);
+      return v>=20 && v<=5000;
+    }
+    return true;
+  }
+  return true;
+}
+
+function updateNextBtn() { document.getElementById('btn-next').disabled = !canProceed(); }
+
+function updateProgress(n) {
+  const pct = Math.round((n/TOTAL_STEPS)*100);
+  document.getElementById('progress-fill').style.width = pct+'%';
+  document.getElementById('step-label-text').textContent = `Step ${n} of ${TOTAL_STEPS}`;
+  document.getElementById('step-pct-text').textContent = pct+'%';
+}
+
+function goToStep(n) {
+  document.getElementById(`step-${state.currentStep}`).classList.remove('active');
+  state.currentStep = n;
+  document.getElementById(`step-${n}`).classList.add('active');
+  document.getElementById('card-nav').style.display = 'flex';
+  document.getElementById('btn-back').disabled = (n===1);
+  updateProgress(n);
+  updateNextBtn();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (!canProceed()) return;
+  let next = state.currentStep + 1;
+  if (next > TOTAL_STEPS) { showResults(); return; }
+  goToStep(next);
+});
+
+document.getElementById('btn-back').addEventListener('click', () => {
+  if (state.currentStep<=1) return;
+  let prev = state.currentStep - 1;
+  goToStep(prev);
+});
+
+function calcEstimate() {
+  const p = pricing || CONFIG.FALLBACK;
+  const sqft = parseInt(document.getElementById('sqft-input').value) || 1500;
+  const stories = state.stories || '1';
+  const footprint = sqft / parseFloat(stories);
+  const pitchMult = p.pitchMult[state.pitch] || 1.0;
+  const complexityMult = p.complexityMult[state.complexity] || 1.0;
+  const roofArea = footprint * pitchMult;
+  let base = roofArea * (p.materials[state.roofType] || p.materials.asphalt);
+  base *= (p.storyMult[stories] || 1.0);
+  base *= complexityMult;
+  if (state.garage==='yes') base += (p.garage[state.garageSize] || 0);
+  if (state.chimney==='yes') base += p.chimney * state.chimneyQty;
+  if (state.skylight==='yes') base += p.skylight * state.skylightQty;
+  if (state.shed==='yes') {
+    const ssq = parseInt(state.shedSqft) || 0;
+    base += ssq * p.shedRate;
+  }
+  return {
+    low:  Math.round((base * p.bufferLow)  / 100) * 100,
+    high: Math.round((base * p.bufferHigh) / 100) * 100,
+  };
+}
+
+function fmt(n) { return '$' + n.toLocaleString('en-US'); }
+
+function showResults() {
+  state.sqft = document.getElementById('sqft-input').value;
+  state.shedSqft = document.getElementById('shed-sqft-input').value;
+  const est = calcEstimate();
+  document.getElementById('result-low').textContent  = fmt(est.low);
+  document.getElementById('result-high').textContent = fmt(est.high);
+  const roofLabels  = { asphalt:'Asphalt Shingle', metal:'Standing Seam Metal', corrugated:'Corrugated Metal' };
+  const pitchLabels = { low:'4/12 or less (≤ 18°)', medium:'5/12 – 8/12 (23°–34°)', high:'9/12+ (37°+)' };
+  const complexityLabels = { simple:'Simple', moderate:'Moderate', complex:'Complex', victorian:'Highly Complex' };
+  const items = [
+    ['Location',    `${state.zip} — ${state.zipCity}`],
+    ['Roof Type',   roofLabels[state.roofType] || state.roofType],
+    ['House Size',  `${parseInt(state.sqft).toLocaleString()} sq ft`],
+    ['Stories',     state.stories==='3' ? '3+' : state.stories],
+    ['Pitch',       pitchLabels[state.pitch] || state.pitch],
+    ['Roof Shape',  complexityLabels[state.complexity] || state.complexity],
+    ['Garage',      state.garage==='yes' ? `${state.garageSize}-car, ${state.garageAttach}` : 'None'],
+    ['Chimney',     state.chimney==='yes' ? `${state.chimneyQty}` : 'None'],
+    ['Skylights',   state.skylight==='yes' ? `${state.skylightQty}` : 'None'],
+    ['Outbuilding', state.shed==='yes' ? `${parseInt(state.shedSqft).toLocaleString()} sq ft` : 'None'],
+  ];
+  document.getElementById('summary-grid').innerHTML = items.map(([k,v]) =>
+    `<div class="summary-item"><span>${k}</span><span>${v}</span></div>`
+  ).join('');
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-results').classList.add('active');
+  document.getElementById('card-nav').style.display = 'none';
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('step-label-text').textContent = 'Complete';
+  document.getElementById('step-pct-text').textContent = '100%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('btn-send-email').addEventListener('click', () => {
+  const email = document.getElementById('email-input').value.trim();
+  const emailError = document.getElementById('email-error');
+  if (!email || !email.includes('@')) {
+    document.getElementById('email-input').classList.add('error');
+    emailError.style.display = 'block';
+    return;
+  }
+  document.getElementById('email-input').classList.remove('error');
+  emailError.style.display = 'none';
+  console.log('Email capture:', email, state);
+  document.getElementById('email-gate').style.display = 'none';
+  document.getElementById('estimate-reveal').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+function doRestart() {
+  state = { currentStep:1, zip:'', zipCity:'', roofType:'', sqft:'', stories:'', pitch:'', complexity:'',
+    garage:'', garageAttach:'', garageSize:'', chimney:'', chimneyQty:1,
+    skylight:'', skylightQty:1, shed:'', shedSqft:'' };
+  document.querySelectorAll('.option-btn, .yesno-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.followup').forEach(f => f.classList.remove('visible'));
+  document.querySelectorAll('.flip-tile').forEach(t => setFlip(t, false));
+  document.getElementById('zip-input').value = '';
+  document.getElementById('zip-status').className = 'zip-status';
+  document.getElementById('sqft-input').value = '';
+  document.getElementById('shed-sqft-input').value = '';
+  document.getElementById('chimney-qty').textContent = '1';
+  document.getElementById('skylight-qty').textContent = '1';
+  document.getElementById('email-gate').style.display = 'block';
+  document.getElementById('estimate-reveal').style.display = 'none';
+  document.getElementById('email-input').value = '';
+  document.getElementById('email-error').style.display = 'none';
+  document.getElementById('email-input').classList.remove('error');
+  document.getElementById('card-nav').style.display = 'flex';
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  updateProgress(1);
+  document.getElementById('btn-back').disabled = true;
+  updateNextBtn();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.getElementById('btn-restart').addEventListener('click', doRestart);
+document.getElementById('btn-restart-nav').addEventListener('click', doRestart);
+
+updateNextBtn();
+loadGoogleSheet();
+</script>
+</body>
+</html>
